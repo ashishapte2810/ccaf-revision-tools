@@ -18,8 +18,12 @@ Under these terms:
 
 Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
-Third-party content: the study material summarises and is derived from the
-aicertguides.com CCAR-F lessons and Anthropic's official Claude Certified
-Architect – Foundations exam guide. Rights in that source material remain with
-their respective owners; this license covers the author's original selection,
-structure, concept merging, diagrams, wording and code.
+Third-party content and inspiration:
+- Study material summarises and is derived from the aicertguides.com CCAR-F
+  lessons and Anthropic's official Claude Certified Architect - Foundations
+  exam guide. Rights in that source material remain with their owners.
+- The Map view's design was inspired by the GitaVisva project
+  (github.com/HimanshuMohanty-Git24/gitaviswa), and the per-concept diagrams
+  by aiskillcerts.com. No code or diagrams were copied from either.
+This license covers the author's original work: the concept model, structure,
+wording, diagrams and code.

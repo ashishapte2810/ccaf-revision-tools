@@ -16,10 +16,21 @@ Use the live site (GitHub Pages) or download a file and open it in Chrome, Edge 
 
 Created by **Ashish** (2026). Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt with credit and a link back here, non-commercial use only. For commercial use, including paid courses or embedding in a paid product, ask the author first. See `LICENSE`.
 
-## Sources and acknowledgements
+## What I created vs. what I drew on
 
-- Study content is based on the [aicertguides.com](https://aicertguides.com/learn/) CCAR-F lessons, with thanks to its creators.
-- Exam structure, domains and sample questions follow Anthropic's official CCAR-F exam guide.
-- Not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic.
+### Created by me
+- **The concept model:** merging ideas repeated across the 5 domains and 30 lessons into 39 concepts, each written at the deepest level the material reaches.
+- **The study structure per concept:** rule, question cues, where it appears (scenario, tempting answer, right answer, why), wrong-answer families, easily confused pairs, numbers to memorise, and themes.
+- **The flow diagrams:** one per concept.
+- **The revision script:** the concept, the catch, the exam trap and the one thing to remember for every section, plus domain recaps.
+- **The tools:** the List and Map views, search, revised-tracking, and the read-aloud player with autoplay and keep-screen-awake.
 
-The author's contribution is the selection, the cross-domain merging into 39 concepts, the diagrams, the wording, and the interactive tools.
+### Drawn on (with thanks)
+| Source | What I used |
+|---|---|
+| [aicertguides.com](https://aicertguides.com/learn/) CCAR-F lessons | The study content the notes summarise and paraphrase, the lesson structure, and the practice-question scenarios marked as such. |
+| Anthropic's official CCAR-F exam guide | Exam domains, weights, task statements and sample questions. |
+| [GitaViśva](https://github.com/HimanshuMohanty-Git24/gitaviswa) by Himanshu Mohanty | Design inspiration for the Map view (its Explore knowledge-graph view). No code reused. |
+| [aiskillcerts.com](https://aiskillcerts.com/concepts) | Inspiration for adding a flow diagram to each concept. Diagrams are drawn independently. |
+
+Built with AI assistance (Claude by Anthropic). Not affiliated with or endorsed by Anthropic, aicertguides, GitaViśva or aiskillcerts. "Claude" is a trademark of Anthropic.
