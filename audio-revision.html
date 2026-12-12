@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<!--
+  Claude Certified Architect – Foundations (CCAR-F) revision tools
+  Created by Ashish, 2026. Licensed under CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+  Share and adapt with credit to the author; no commercial use without permission.
+  Study content based on the aicertguides.com CCAR-F lessons and Anthropic's official exam guide.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ashish">
+<meta name="copyright" content="© 2026 Ashish. CC BY-NC 4.0">
+
+<title>Claude Architect Foundation — Audio Revision</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#1f1d1a; --muted:#6b665d; --line:#e4dfd4;
+    --accent:#c2562f; --accent-soft:#f6e3d9; --concept:#2f6f8f; --catch:#a86a12; --trap:#b0362a; --rem:#3d7a45;
+    --hl:#fff1b8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#171614;--card:#211f1c;--ink:#ece8e0;--muted:#a39d92;--line:#35322d;--accent:#e07a52;--accent-soft:#3a2a22;
+      --concept:#7fb6d3;--catch:#e0a94a;--trap:#ec7a6c;--rem:#86c28e;--hl:#4a4020;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:150px}
+  header{padding:22px 18px 8px;max-width:760px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:24px;line-height:1.2;margin:6px 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  main{max-width:760px;margin:0 auto;padding:8px 14px}
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .sec.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .sec-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .sec h2{font-size:18px;margin:0;line-height:1.25}
+  .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:4px}
+  .play-sec{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+  .play-sec:active{transform:scale(.97)}
+  .blk{margin-top:12px}
+  .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .blk.concept .lab{color:var(--concept)} .blk.catch .lab{color:var(--catch)}
+  .blk.trap .lab{color:var(--trap)} .blk.rem .lab{color:var(--rem)}
+  .blk.rem{background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+  ol,ul{margin:0;padding-left:20px} li{margin:4px 0}
+  p.t{margin:0}
+  .s{border-radius:4px;transition:background .15s}
+  .s.now{background:var(--hl)}
+  .player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+  .pin{max-width:760px;margin:0 auto}
+  .status{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;background:var(--line);color:var(--ink)}
+  .btn.main{background:var(--accent);color:#fff;min-width:110px}
+  .btn:disabled{opacity:.45}
+  select{font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+  .settings{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .settings label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .warn{max-width:760px;margin:8px auto;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:14px;display:none}
+  .toggle{font-size:14px;color:var(--muted);margin:6px 0 0}
+  .toggle input{vertical-align:middle}
+
+  .tabs{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;gap:6px;padding:8px 14px;max-width:760px;margin:0 auto;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .tab{flex:1 0 auto;min-width:58px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+  .tab b{font-size:15px} .tab small{font-size:11px;color:var(--muted)}
+  .tab.on{border-color:var(--accent);background:var(--accent-soft)}
+  .dom-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 2px 4px}
+  .dom-title{font-size:20px;margin:4px 0 0;line-height:1.2}
+.credit{font-size:12px;opacity:.75;margin-top:6px}.credit a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">CCAR-F · Claude Architect Foundation</div>
+  <h1>Audio revision: all 5 domains</h1>
+  <p class="sub">30 sections. Each has the concept, the catch, the exam trap and the one thing to remember, plus a recap per domain. Roughly 12–15 minutes per domain at 1×.</p>
+<p class="credit">Created by Ashish · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · Based on the aicertguides.com lessons and Anthropic's official exam guide.</p>
+  <p class="toggle"><label><input type="checkbox" id="autoNext" checked> Autoplay: keep going into the next section and domain</label></p>
+  <p class="toggle"><label><input type="checkbox" id="remOnly"> Quick mode: play only the “Must remember” lines</label></p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Domains"></nav>
+<div class="warn" id="warn"></div>
+<main id="main"></main>
+
+<div class="player">
+  <div class="pin">
+    <div class="status" id="status">Pick a domain and tap Play.</div>
+    <div class="row">
+      <button class="btn" id="prev" aria-label="Previous section">⏮</button>
+      <button class="btn main" id="play">▶ Play</button>
+      <button class="btn" id="next" aria-label="Next section">⏭</button>
+      <button class="btn" id="stop" aria-label="Stop">■</button>
+    </div>
+    <div class="settings">
+      <label>Speed
+        <select id="rate">
+          <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option>
+          <option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.4">1.4×</option><option value="1.5">1.5×</option>
+        </select>
+      </label>
+      <label>Voice <select id="voice"><option value="">Default</option></select></label>
+    </div>
+  </div>
+</div>
+
+<script>
+const D1_SECTIONS = [
+{ id:"d1-intro", n:"", title:"Domain 1 overview", intro:true,
+  concept:[
+   "Domain 1: Agentic Architecture and Orchestration.",
+   "It is twenty-seven percent of the exam, the biggest domain, with seven sections, and the median first mock score is sixty-four percent.",
+   "For every section you will hear the concept, the catch, the exam trap, and the one thing to remember.",
+   "A theme to listen for all the way through: when one failure costs money or breaks a rule, the answer is code, not a better prompt."
+  ]},
+{ id:"s1", n:"1.1", title:"Agentic Loops",
+  concept:[
+   "Claude never runs your tools. It asks for a tool call, your code runs the function, and you send the result back. The agent is Claude, plus the tools, plus the loop code.",
+   "The agentic loop is deterministic control flow in your code. Send the request, check the stop reason, run any requested tools and append the results, and return the answer when it is finished.",
+   "Stop reason is the control signal. Tool use means keep looping. End turn means stop.",
+   "Always append every tool result to the history. The API keeps no memory of the turn on its side, so a dropped result is a result Claude never saw.",
+   "The selection is model-driven: Claude picks tools from the context, so it can handle cases nobody scripted. The exam favours that over a hard-coded decision tree, except where compliance needs code."
+  ],
+  catch:"Claude can return text and a tool call in the same response. In the lesson's bug, the agent said “Let me look up your order” and also asked for the lookup tool. The code saw text first, stopped, and returned half an answer. Text does not mean done.",
+  trap:[
+   "Three wrong ways to detect completion: parsing phrases like “I'm done”, using an iteration cap as the main stop condition, and checking whether the first content block is text.",
+   "An iteration cap offered as the fix for stopping too early. Caps only guard against runaway loops.",
+   "Dropping tool results, or replacing the history with a summary to save tokens. The right move is to keep the full history and shrink large tool outputs instead."
+  ],
+  rem:"Branch on stop reason. Continue on tool use, stop on end turn. Caps are a safety net, not a stop condition. Let the model pick tools, but put strict business rules in code."
+},
+{ id:"s2", n:"1.2", title:"Multi-Agent Orchestration",
+  concept:[
+   "A coordinator splits the task, and subagents each handle one specialized job, like web search, document analysis, or synthesis.",
+   "Hub and spoke. All communication goes through the coordinator; subagents never talk to each other. That gives you observability, consistent error handling, and control over what information flows where.",
+   "Subagents are isolated. They start fresh, with no coordinator history, no system prompt, no other subagents' results, and no shared memory. A second call to the same subagent does not remember the first. Everything it needs must be in its prompt.",
+   "The coordinator has four jobs: pick only the subagents a query needs; give each one a distinct scope so work isn't duplicated; review the output for gaps and re-delegate; and keep all routing through the hub.",
+   "Decomposition caps quality. If the split is too narrow, whole subtopics go missing, no matter how good the subagents are."
+  ],
+  catch:"When the report is incomplete but every subagent did its assigned work well, the fault is upstream, in the coordinator's decomposition. Better search queries, a stronger synthesis agent, or more subagents with the same narrow assignments will not fix it.",
+  trap:[
+   "Blaming a downstream subagent for a coverage gap. Example: a renewable energy report that covers only solar and wind. The coordinator only assigned solar and wind.",
+   "Assuming subagents share memory or inherit context.",
+   "Letting subagents talk directly to each other “for efficiency”. That bypasses the hub, so it is wrong.",
+   "Running every query through the full pipeline and counting on caching to cover the cost."
+  ],
+  rem:"Hub and spoke, with the coordinator at the centre. Subagents know only their prompt. Rule of thumb: if the output is incomplete in scope, not depth, the decomposition is almost always the root cause. The exam guide's own sample: “impact of AI on creative industries” split into visual arts only, missing music, writing and film. Blame the decomposition."
+},
+{ id:"s3", n:"1.3", title:"Subagent Invocation and Context Passing",
+  concept:[
+   "The coordinator spawns subagents with the Task tool.",
+   "The coordinator's allowed tools must include Task. Without it, no subagent can be invoked, however well the subagents are defined.",
+   "A subagent definition has three parts: a description the coordinator reads to decide when to use it, a system prompt, and tools restricted to its role.",
+   "Three context-passing rules. Pass complete findings from earlier agents. Keep content separate from metadata, so the claim travels with its source URL, document name and page number. And state goals and a quality bar, not step-by-step procedures.",
+   "Only a subagent's final message returns to the coordinator, so its prompt must name the fields to send back. For independent tasks, emit several Task calls in a single response so they run in parallel."
+  ],
+  catch:"If a synthesis report suddenly has unsourced claims, and the synthesis prompt and tools haven't changed, the metadata was stripped in the handoff. The synthesis agent cannot cite sources it never received.",
+  trap:[
+   "Fixing unsourced claims by rewriting the synthesis prompt or giving it direct tool access. The root cause is context passing.",
+   "Spawning independent subagents one after another. For latency questions, look for “in a single response” or “simultaneously”.",
+   "Mixing up resume and fork. Resume continues a session. Fork branches from it."
+  ],
+  rem:"No Task in allowed tools means no subagents. Attribution failures trace to the handoff. Independent work runs in parallel, in one response."
+},
+{ id:"s4", n:"1.4", title:"Workflow Enforcement and Handoff",
+  concept:[
+   "Prompt guidance is probabilistic. In the lesson's example, the prompt worked ninety-two percent of the time, and the other eight percent were refunds on the wrong account. Stronger wording and few-shot examples help, but never guarantee.",
+   "Programmatic enforcement, meaning hooks, prerequisite gates, and code checks, is deterministic. The model cannot skip it.",
+   "The decision rule: if a single failure means financial loss, a security breach, or a compliance violation, enforce it in code. For formatting or style, a prompt is fine.",
+   "A prerequisite gate blocks a downstream tool until a condition is met. Process refund is blocked until get customer returns a verified customer ID, and it returns an error telling the model to verify first. It blocks even a direct call.",
+   "For a request with several concerns: break it into items, investigate them in parallel with shared context, and send one combined resolution. For a human handoff, the summary must stand alone, because the human can't see the transcript. Five fields: customer ID, conversation summary, root cause, refund amount, and recommended action."
+  ],
+  catch:"A routing classifier looks like a fix, but routing only decides which agent handles the request. The failure happens inside that agent's execution order, so the fix is a gate on the downstream tool.",
+  trap:[
+   "Better system prompts or few-shot examples as the fix for a high-stakes failure.",
+   "Answering a multi-concern request one item at a time across separate replies.",
+   "A routing classifier for an execution-order problem.",
+   "A handoff summary missing fields like the customer ID or recommended action."
+  ],
+  rem:"Money, security or compliance means programmatic enforcement. “Step B must never run before step A” means a prerequisite gate. Handoffs carry all five fields."
+},
+{ id:"s5", n:"1.5", title:"Agent SDK Hooks",
+  concept:[
+   "Hooks are deterministic code that sits between the model and its tools. The model is probabilistic; the hook applies the same rule every time.",
+   "Pre Tool Use runs before the tool. It can deny the call, change its arguments, or redirect it, and a denied tool never runs. It returns allow, deny, ask, or defer, and updated input rewrites the arguments.",
+   "Post Tool Use runs after the tool and before the model sees the result. It cleans up or transforms output, using updated tool output.",
+   "A normalization example: three tools return dates as Unix timestamps, ISO dates, and day-month-year, with different status codes. A Post Tool Use hook converts all of them to one standard, so the model never misreads them.",
+   "Policy examples, all Pre Tool Use: block refunds over five hundred dollars and escalate to a human; block a funds transfer until the anti-money-laundering check has passed; send discounts over twenty percent to a manager. A denied call returns a reason, so the agent can correct itself, for example by running the check first."
+  ],
+  catch:"Timing. Post Tool Use fires after the side effect, so the refund has already been paid. It can stop the loop, but it can't undo the action.",
+  trap:[
+   "Using Post Tool Use to block or flag a policy violation. The action already happened.",
+   "A prompt-based option when the requirement is one hundred percent enforcement.",
+   "Trusting the model to interpret mixed formats.",
+   "Using Pre Tool Use to transform output. There is no result yet."
+  ],
+  rem:"Block before, transform after. If it says “must always” or “one hundred percent”, pick a hook over a prompt. For the AML transfer question, the answer is a Pre Tool Use hook that blocks the transfer until the check passes."
+},
+{ id:"s6", n:"1.6", title:"Task Decomposition Strategies",
+  concept:[
+   "A fixed sequential pipeline, also called prompt chaining, feeds each step into the next, and the sequence never changes. Use it for predictable, structured work like code review, document processing, data extraction and compliance checks. It is consistent and easy to debug, but it can't adapt.",
+   "Dynamic adaptive decomposition starts from a goal, investigates, and revises the plan as it learns. Use it for open-ended work with unknown scope, like exploring a legacy system, a security audit, research, or debugging something unfamiliar. It is thorough, but less predictable and harder to debug.",
+   "Choose by the task, not by which option sounds more sophisticated.",
+   "Attention dilution is what happens when one pass covers too many items. Symptoms: detailed feedback early and shallow feedback late, the same pattern flagged in one file and approved in another, and obvious bugs missed while style nits get caught.",
+   "The fix is structural: one pass per item with full attention, then a separate cross-item integration pass that checks data flow, inconsistent patterns, and cross-file dependencies."
+  ],
+  catch:"Batching, say five files at a time, reduces dilution inside each batch, but it misses problems that span batches. You still need the integration pass.",
+  trap:[
+   "A bigger model, a larger context window, or a more detailed prompt as the fix for dilution. All of these still leave everything in one pass.",
+   "Dynamic decomposition for a structured task with known steps.",
+   "A fixed pipeline for an open-ended investigation.",
+   "Batching without a cross-file integration pass. In the fourteen-file example, that is the tempting but incomplete answer."
+  ],
+  rem:"Known steps, use a pipeline. Unknown scope, use dynamic. Quality dropping across items means per-item passes plus an integration pass, never a bigger model or a longer prompt."
+},
+{ id:"s7", n:"1.7", title:"Session State and Resumption",
+  concept:[
+   "A session is one resumable conversation. Its history holds the agent's reasoning and every tool result.",
+   "Resume continues a named session with its full history. Use it when earlier tool results are still valid. It only works on an existing session and never creates one. You name sessions with the name flag or slash rename, and continue picks up the most recent one.",
+   "Fork session makes independent branches from a shared baseline, and the branches can't see each other. Use it to compare two different approaches. In the SDK you set it together with resume, not instead of it.",
+   "Fresh start with summary injection begins a new session seeded with a curated summary of findings and no old tool results. Use it when results are stale or the history is cluttered.",
+   "Stale context: resuming brings back old file contents, so the model reasons from both old and new versions and gives contradictory advice. When only some files changed, use targeted re-analysis and tell the agent exactly which files to re-read."
+  ],
+  catch:"Re-reading the changed files inside a resumed session does not clear the stale data. The old results are still in the history and can still leak into answers.",
+  trap:[
+   "Resume plus re-read as the best answer. A fresh start with a summary is more reliable.",
+   "Re-exploring all fifty files when only three changed.",
+   "Fork session as a fix for stale context. The fork copies the stale history.",
+   "Fork session to continue one line of work. Forking is for diverging; resume is for continuing."
+  ],
+  rem:"Match the option to whether old tool results are still valid. No changes, resume. Most context still valid and only a few files changed, resume and name the changed files. Comparing approaches, fork. Core files changed, dependencies updated, or history cluttered, fresh start with a summary plus targeted re-analysis. In the hotel example, fifty files and three core files fixed overnight, that's the answer."
+},
+{ id:"d1-recap", n:"", title:"Domain 1 recap", recap:true,
+  concept:[
+   "One. Loops: branch on stop reason. Text does not mean done, and caps are only a safety net.",
+   "Two. Orchestration: hub and spoke, isolated subagents. Missing coverage means the coordinator's decomposition.",
+   "Three. Context passing: Task must be in allowed tools. Keep the metadata with every claim. Run independent work in parallel, in one response.",
+   "Four. Enforcement: money, security or compliance goes in code. Use a prerequisite gate, not a better prompt or a router. Handoffs carry five fields.",
+   "Five. Hooks: Pre Tool Use blocks, Post Tool Use transforms. One hundred percent means a hook.",
+   "Six. Decomposition: known steps, pipeline. Unknown scope, dynamic. Dilution, per-item plus integration.",
+   "Seven. Sessions: still valid, resume. Diverging, fork. Stale, fresh start with a summary.",
+   "That's Domain 1."
+  ]}
+];
+
+
+const D2_SECTIONS = [
+{ id:"d2-intro", n:"", title:"Domain 2 overview", intro:true,
+  concept:[
+   "Domain 2: Tool Design and MCP Integration. It is eighteen percent of the exam, with five sections, and the median first mock score is sixty-four percent.",
+   "The theme to listen for: the exam rewards the cheapest fix that hits the root cause. Better descriptions before routers, community servers before custom ones, scoped tools before broad ones."
+  ]},
+{ id:"s2-1", n:"2.1", title:"Tool Interface Design",
+  concept:[
+   "The model chooses tools by reading their names and descriptions. A description isn't optional metadata; it is how the model decides which tool to call.",
+   "A production-grade description has five parts: its main purpose, the expected inputs with formats and which are required, example queries it handles well, edge cases and limits, and explicit boundaries against similar tools, like “do not use this for order questions”.",
+   "Split a broad, catch-all tool into narrow tools with clear contracts, such as cancel order, start return, and change delivery address.",
+   "Rename confusingly similar tools, like get info and get details. That fixes the overlap at the interface, without changing the code behind it.",
+   "After changing descriptions, check the system prompt. A line like “always check customer details” can drag every customer-related query toward one tool."
+  ],
+  catch:"Better descriptions fix misrouting when the agent has a manageable number of tools it can't tell apart. With a large toolset, which the guide illustrates as eighteen tools versus four or five, selection degrades whatever the descriptions say. That is a distribution problem, covered in section 2.3.",
+  trap:[
+   "Few-shot examples as the fix. They add token cost and leave the vague descriptions in place.",
+   "A keyword routing classifier as the first step. It's over-engineered and bypasses the model's language understanding.",
+   "Consolidating the tools as the first step. It can be valid long term, but it is far more effort than better descriptions.",
+   "In the guide's sample question, “check my order one two three four five” goes to the customer tool. The answer is to expand both descriptions."
+  ],
+  rem:"Misrouting between a few similar tools: fix the descriptions first. Low effort, high impact, root cause. Then check the system prompt for keyword conflicts. And count the tools before you pick a fix."
+},
+{ id:"s2-2", n:"2.2", title:"Structured Error Responses",
+  concept:[
+   "When a tool call fails, return structured metadata, not “Operation failed”. The is error flag tells the model execution failed, so it reasons about recovery instead of treating the text as a result.",
+   "There are two layers. Protocol errors are JSON-RPC errors for malformed requests, like an unknown tool name; the model usually never sees them, and the fix belongs in the schema or client. Tool execution errors are normal results with is error set to true; the model reads them and decides what to do.",
+   "Four categories. Transient, like timeouts and rate limits: retryable, so resend after a delay. Validation, like a bad format or missing field: not retryable, so correct the input. Business, a policy or limit violation: not retryable, so take another path or escalate. Permission: not retryable, it needs someone with the right access.",
+   "Is retryable answers one narrow question: will resending this exact call work? False does not mean give up. It means not this call again, and the category tells you the next path.",
+   "Access failure versus valid empty result. An access failure couldn't reach the data: is error true, transient, retryable. A valid empty result ran the query and matched nothing: is error false, zero results. Retrying it is wasted effort."
+  ],
+  catch:"Validation errors are marked not retryable, because the same malformed call fails the same check every time. But the agent can still recover by correcting the input. It's the only category the agent can fix on its own.",
+  trap:[
+   "Retrying an empty successful result. In the practice question, a customer lookup returns nothing, is retried three times, then escalated, and the account simply doesn't exist. The root cause is a tool that doesn't separate access failures from valid empty results.",
+   "Raising the retry limit, or telling the system prompt not to retry. Both patch the agent instead of fixing the tool's response.",
+   "Treating business errors as retryable. The same policy applies every time.",
+   "Subagents hiding errors as empty success. They should recover locally from transient failures, and pass up only what they can't fix, with partial results and what they tried."
+  ],
+  rem:"Category plus is retryable. Transient: retry. Validation: correct the input. Business: escalate. Permission: different credentials. And never confuse “couldn't search” with “found nothing”."
+},
+{ id:"s2-3", n:"2.3", title:"Tool Distribution and Tool Choice",
+  concept:[
+   "More tools means less reliable selection. Keep each agent's toolset small and tied to its role. Eighteen versus four or five is the guide's illustration, not a hard limit.",
+   "Tools outside an agent's role get misused. A synthesis agent with search tools may start searching instead of writing from the findings it was given.",
+   "Consolidate near-duplicates that share one shape into one tool with an operation parameter; the lesson turns twenty-two tools into four. Moving tools to a second MCP server does nothing, because clients show every tool as one flat list.",
+   "Least privilege: swap a generic fetch URL tool for a constrained load document tool that validates document links. Consolidation reduces choices; constraint reduces reach. Both can apply in one system.",
+   "Tool choice. Auto, the default, lets the model reply in text. Any forces some tool call, but the model picks which. A forced tool makes it call one named tool, for a mandatory first step."
+  ],
+  catch:"Routing every simple check through the coordinator adds two or three round trips and around forty percent latency. Instead, give the agent a scoped tool, like verify fact, which takes one claim and one source, for the common simple case, and send complex cases to the coordinator.",
+  trap:[
+   "Using auto when structured output is required. It can return plain text.",
+   "One agent holding eighteen tools. Split by role.",
+   "A generic fetch URL tool for loading documents.",
+   "In the verify fact question: dropping verification, caching at the coordinator, or more coordinator parallelism. The answer is the scoped tool for the eighty-five percent of simple lookups."
+  ],
+  rem:"Count the tools first. A few similar ones: descriptions. Different jobs: split by role. Variations on one job: consolidate. Too much power: constrain. Need a guaranteed tool call: any, or forced."
+},
+{ id:"s2-4", n:"2.4", title:"MCP Server Integration",
+  concept:[
+   "Project scope is the dot M C P dot JSON file in the repository root. It's version-controlled and shared with everyone who clones, so it's for team servers like GitHub or Jira.",
+   "User scope is the dot Claude dot JSON file in your home directory. It's personal and not shared, for servers you're trying out.",
+   "Remote servers need a type of H T T P plus a URL. A URL without a type is a configuration error, and the entry gets skipped. Local servers declare a command and arguments, and talk over standard input and output.",
+   "Keep secrets out of the repository with environment variable expansion, like dollar, brace, GitHub token. Each developer sets their own token. A missing variable only gives a warning, not a failure.",
+   "Tools from every configured server are discovered at connection and available together. Resources expose a catalogue of what data exists, like schemas or issue summaries, so the agent doesn't need exploratory calls. Resources show what exists; tools act on it."
+  ],
+  catch:"Built-in tools like Grep have rich descriptions, so the agent often prefers them over a more capable MCP tool with a one-line description. The fix is a fuller MCP description: what it does, what it returns, when to use it, and how it compares to the built-in.",
+  trap:[
+   "Building a custom server for a standard integration like Jira. Evaluate community servers first, and build only for team-specific needs.",
+   "Putting team servers in the user-level file, where teammates never get them.",
+   "Pasting tokens into the project file because the repository is private. The clone history still carries them.",
+   "Forcing MCP use with system prompt rules, or by removing built-in tools."
+  ],
+  rem:"Project file shared, user file personal, environment variables keep secrets out. Community servers before custom. When built-ins win, improve the MCP tool's description."
+},
+{ id:"s2-5", n:"2.5", title:"Built-in Tools",
+  concept:[
+   "Claude Code has six built-in tools: Read, Write, Edit, Bash, Grep, and Glob. Picking the wrong one wastes time, tokens, or both.",
+   "Grep searches file contents: function calls, error messages, imports. Glob matches file paths: test files, config files, every TypeScript file in a folder. Glob can never find callers, because a file's path says nothing about what it calls.",
+   "Edit replaces exact text and needs a unique anchor. If the anchor matches several places, Edit fails, which prevents unintended changes. Read plus Write rewrites the whole file. It always works but costs tokens, so it's the fallback.",
+   "Use incremental discovery: Grep for entry points, read only the files that matter, follow imports, and Grep for new names. Don't read everything upfront.",
+   "Wrappers and barrel files re-export a function under a new name, so one Grep misses those callers. Read the defining file for exported names, then Grep for each new name."
+  ],
+  catch:"Edit failing on a non-unique anchor is a safety feature, not a bug: it stops unintended changes. The fallback is Read plus Write, which always works but costs more tokens.",
+  trap:[
+   "Glob to find callers. Always wrong.",
+   "Grep to find test files by naming pattern. It can work, but the exam expects Glob.",
+   "Reading every file upfront.",
+   "Read plus Write by default, instead of Edit first. In the practice question, with Bash disallowed: Grep for the deprecated function, then Glob for the callers' test files."
+  ],
+  rem:"Grep is contents, Glob is paths. To find every caller, including wrappers: Grep for the function, read the file that defines it to see what it's re-exported as, then Grep each new name. To find their tests: Glob by file name. Edit first, Read plus Write when the anchor isn't unique."
+},
+{ id:"d2-recap", n:"", title:"Domain 2 recap", recap:true,
+  concept:[
+   "One. Descriptions drive tool selection: five parts, with boundaries against similar tools. Fix descriptions before building routers.",
+   "Two. Errors carry a category and is retryable. Couldn't search is not the same as found nothing.",
+   "Three. Small, role-based toolsets. Scoped tools for common simple cases. Any, or forced, for guaranteed tool calls.",
+   "Four. MCP: the project file is shared, the user file is personal, environment variables hold secrets, community servers come first.",
+   "Five. Grep for contents, Glob for paths, Edit first, Read plus Write as the fallback.",
+   "That's Domain 2."
+  ]}
+];
+
+const D3_SECTIONS = [
+{ id:"d3-intro", n:"", title:"Domain 3 overview", intro:true,
+  concept:[
+   "Domain 3: Claude Code Configuration and Workflows. It is twenty percent of the exam, with six sections, and it's the lowest-scoring domain: the median first mock score is fifty-eight percent.",
+   "The theme to listen for: where a file lives decides who gets it and when it loads. Dot Claude inside the repository is shared through git. Dot Claude in your home folder is personal."
+  ]},
+{ id:"s3-1", n:"3.1", title:"CLAUDE.md Hierarchy and Scoping",
+  concept:[
+   "CLAUDE dot M D has three levels. User level, in your home folder, applies only to you and isn't shared through git. Project level, in the repository, applies to everyone who clones it. Directory level applies when Claude works in that folder.",
+   "All applicable files are joined into the same context. They don't override each other, and being read last does not make a file win. If two rules contradict, Claude may follow either.",
+   "CLAUDE dot M D is guidance, delivered as a user message, and compliance isn't guaranteed. Rules that must always hold, like a blocked tool, a required formatter, or a permission policy, go in settings dot JSON or in a hook.",
+   "Settings dot JSON has a strict precedence chain: managed policy, then local, then project, then user. Managed always wins. CLAUDE dot M D has no such chain.",
+   "Imports use an at sign followed by a path; there is no at-import keyword. Imported files are pasted inline, so splitting helps maintenance but doesn't shrink context. CLAUDE dot local dot M D holds your personal, gitignored notes for one repository."
+  ],
+  catch:"After slash compact, the project-root CLAUDE dot M D reloads in full. Nested directory files and path-scoped rules only come back the next time Claude reads a matching file. And an instruction that only ever lived in chat can be lost completely.",
+  trap:[
+   "A new teammate gets inconsistent behaviour on the same repository and branch. The conventions are sitting in another developer's user-level file. Move them to project level.",
+   "Thinking slash memory loads configuration. It only shows what's loaded. The exam names slash memory as the diagnostic command.",
+   "A directory-level file for conventions spread across many folders. Use path-specific rules.",
+   "Claiming “the more specific file wins” or “user level overrides project level” for CLAUDE dot M D conflicts."
+  ],
+  rem:"New teammate plus inconsistent behaviour: look for user-level config. Must always be enforced: settings dot JSON or a hook, never CLAUDE dot M D."
+},
+{ id:"s3-2", n:"3.2", title:"Custom Slash Commands and Skills",
+  concept:[
+   "Commands and skills are now one skills system. A skill is a reusable markdown workflow. You run it as a slash command, or Claude loads it automatically when a request matches its description, and its body only enters context when it runs.",
+   "Two file shapes make the same command. A flat file in the commands folder, like deploy dot M D, makes slash deploy. A folder in the skills folder containing a SKILL dot M D file also makes slash deploy. But a flat file dropped straight into the skills folder makes nothing.",
+   "Scope: dot Claude in the project is shared through git, for team workflows. Dot Claude in your home folder is personal and loads in every project. A personal skill with the same name as a team skill overrides it, for you only.",
+   "Context fork runs a skill in an isolated sub-agent, so verbose output stays out of the main conversation. Use it for codebase analysis and brainstorming.",
+   "The description is what Claude uses to decide when to load a skill. Skills hold on-demand workflows; CLAUDE dot M D holds always-on standards; path rules hold file-type conventions."
+  ],
+  catch:"Two frontmatter fields to know: allowed tools restricts which tools the skill can use, and argument hint prompts the developer for required parameters. And remember: a flat file dropped straight into the skills folder makes no command at all.",
+  trap:[
+   "A flat review dot M D in the skills folder, expecting slash review.",
+   "A team command saved in your home folder, so nobody else gets it.",
+   "Skills used as always-on guidance. They load on demand.",
+   "A verbose skill run inline instead of with context fork. In the practice question: the team's slash review goes in the project commands folder, and the personal slash brainstorm goes in your home skills folder with context fork."
+  ],
+  rem:"Skills are folders with SKILL dot M D; commands are flat files. Project dot Claude is shared, home dot Claude is personal. Verbose output: context fork."
+},
+{ id:"s3-3", n:"3.3", title:"Path-Specific Rules",
+  concept:[
+   "Three levels of reach. Root CLAUDE dot M D loads every session. A directory CLAUDE dot M D covers one folder. A path-specific rule loads only when Claude works with files matching its glob patterns.",
+   "Rules live in the dot Claude slash rules folder. Each file starts with YAML frontmatter whose paths field lists glob patterns.",
+   "A double star matches across directory levels, so one pattern, like double star, slash, star dot test dot T S X, covers test files in every folder.",
+   "They save tokens, because unrelated conventions, like Terraform rules during React work, don't load.",
+   "Rules load when you work on a matching file, so conventions stay scoped to exactly the files they apply to."
+  ],
+  catch:"Rules and skills can both use a paths field, but they're different. Skills are on-demand workflows. Rules load automatically as guidance once a matching file is touched. For automatic, file-type conventions, choose rules.",
+  trap:[
+   "A copy of CLAUDE dot M D in each of fifty test directories. The copies drift and are hard to maintain.",
+   "File-type conventions in the root CLAUDE dot M D. They load everywhere and waste tokens.",
+   "A skill that developers must invoke, when the scenario says nothing should need invoking.",
+   "Practice answer: one rules file whose paths list the test dot T S X and test dot T S patterns."
+  ],
+  rem:"One file type spread across many folders: a path-specific rule with glob patterns. One file, loads automatically, one place to update."
+},
+{ id:"s3-4", n:"3.4", title:"Plan Mode vs Direct Execution",
+  concept:[
+   "Plan mode reads the code, analyses dependencies, and proposes an approach without changing any files. Direct execution makes changes immediately.",
+   "What decides the mode is ambiguity, not difficulty. Are there design decisions still to make, or is the fix already known?",
+   "Plan mode suits large changes, multiple valid approaches, architectural decisions, migrations across many files, and codebase exploration. Direct execution suits a single-file bug with a clear stack trace, one validation check, or a config value.",
+   "You enter plan mode deliberately: start with permission mode plan, press shift tab, or begin a prompt with slash plan. Writing “in plan mode” in a prompt does nothing.",
+   "The Explore subagent does verbose discovery in its own context and returns short summaries, keeping the main context free for the implementation."
+  ],
+  catch:"Library migrations use the hybrid: plan, then execute. Plan the strategy once, mapping the API differences and edge cases, then apply it file by file so every file gets the same change.",
+  trap:[
+   "Direct execution for multi-file architectural changes.",
+   "Plan mode for a single-file fix with a clear stack trace.",
+   "Verbose discovery in the main conversation instead of the Explore subagent.",
+   "Starting direct and switching to plan only when complexity shows up, when the requirements already stated it. Practice answer: plan mode for the monolith split and the thirty-file logging migration, direct execution for the null pointer fix."
+  ],
+  rem:"Ambiguity decides the mode. Known problem, location and fix: direct execution. Design decisions or many files: plan, then execute."
+},
+{ id:"s3-5", n:"3.5", title:"Iterative Refinement Techniques",
+  concept:[
+   "There are five techniques: concrete input and output examples, test-driven iteration, the interview pattern, batch feedback, and sequential feedback.",
+   "When a prose description is interpreted differently each time, give two or three concrete before-and-after examples. More precise prose still needs interpreting.",
+   "Test-driven iteration suits complex transformations with many edge cases. Share failures like “expected X, got Y” as unambiguous feedback.",
+   "The interview pattern, where Claude asks you questions before building, suits unfamiliar domains. It surfaces things you'd miss, like cache invalidation or failure modes.",
+   "Batch interacting fixes into one message, so the model sees all the constraints together. Send independent fixes one at a time."
+  ],
+  catch:"Don't use the interview pattern when you already know exactly what you want; there's nothing hidden for it to surface. If a known transformation is being misread, use examples.",
+  trap:[
+   "Refining the prose when interpretation is inconsistent.",
+   "Sending interacting fixes one at a time.",
+   "The interview pattern for a known transformation.",
+   "Writing a full test suite when the question asks for the quickest fix to inconsistent interpretation. Practice answer: two or three input and output examples."
+  ],
+  rem:"Inconsistent reading: examples. Complex with edge cases: tests. Unfamiliar domain: interview. Interacting issues: one batched message. Independent issues: one at a time."
+},
+{ id:"s3-6", n:"3.6", title:"CI/CD Integration",
+  concept:[
+   "In a pipeline, Claude Code runs headless, with nobody there. Without dash P, it waits for keyboard input that never comes, and the job hangs. Dash P, or print, runs the prompt, writes to standard output, and exits.",
+   "Output format JSON returns an envelope with the result, session ID, and cost. JSON schema validates the final output, and the valid data sits in the structured output field. Check that field exists before using it.",
+   "Review with a separate, independent dash P call. The session that generated the code keeps its reasoning, so it's less likely to question it.",
+   "For re-reviews after new pushes, pass the previous findings into a fresh whole pull request run, and ask only for new or still-unaddressed issues. That avoids duplicate comments and keeps developers' trust.",
+   "CI runs read the project CLAUDE dot M D, so put testing standards, fixtures, and severity criteria there. Append system prompt adds your rules on top of the default prompt; system prompt replaces it entirely."
+  ],
+  catch:"Repeated findings are usually deliberate choices, like a hard-coded country list the developer decided to keep. So pass the previous findings in, and tell Claude not to re-report anything the developer chose not to act on. Otherwise duplicate comments train developers to ignore the review.",
+  trap:[
+   "Invented fixes. A CLAUDE HEADLESS environment variable and a dash dash batch flag don't exist, and redirecting input from dev null is only a workaround. The answer is always dash P.",
+   "Self-review in the same session that wrote the code.",
+   "The Batch API for blocking pre-merge checks. It can take up to twenty-four hours.",
+   "Reviewing only the latest commit's diff, or resuming the first review session. Pass the earlier findings into a fresh run instead."
+  ],
+  rem:"Hanging CI job: dash P. Machine-readable output: output format JSON, and read structured output. Review with an independent instance. Batch only when nothing is blocked."
+},
+{ id:"d3-recap", n:"", title:"Domain 3 recap", recap:true,
+  concept:[
+   "One. CLAUDE dot M D files are joined; nothing wins. Must-enforce rules go in settings or hooks. New teammate, inconsistent behaviour: user-level config.",
+   "Two. Skills are folders with SKILL dot M D, commands are flat files. Verbose skills use context fork.",
+   "Three. One file type across many folders: path-specific rules with globs.",
+   "Four. Ambiguity decides. Plan mode for design decisions and migrations, direct execution for known fixes.",
+   "Five. Inconsistent reading: examples. Edge cases: tests. Unfamiliar: interview. Interacting fixes: batch them.",
+   "Six. CI: dash P, JSON output read from structured output, independent review, and batch only for non-blocking work.",
+   "That's Domain 3."
+  ]}
+];
+
+const D4_SECTIONS = [
+{ id:"d4-intro", n:"", title:"Domain 4 overview", intro:true,
+  concept:[
+   "Domain 4: Prompt Engineering and Structured Output. It is twenty percent of the exam, with six sections, and it's the highest-scoring domain: the median first mock score is seventy-five percent.",
+   "The theme to listen for: match the technique to the symptom. And an answer built on vague wording is never the right one."
+  ]},
+{ id:"s4-1", n:"4.1", title:"System Prompts with Explicit Criteria",
+  concept:[
+   "Vague instructions like “be conservative” or “only report high-confidence findings” give the model nothing to act on. The lesson calls relying on them the biggest mistake in production prompt engineering.",
+   "Explicit criteria say what to report, like bugs and security issues; what to skip, like style preferences; and specific triggers, for example: flag a comment only when it contradicts what the code actually does.",
+   "False positives in one category destroy trust in every category. Forty percent wrong comment flags can make developers ignore a security category that's ninety-eight percent accurate.",
+   "Define severity levels with code examples, not prose. Unsanitised user input joined into a SQL query, labelled critical, leaves nothing to interpret.",
+   "Self-reported confidence is poorly calibrated. Use it to route low-confidence findings to humans, but only once explicit criteria are in place. Criteria first, routing second."
+  ],
+  catch:"The fix for one noisy category is to switch it off temporarily, refine its prompt with explicit criteria and code examples, and switch it back on only when its precision improves. Leaving it running keeps eroding trust in everything else.",
+  trap:[
+   "“Only report high-confidence findings” offered as an improvement.",
+   "A confidence threshold as the fix for false positives.",
+   "Keeping every category active while you fix the noisy one.",
+   "A second verification pass, or a bigger model with the same prompt. Practice answer: disable the documentation mismatch category while refining it."
+  ],
+  rem:"Eliminate any answer built on vague wording. Explicit categorical criteria, code examples for severity, and switch off a failing category while you fix it."
+},
+{ id:"s4-2", n:"4.2", title:"Few-Shot Prompting",
+  concept:[
+   "Few-shot prompting puts a few worked examples in the prompt, each pairing an input with the desired output and its reasoning. It's the strongest lever for consistent output, stronger than more instructions, thresholds, or temperature.",
+   "Use it for three symptoms: inconsistent formatting despite detailed instructions; inconsistent judgement on ambiguous cases, like the same pattern rated at different severities; and empty fields when data appears in an unexpected layout, like prose instead of a table.",
+   "Use two to four targeted examples. Fewer don't set a pattern; many more just add tokens.",
+   "Every example needs reasoning: why this action over the plausible alternatives. Without it, the model only learns surface matching and can't generalise.",
+   "Aim the examples at the specific cases that fail, not generic ones. That also cuts hallucination in extraction and false positives in review."
+  ],
+  catch:"Few-shot doesn't fix everything. Malformed JSON needs tool use with schemas. Invented values for missing fields need nullable schema fields. Totals that don't add up need a validation and retry loop.",
+  trap:[
+   "“Add more detailed instructions” for inconsistent formatting.",
+   "“Add many examples to cover everything.”",
+   "Confidence thresholds for inconsistent judgement.",
+   "In the question about tables versus narrative paragraphs: a bigger context window, a re-extraction retry, or converting the documents. The answer is examples covering both layouts."
+  ],
+  rem:"Detailed instructions but inconsistent results: few-shot examples, two to four, with reasoning. Match the symptom. Malformed structure: schemas. Fabrication: nullable fields. Bad sums: validation loops."
+},
+{ id:"s4-3", n:"4.3", title:"Structured Output with Tool Use",
+  concept:[
+   "With tool use, Claude replies by calling a tool whose arguments fill a JSON schema. That beats asking for JSON in the prompt, and it eliminates syntax errors like missing brackets or trailing commas.",
+   "Tool choice auto lets the model reply in text. Any forces a tool call but lets the model choose which one; use it when there are several extraction schemas and the document type is unknown. A forced, named tool guarantees one specific step, like extracting metadata first.",
+   "Tool choice applies per request. After a forced call, switch back to auto, or the model keeps calling the same tool in a loop.",
+   "Make fields that a source may lack optional or nullable. That's the main defence against fabrication, because the model can honestly return null.",
+   "Add an “unclear” option for genuinely ambiguous sources, an “other” option with a detail field for categories that may grow, and normalisation rules, like ISO dates, in the prompt."
+  ],
+  catch:"Tool use guarantees structure, not meaning. It won't stop line items that don't match the total, values in the wrong field, or invented values for required fields. Those need separate validation.",
+  trap:[
+   "Believing tool use with schemas prevents all extraction errors.",
+   "Relying on auto to guarantee a tool call.",
+   "Making every field required for completeness. In the practice question the model invents dates and amounts. Lowering temperature or switching to prompt-based JSON won't help. Make those fields nullable."
+  ],
+  rem:"Unknown document type and guaranteed structure: tool choice any. Stop fabrication: nullable fields. Schemas fix syntax; validation fixes meaning."
+},
+{ id:"s4-4", n:"4.4", title:"Validation, Retry, and Feedback Loops",
+  concept:[
+   "There are two kinds of error. Syntax errors, like malformed JSON, missing fields, or wrong types, are eliminated by strict tool use. Semantic errors have the right structure but wrong values, like line items that don't sum to the total, and they need validation logic outside the schema.",
+   "An effective retry sends three things back: the original document, the failed extraction, and the specific validation error. A retry without the specific error usually repeats the same mistake.",
+   "The most tested idea here: retries fix format mismatches, structural errors, misplaced values, and maths errors like a missed line item. They can't fix information that isn't in the source, data that only exists in a document the model wasn't given, or knowledge the model doesn't have.",
+   "Build self-correction into the schema. Extract both a calculated total and a stated total to flag discrepancies, and a conflict detected flag when the source contradicts itself. Extract both values rather than picking one.",
+   "A detected pattern field on each review finding lets you see which patterns get dismissed most, and refine those prompts. Pydantic validators enforce cross-field rules and produce error messages you can feed straight into the retry."
+  ],
+  catch:"Strict schemas and Pydantic aren't redundant. The schema catches syntax; validators catch business rules like sums. You need both.",
+  trap:[
+   "“Retries always work.” Information that's absent goes to human review, or null.",
+   "Naive retries without the specific error.",
+   "Resolving a source contradiction by retrying or guessing.",
+   "Dropping Pydantic after moving to strict tool use. In the practice question: retry document A with the four-fifty versus five-hundred discrepancy, and flag document B for review, because the department field isn't in the source."
+  ],
+  rem:"Retry only what's fixable, and always include the specific error. Missing from the source: human review or null. Contradictory source: extract both values and flag it."
+},
+{ id:"s4-5", n:"4.5", title:"Batch Processing Strategies",
+  concept:[
+   "The Message Batches API costs fifty percent less, but it can take up to twenty-four hours, with no latency guarantee.",
+   "The matching rule, the most tested idea here. Blocking work, where someone is waiting, like pre-merge checks, stays synchronous. Latency-tolerant work, like overnight debt reports, weekly audits, and nightly test generation, goes to batch.",
+   "Each request carries a custom I D that links it to its result. When items fail, resubmit only those I Ds, with targeted fixes like chunking big documents. Resubmitting the whole batch pays again for what already succeeded.",
+   "Schedule backwards from the deadline. A thirty-hour deadline minus the twenty-four-hour worst case leaves six hours of buffer, so submit every four hours. Every six hours leaves no margin.",
+   "Refine prompts on five to ten sample documents before the full run. Ninety percent first-pass success on a thousand documents means a hundred retries; sixty percent means four hundred."
+  ],
+  catch:"A batch item can't run your own tool mid-request and carry on from the result. If a workflow needs that, run that step synchronously.",
+  trap:[
+   "“Switch everything to batch for the saving.”",
+   "“Results usually come back quickly, so the deadline is fine.” Design for the twenty-four-hour maximum.",
+   "A timeout fallback to real time for blocking work. The developer is still left waiting.",
+   "Practice answer: batch the overnight debt report only, and keep pre-merge checks real time."
+  ],
+  rem:"Blocking stays synchronous; latency-tolerant goes to batch. The deadline minus twenty-four hours is your buffer. Resubmit only the failed custom I Ds, with changes."
+},
+{ id:"s4-6", n:"4.6", title:"Multi-Instance and Multi-Pass Review",
+  concept:[
+   "Same-session self-review is weak, because the model keeps its original reasoning and tends to confirm its own choices. An independent instance, with no prior reasoning, catches more.",
+   "A single pass over a large multi-file review suffers attention dilution: deep comments on some files, shallow ones on others, and contradictory findings on identical code.",
+   "The fix is two passes. Pass one is a focused review of each file. Pass two is a separate integration pass over all the findings, checking data flow, API contracts, and contradictions. Only the integration pass catches a checkout file sending a total as text while payments expects a number.",
+   "Bigger context windows don't fix dilution. It's about the quality of attention, not capacity.",
+   "Route by confidence, high to developers and low to human review, but only after calibrating the scores on labelled examples, like past pull requests with known answers."
+  ],
+  catch:"This architecture costs more than a single pass. It's justified where review failures are expensive, like CI pipelines, financial extraction, or compliance.",
+  trap:[
+   "Same-session self-review, including “review carefully” instructions or extended thinking in the generating session.",
+   "A single pass for a large multi-file pull request.",
+   "A bigger model or context window as the fix.",
+   "In the fourteen-file question: making developers split their pull requests, or three full passes with two-out-of-three voting. The answer is per-file passes plus a cross-file integration pass."
+  ],
+  rem:"Better review means a separate instance. Big reviews mean per-file passes plus an integration pass. Raw confidence isn't ready for routing until it's calibrated."
+},
+{ id:"d4-recap", n:"", title:"Domain 4 recap", recap:true,
+  concept:[
+   "One. Explicit criteria, never vague wording. Switch off a noisy category while you fix it.",
+   "Two. Inconsistent output: two to four few-shot examples, with reasoning.",
+   "Three. Tool use for structure, any for unknown document types, nullable fields against fabrication.",
+   "Four. Retry with the specific error, and only when it's fixable. Absent information goes to a human.",
+   "Five. Blocking stays synchronous, latency-tolerant goes to batch. Resubmit only the failures.",
+   "Six. Independent reviewers, per-file plus integration passes, and calibrated confidence.",
+   "That's Domain 4."
+  ]}
+];
+
+const D5_SECTIONS = [
+{ id:"d5-intro", n:"", title:"Domain 5 overview", intro:true,
+  concept:[
+   "Domain 5: Context Management and Reliability. It is fifteen percent of the exam, with six sections, and the median first mock score is sixty-four percent.",
+   "The theme to listen for: structural problems need structural fixes. Telling the model to pay more attention is never the answer."
+  ]},
+{ id:"s5-1", n:"5.1", title:"Context Window Management",
+  concept:[
+   "Summarising old turns frees space but destroys specifics. A refund of two hundred forty-seven dollars eighty-three on order eight eight nine one becomes “the customer wants a refund for a recent order”.",
+   "The fix is a persistent case facts block: amounts, dates, and order numbers kept in a structured block outside the summarised history, included in every prompt, with one entry per issue.",
+   "Lost in the middle: models handle the start and end of long inputs well, but miss things in the middle. Fix it structurally: a key findings summary first, then the details under clear section headings.",
+   "Trim verbose tool results, say from forty fields down to five, in a post tool use hook or in the tool itself, before they enter the history.",
+   "The API is stateless, so every request needs the full history. Prompt caching reuses a stable prefix, so put constant content first and changing content last. The exam only tests that caching exists and what it's for."
+  ],
+  catch:"Telling the summariser to keep every number word for word doesn't work reliably. In the practice question, it already had that instruction and still failed. Prompt-only fixes don't solve structural problems.",
+  trap:[
+   "“Summarisation is safe for transactional data.”",
+   "“Tell the model to pay attention to everything” as the fix for lost in the middle.",
+   "Keeping full tool results just in case.",
+   "A bigger context window, or external retrieval, instead of the case facts block."
+  ],
+  rem:"Amounts or dates lost after summarising: a persistent case facts block. Middle content missed: restructure, with key findings first. Trim tool output before it enters the history."
+},
+{ id:"s5-2", n:"5.2", title:"Escalation and Ambiguity Resolution",
+  concept:[
+   "There are three valid escalation triggers. One: the customer explicitly asks for a human, so escalate in that same reply, with no investigating first. Two: a policy gap, where the policy is silent. Three: genuine inability to make progress, after a real attempt.",
+   "A policy violation is not a gap. Declining a refund outside the return window has a documented answer, so the agent gives it.",
+   "Two triggers are unreliable: sentiment, because frustration doesn't track complexity, and self-reported confidence scores, which are poorly calibrated.",
+   "A frustrated customer with a simple issue: acknowledge the frustration and offer the fix. If they repeat that they want a human, escalate then.",
+   "Several customer records match a name: ask for more identifiers, like an email, phone number, or order number. Never pick one by recency or activity, or you may expose or act on the wrong account."
+  ],
+  catch:"The first fix for poor escalation is the prompt: explicit escalation criteria plus few-shot examples of escalate versus resolve, including the handoff structure. Sentiment models and classifiers come later, if at all.",
+  trap:[
+   "Escalating on frustration or negative sentiment.",
+   "Routing on self-reported confidence. An agent that escalates easy cases while attempting hard ones points to this.",
+   "Trying to resolve the issue before honouring an explicit request for a human.",
+   "Picking one of several matching records by recency. Practice answer: explicit criteria with few-shot examples in the system prompt."
+  ],
+  rem:"Escalate on an explicit request, a policy gap, or proven inability. Never on sentiment or self-confidence. Ambiguous match: ask for identifiers. Fix the prompt before adding infrastructure."
+},
+{ id:"s5-3", n:"5.3", title:"Error Propagation in Multi-Agent Systems",
+  concept:[
+   "A failing subagent should return structured error context with four parts: the failure type, the attempted action, any partial results, and alternative approaches.",
+   "Failure types: transient, like timeouts, may succeed on retry. Validation needs a corrected query. Business needs escalation or an alternative. Permission needs an authorisation change.",
+   "Include the exact tool, query, parameters, and date range; “search failed” gives the coordinator nothing. And keep any partial results.",
+   "Subagents should recover locally from transient failures first, with retries or fallback sources, and pass up only what they can't resolve.",
+   "The synthesis step should add coverage annotations: which areas are well supported and which have gaps, like “academic studies are limited because the database was unavailable”."
+  ],
+  catch:"Access failure versus valid empty result. An access failure never reached the data, so a retry may help. A valid empty result ran and found nothing; that is the answer, and retrying wastes resources. The lesson says candidates commonly get this wrong.",
+  trap:[
+   "Silent suppression: catching a timeout and returning an empty success. It's the most dangerous pattern, because nobody can see the gap.",
+   "Workflow termination: one failure stops the whole pipeline, and everyone else's completed work is lost.",
+   "A generic “search unavailable” after retries, which hides the details needed to recover.",
+   "Retrying a valid empty result."
+  ],
+  rem:"Subagent timeout questions: structured error context, meaning type, attempted action, partial results, and alternatives. Never suppress, and never stop everything."
+},
+{ id:"s5-4", n:"5.4", title:"Codebase Exploration and Context Degradation",
+  concept:[
+   "Context degradation is when an agent stops using its specific earlier findings, like calling the order repository class “the typical repository pattern”. The cause is attention, not capacity: verbose tool output pushes earlier findings back.",
+   "Scratchpad files are the main fix. The agent writes key findings, like class names, file paths, and dependency chains, to a file and rereads it. Start the scratchpad at the beginning of a long session, not as a rescue.",
+   "Subagent delegation keeps verbose exploration in isolated contexts, and returns structured summaries. The main value is isolation; running in parallel is secondary.",
+   "Between phases, inject a summary of the phase one findings into each phase two subagent's prompt, or they'll redo the work.",
+   "Use slash compact proactively, with instructions on what to keep. For crashes, each agent saves a state manifest: session I D, current phase, explored paths, key findings, and next steps."
+  ],
+  catch:"Subagents don't inherit the parent's history. And copying the full transcript into each one can blow the budget, so inject a summary instead.",
+  trap:[
+   "Enlarging the context window to fix degradation.",
+   "Preloading the entire codebase structure before exploring.",
+   "Restarting the session without saving findings first.",
+   "Using slash compact only when you hit the limit."
+  ],
+  rem:"“Typical patterns” instead of specifics: scratchpad files. Subagents are for isolation. Compact proactively. Crash resilience: a structured state manifest."
+},
+{ id:"s5-5", n:"5.5", title:"Human Review and Confidence Calibration",
+  concept:[
+   "The order before automating: measure accuracy by document type and field; calibrate confidence on labelled validation sets; set calibrated thresholds; use stratified random sampling for ongoing checks; and only then reduce review, one segment at a time.",
+   "Aggregate accuracy hides weak segments. Ninety-seven percent overall can mean ninety-nine and a half on standard invoices, but forty-five percent on international formats.",
+   "Raw confidence isn't accuracy. A score of point nine might be right ninety-four percent of the time for dates, but eighty-two percent for amounts. Calibrate per field and document type.",
+   "Stratified random sampling draws from every segment, including high-confidence items, to confirm accuracy holds and to catch new error patterns.",
+   "Prioritise reviewer time by uncertainty: low-confidence fields, contradictory sources, weak document types. The queue should reorder itself, not run first in, first out."
+  ],
+  catch:"Sampling only low-confidence items misses the real danger. High-confidence items are automated and unseen, so only sampling them can catch a new systematic error.",
+  trap:[
+   "Using aggregate accuracy to justify automating every high-confidence extraction.",
+   "Treating raw confidence scores as probabilities.",
+   "Spreading reviewers evenly, or serving items in arrival order.",
+   "In the practice question: raising the threshold to ninety-nine percent, or worrying about drift. The answer is that aggregates hide per-type weakness, and confidence needs calibrating."
+  ],
+  rem:"Validate by segment, calibrate before you trust confidence, sample high-confidence items too, and send the most uncertain items to humans first."
+},
+{ id:"s5-6", n:"5.6", title:"Information Provenance and Multi-Source Synthesis",
+  concept:[
+   "Provenance means knowing where each claim comes from. A claim-source mapping has five fields: the claim, the source URL, the document name, a supporting excerpt, and the publication date.",
+   "Attribution is most often lost at synthesis, because summarising paraphrases. The fix: subagents output structured mappings, the synthesis agent is told to keep them, and the report has inline citations.",
+   "Separate well-established findings, backed by several independent sources, from contested or single-source ones.",
+   "When sources conflict, annotate, don't resolve. Show both values with their sources and dates, and let the coordinator or the reader decide.",
+   "Check dates first. Different numbers from different years may be a trend, not a contradiction. And match the format to the content: tables for financial data, prose for news, lists for technical findings."
+  ],
+  catch:"Holding the report for a human looks safe, but in the practice question, reports go out on a schedule with no review step. The lesson's approach is to annotate the conflict and surface it, not to stop the pipeline.",
+  trap:[
+   "Keeping only the most recent source.",
+   "Averaging the two numbers. That invents a figure no source reported.",
+   "Letting synthesis paraphrase without carrying the mappings forward.",
+   "Rendering everything in a single format."
+  ],
+  rem:"Conflicting sources: report both values, each with its source and date. Attribution breaks at synthesis. Never pick by recency, and never average."
+},
+{ id:"d5-recap", n:"", title:"Domain 5 recap", recap:true,
+  concept:[
+   "One. A case facts block for exact values, key findings first, and trimmed tool output.",
+   "Two. Escalate on a request, a policy gap, or proven inability. Never on sentiment. Ask for identifiers.",
+   "Three. Structured error context. No silent suppression, and no stopping everything.",
+   "Four. Scratchpads against degradation, subagents for isolation, state manifests for crashes.",
+   "Five. Validate by segment, calibrate confidence, and sample high-confidence items too.",
+   "Six. Annotate conflicts with source and date. Never pick the newest, and never average.",
+   "That's the whole exam, all five domains. See you tomorrow."
+  ]}
+];
+
+// ---------- DOMAINS ----------
+const DOMAINS=[
+ {key:"d1",n:"D1",title:"Agentic Architecture & Orchestration",weight:"27%",median:"64%",secs:D1_SECTIONS},
+ {key:"d2",n:"D2",title:"Tool Design & MCP Integration",weight:"18%",median:"64%",secs:D2_SECTIONS},
+ {key:"d3",n:"D3",title:"Claude Code Configuration & Workflows",weight:"20%",median:"58%",secs:D3_SECTIONS},
+ {key:"d4",n:"D4",title:"Prompt Engineering & Structured Output",weight:"20%",median:"75%",secs:D4_SECTIONS},
+ {key:"d5",n:"D5",title:"Context Management & Reliability",weight:"15%",median:"64%",secs:D5_SECTIONS}
+];
+const SECTIONS=[],DOM_START=[],DOM_END=[];
+DOMAINS.forEach((D,di)=>{DOM_START[di]=SECTIONS.length;D.secs.forEach(s=>{s.dom=di;SECTIONS.push(s);});DOM_END[di]=SECTIONS.length-1;});
+
+// ---------- RENDER ----------
+const ORD=["First","Second","Third","Fourth","Fifth","Sixth"];
+const main=document.getElementById('main'), tabs=document.getElementById('tabs');
+const SEC_LINES=[], DOM_EL=[], TAB_EL=[];
+function span(parent,text){const s=document.createElement('span');s.className='s';s.textContent=text;parent.appendChild(s);return s;}
+
+DOMAINS.forEach((D,di)=>{
+  const t=document.createElement('button');t.className='tab';t.type='button';
+  t.innerHTML=`<b>${D.n}</b><small>${D.weight}</small>`;t.title=D.title;
+  t.addEventListener('click',()=>{ try{location.hash='#'+D.key;}catch(e){} selectDomain(di,true); });
+  tabs.appendChild(t);TAB_EL[di]=t;
+  const wrap=document.createElement('div');wrap.className='domain';wrap.id='dom-'+D.key;wrap.hidden=true;
+  const dh=document.createElement('div');dh.className='dom-head';
+  const info=document.createElement('div');
+  info.innerHTML=`<div class="eyebrow">${D.n} · ${D.weight} of exam · mock median ${D.median}</div><h2 class="dom-title">${D.title}</h2>`;
+  const pb=document.createElement('button');pb.className='play-sec';pb.textContent='▶ Play domain';
+  pb.addEventListener('click',()=>play(DOM_START[di],'domain'));
+  dh.append(info,pb);wrap.appendChild(dh);
+  main.appendChild(wrap);DOM_EL[di]=wrap;
+});
+
+SECTIONS.forEach((S,i)=>{
+  const L=[];SEC_LINES[i]=L;let k=0;
+  const push=(text,el,rem)=>L.push({id:i+'-'+(k++),text,el,rem,sec:i});
+  const card=document.createElement('section');card.className='sec';card.id=S.id;
+  const head=document.createElement('div');head.className='sec-head';
+  const h=document.createElement('h2');
+  if(S.n){const n=document.createElement('span');n.className='num';n.textContent=S.n;h.appendChild(n);}
+  h.appendChild(document.createTextNode(S.title));
+  const b=document.createElement('button');b.className='play-sec';b.textContent='▶ Play';
+  b.addEventListener('click',()=>play(i,'section'));
+  head.append(h,b);card.appendChild(head);
+  push(S.n?`Section ${S.n}. ${S.title}.`:`${S.title}.`,h,true);
+
+  if(S.intro||S.recap){
+    const blk=document.createElement('div');blk.className='blk '+(S.recap?'rem':'concept');
+    const list=document.createElement(S.recap?'ul':'div');
+    S.concept.forEach(c=>{const li=document.createElement(S.recap?'li':'p');if(!S.recap){li.className='t';li.style.margin='0 0 6px';}
+      push(c,span(li,c),!!S.recap);list.appendChild(li);});
+    blk.appendChild(list);card.appendChild(blk);
+  }else{
+    let blk=document.createElement('div');blk.className='blk concept';blk.innerHTML='<div class="lab">Concept</div>';
+    let ol=document.createElement('ol');
+    S.concept.forEach((c,j)=>{const li=document.createElement('li');const el=span(li,c);ol.appendChild(li);
+      push((j===0?'The concept. ':'')+ORD[j]+'. '+c,el,false);});
+    blk.appendChild(ol);card.appendChild(blk);
+    blk=document.createElement('div');blk.className='blk catch';blk.innerHTML='<div class="lab">The catch</div>';
+    let p=document.createElement('p');p.className='t';push('Now, the catch. '+S.catch,span(p,S.catch),false);
+    blk.appendChild(p);card.appendChild(blk);
+    blk=document.createElement('div');blk.className='blk trap';blk.innerHTML='<div class="lab">Exam trap — wrong answers they bait you with</div>';
+    let ul=document.createElement('ul');
+    S.trap.forEach((c,j)=>{const li=document.createElement('li');const el=span(li,c);ul.appendChild(li);
+      push((j===0?'The exam trap. These are the wrong answers they will bait you with. One: ':(j===S.trap.length-1?'And finally: ':'Next: '))+c,el,false);});
+    blk.appendChild(ul);card.appendChild(blk);
+    blk=document.createElement('div');blk.className='blk rem';blk.innerHTML='<div class="lab">Must remember</div>';
+    p=document.createElement('p');p.className='t';push('If you remember one thing from this section. '+S.rem,span(p,S.rem),true);
+    blk.appendChild(p);card.appendChild(blk);
+  }
+  DOM_EL[S.dom].appendChild(card);
+});
+const LINE_BY_ID={};SEC_LINES.flat().forEach(l=>LINE_BY_ID[l.id]=l);
+
+// ---------- STATE / HELPERS ----------
+const $=id=>document.getElementById(id);
+const statusEl=$('status'),playBtn=$('play'),rateSel=$('rate'),voiceSel=$('voice'),remOnly=$('remOnly'),autoNext=$('autoNext'),warn=$('warn');
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+const sr=load('d1rate');if(sr)rateSel.value=sr;
+if(load('d1rem')==='1')remOnly.checked=true;
+remOnly.onchange=()=>store('d1rem',remOnly.checked?'1':'0');
+if(load('d1auto')==='0')autoNext.checked=false;
+autoNext.onchange=()=>store('d1auto',autoNext.checked?'1':'0');
+
+let curDom=0;
+function selectDomain(di,scrollTop){
+  curDom=di; store('dom',String(di));
+  DOM_EL.forEach((el,j)=>el.hidden=(j!==di)); TAB_EL.forEach((t,j)=>t.classList.toggle('on',j===di));
+  if(scrollTop) window.scrollTo({top:0,behavior:'smooth'});
+}
+function domFromHash(){const k=(location.hash||'').slice(1);const j=DOMAINS.findIndex(D=>D.key===k);return j;}
+window.addEventListener('hashchange',()=>{const j=domFromHash();if(j>=0&&j!==curDom)selectDomain(j,true);});
+(function(){let j=domFromHash();if(j<0){const s=parseInt(load('dom'),10);j=(s>=0&&s<DOMAINS.length)?s:0;}selectDomain(j,false);})();
+
+let engine=null,tts=null,state='idle',curSec=0,curLast=0,runId=0,lastId=null,resumeAt=null;
+function secLabel(i){const S=SECTIONS[i];return DOMAINS[S.dom].n+' · '+(S.n?S.n+' '+S.title:S.title);}
+function linesFor(i){return SEC_LINES[i].filter(l=>!remOnly.checked||l.rem);}
+function rate(){return Math.min(1.5,Math.max(0.7,parseFloat(rateSel.value)||1));}
+function clearHL(){document.querySelectorAll('.s.now').forEach(e=>e.classList.remove('now'));}
+function showLine(l){
+  clearHL(); if(l.el && l.el.tagName!=='H2') l.el.classList.add('now');
+  const S=SECTIONS[l.sec];
+  if(curSec!==l.sec || !document.querySelector('.sec.active')){
+    if(S.dom!==curDom) selectDomain(S.dom,false);
+    document.querySelectorAll('.sec.active').forEach(e=>e.classList.remove('active'));
+    const card=document.getElementById(S.id);card.classList.add('active');
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  curSec=l.sec; statusEl.textContent=(engine==='claude'?'🔊 Claude voice · ':'🔊 ')+secLabel(l.sec);
+}
+let wake=null;
+async function keepAwake(on){
+  try{
+    if(on && !wake && navigator.wakeLock && !document.hidden){ wake=await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{wake=null;}); }
+    if(!on && wake){ const w=wake; wake=null; await w.release(); }
+  }catch(e){ wake=null; }
+}
+function setUI(s){ state=s; keepAwake(s==='speaking'||s==='starting');
+  playBtn.textContent = s==='paused'?'▶ Resume' : (s==='idle'?'▶ Play':'❚❚ Pause'); }
+function finished(msg){setUI('idle');clearHL();document.querySelectorAll('.sec.active').forEach(e=>e.classList.remove('active'));if(msg)statusEl.textContent=msg;}
+function lastFor(i,mode){ if(autoNext.checked) return SECTIONS.length-1; return mode==='section'? i : DOM_END[SECTIONS[i].dom]; }
+
+// ---------- ENGINE DETECTION ----------
+const ready=(async()=>{
+  await null;
+  try{ if(window.claude && typeof window.claude.use==='function') tts=await window.claude.use('tts'); }catch(e){tts=null;}
+  if(tts){
+    engine='claude';
+    const names=["buttery","airy","glassy","rounded"];
+    voiceSel.innerHTML=names.map(n=>`<option value="${n}">${n[0].toUpperCase()+n.slice(1)}</option>`).join('');
+    const sv=load('d1cvoice'); if(sv&&names.includes(sv)) voiceSel.value=sv;
+    try{ tts.setRate && tts.setRate(rate()); }catch(e){}
+    tts.onState(({state:s,reason})=>{
+      if(s==='idle'){
+        if(reason==='completed') finished('Finished. Tap Play to go again.');
+        else if(reason==='not_granted') finished('Reading aloud is turned off for this page (Permissions menu).');
+        else if(reason==='rate_limited') finished('Voice limit reached for now. Try again in a bit.');
+        else if(reason==='replaced') {}
+        else if(reason==='hidden'){ resumeAt={sec:curSec,id:lastId,last:curLast}; setUI('paused'); clearHL();
+          statusEl.textContent='Paused when the screen locked. Tap Resume to pick up in '+secLabel(curSec)+'.'; }
+        else finished(state==='idle'?null:'Stopped. Tap Play to continue.');
+      } else setUI(s==='paused'?'paused':'speaking');
+    });
+    tts.onLine(({id})=>{ const l=LINE_BY_ID[id]; if(l){ lastId=id; showLine(l);} });
+    statusEl.textContent='Claude voice ready. Pick a domain and tap Play.';
+  } else if(window.speechSynthesis && typeof SpeechSynthesisUtterance!=='undefined'){
+    engine='browser'; setupBrowserVoices();
+    warn.textContent='The Claude voice isn’t available in this view (it doesn’t run in the Claude mobile app or Safari). Using your device’s voice instead. For the Claude voice, open this page in Chrome.';
+    warn.style.display='block';
+  } else {
+    engine='none'; playBtn.disabled=true;
+    warn.textContent='Audio can’t play in this view. Open this page’s link in Chrome (desktop or Android) to hear it in the Claude voice. The full script is below to read.';
+    warn.style.display='block';
+  }
+})();
+
+rateSel.onchange=()=>{store('d1rate',rateSel.value); if(engine==='claude'){try{tts.setRate&&tts.setRate(rate())}catch(e){}} else if(engine==='browser'&&state!=='idle') bPlay(bStartSec,curLast,bIdx);};
+voiceSel.onchange=()=>{ if(engine==='claude'){store('d1cvoice',voiceSel.value); if(state!=='idle') cPlay(curSec,curLast,lastId);} else {const v=bVoices[+voiceSel.value];store('d1voice',v?v.name:''); if(state!=='idle') bPlay(bStartSec,curLast,bIdx);} };
+
+async function play(i,mode){
+  await ready; const last=lastFor(i,mode);
+  if(engine==='claude') return cPlay(i,last);
+  if(engine==='browser') return bPlay(i,last,0);
+}
+
+// ---------- CLAUDE VOICE ----------
+function cPlay(i,last,startId){
+  resumeAt=null; const my=++runId; curSec=i; curLast=last; setUI('starting'); statusEl.textContent='Starting…';
+  const opts={voice:voiceSel.value||'buttery',language:'en'};
+  const toLines=j=>{let ls=linesFor(j); if(j===i&&startId){const k=ls.findIndex(l=>l.id===startId); if(k>0) ls=ls.slice(k);} return ls.map(l=>({text:l.text,id:l.id}));};
+  function feed(j,first){
+    if(my!==runId||j>last) return;
+    const pr = first? tts.speak(toLines(j),opts) : tts.add(toLines(j),opts);
+    pr.then(()=>{ if(my===runId) feed(j+2,false); })
+      .catch(err=>{ if(my!==runId) return; const c=err&&err.code;
+        if(c==='no_gesture'){ resumeAt={sec:curSec,id:lastId||startId,last}; setUI('paused'); statusEl.textContent='Tap Resume to pick up in '+secLabel(curSec)+'.'; }
+        else if(c==='not_granted') finished('Reading aloud is turned off for this page (Permissions menu).');
+        else if(c==='rate_limited') finished('Voice limit reached for now. Try again in a bit.');
+        else if(c==='busy') finished('Microphone is in use. Try again in a moment.');
+        else if(c!=='stopped') finished('Audio hiccup. Tap Play on the section to retry.');
+        runId++; });
+  }
+  feed(i,true); feed(i+1,false);
+}
+
+// ---------- DEVICE VOICE FALLBACK ----------
+let bVoices=[],bIdx=0,bToken=0,bQueue=[],bStartSec=0;
+function setupBrowserVoices(){
+  const fill=()=>{bVoices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    const saved=load('d1voice');
+    voiceSel.innerHTML='<option value="">Default</option>'+bVoices.map((v,i)=>`<option value="${i}">${v.name.replace(/[<>&"]/g,'')} (${v.lang})</option>`).join('');
+    if(saved){const k=bVoices.findIndex(v=>v.name===saved);if(k>=0)voiceSel.value=String(k);}};
+  fill(); speechSynthesis.onvoiceschanged=fill;
+}
+function bPlay(i,last,startIdx){
+  const my=++bToken; speechSynthesis.cancel(); bStartSec=i; curSec=i; curLast=last;
+  bQueue=[];
+  for(let j=i;j<=last;j++) linesFor(j).forEach(l=>{(l.text.match(/[^.!?]+[.!?]+[”"']?|[^.!?]+$/g)||[l.text]).forEach(t=>{t=t.trim();if(t)bQueue.push({t,l});});});
+  bIdx=startIdx&&startIdx<bQueue.length?startIdx:0; setUI('speaking');
+  const next=()=>{ if(my!==bToken) return; if(bIdx>=bQueue.length){finished('Finished. Tap Play to go again.');return;}
+    const q=bQueue[bIdx]; showLine(q.l);
+    const u=new SpeechSynthesisUtterance(q.t); u.rate=parseFloat(rateSel.value)||1; u.lang='en-US';
+    const v=bVoices[+voiceSel.value]; if(voiceSel.value!==''&&v) u.voice=v;
+    u.onend=()=>{ if(my!==bToken) return; bIdx++; setTimeout(next,120); };
+    u.onerror=e=>{ if(my!==bToken) return; if(e.error==='not-allowed'){finished('Your device blocked audio here. Open the page in Chrome.');return;} bIdx++; next(); };
+    speechSynthesis.speak(u);
+  };
+  setTimeout(next,60);
+}
+
+// ---------- CONTROLS ----------
+playBtn.onclick=async()=>{
+  await ready;
+  if(engine==='claude'){
+    if(state==='speaking'||state==='starting'){ try{await tts.pause()}catch(e){} return; }
+    if(state==='paused'){ if(resumeAt){const r=resumeAt; return cPlay(r.sec,r.last,r.id);} try{await tts.resume()}catch(e){} return; }
+    return cPlay(DOM_START[curDom],lastFor(DOM_START[curDom],'domain'));
+  }
+  if(engine==='browser'){
+    if(state==='speaking'){ bToken++; speechSynthesis.cancel(); setUI('paused'); return; }
+    if(state==='paused'){ return bPlay(bStartSec,curLast,bIdx); }
+    return bPlay(DOM_START[curDom],lastFor(DOM_START[curDom],'domain'),0);
+  }
+};
+$('stop').onclick=async()=>{ await ready; runId++; bToken++; resumeAt=null;
+  if(engine==='claude'){try{await tts.stop()}catch(e){}} else if(engine==='browser') speechSynthesis.cancel();
+  finished('Stopped. Tap Play to start this domain from the top.'); };
+let bWasPlaying=false;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(engine==='browser' && state==='speaking'){ bWasPlaying=true; bToken++; speechSynthesis.cancel(); setUI('paused');
+      statusEl.textContent='Paused when the screen locked. Picking up in '+secLabel(curSec)+'.'; }
+    return;
+  }
+  if(engine==='claude' && resumeAt){ const r=resumeAt;
+    setTimeout(()=>{ if(resumeAt===r && !document.hidden) cPlay(r.sec,r.last,r.id); },400); }
+  if(engine==='browser' && bWasPlaying){ bWasPlaying=false; setTimeout(()=>bPlay(bStartSec,curLast,bIdx),400); }
+});
+const busy=()=>state!=='idle';
+$('next').onclick=()=>{ const base=busy()?curSec:DOM_START[curDom]-1; play(Math.min(base+1,SECTIONS.length-1),'domain'); };
+$('prev').onclick=()=>{ const base=busy()?curSec:DOM_START[curDom]+1; play(Math.max(base-1,0),'domain'); };
+
+</script>
+</body>
+</html>

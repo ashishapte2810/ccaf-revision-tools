@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<!--
+  Claude Certified Architect – Foundations (CCAR-F) revision tools
+  Created by Ashish, 2026. Licensed under CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+  Share and adapt with credit to the author; no commercial use without permission.
+  Study content based on the aicertguides.com CCAR-F lessons and Anthropic's official exam guide.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ashish">
+<meta name="copyright" content="© 2026 Ashish. CC BY-NC 4.0">
+
+<title>Claude Architect Foundation — Knowledge Map with Diagrams</title>
+<style>
+:root{
+  --bg:#0e0d0c;--panel:#171513;--panel2:#1e1b18;--line:#2c2823;--ink:#efe9df;--muted:#a59d90;--faint:#6f685e;
+  --amber:#e3a44b;--concept:#3987e5;--bait:#d95926;--theme:#9085e9;--section:#9c9488;--ok:#199e70;--hl:rgba(227,164,75,.16);
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f7f4ee;--panel:#fffdf9;--panel2:#f1ece3;--line:#e2dbcf;--ink:#1d1b18;--muted:#6a645a;--faint:#9a9286;
+    --amber:#9a5a0c;--concept:#2a78d6;--bait:#e05f2c;--theme:#6250d6;--section:#8f887d;--ok:#1baf7a;--hl:rgba(154,90,12,.12);}
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--amber);display:grid;place-items:center;color:var(--amber);font-weight:700;font-size:13px;flex:none}
+.brand b{font-size:15px;white-space:nowrap}.brand small{color:var(--muted);font-size:12px;display:block;line-height:1.2}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:auto}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{width:90px;height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+/* LIST */
+#listView{max-width:1180px;margin:0 auto;padding:16px}
+.intro{color:var(--muted);margin:2px 0 14px;max-width:820px}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+@media (max-width:900px){.refs{grid-template-columns:1fr}}
+details.ref{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0}
+details.ref>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:650;display:flex;align-items:center;gap:8px}
+details.ref>summary::-webkit-details-marker{display:none}
+details.ref>summary .dot{width:9px;height:9px;border-radius:50%}
+details.ref>summary .cnt{margin-left:auto;color:var(--faint);font-weight:500;font-size:13px}
+details.ref .body{padding:0 14px 12px;font-size:14px}
+.ref ul{margin:0;padding-left:18px}.ref li{margin:6px 0}
+.ref .k{font-weight:600}.ref .m{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{border-color:var(--amber);color:var(--ink);background:var(--hl)}
+.filters input[type=search],.filters select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:14px}
+.filters input[type=search]{flex:1;min-width:160px}
+.filters label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+table.idx{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.idx th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.idx > tbody > tr > td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.idx tr.row{cursor:pointer}.idx tr.row:hover td{background:var(--panel2)}
+.idx tr.row.open td{background:var(--panel2)}
+.idx tr.row.done .nm{color:var(--muted)}
+.num{color:var(--faint);font-variant-numeric:tabular-nums;font-size:13px}
+.nm{font-weight:650}.rl{color:var(--muted);font-size:14px;margin-top:2px}
+.dchip{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:0 4px 4px 0;color:var(--muted);white-space:nowrap}
+.dchip.home{border-color:var(--amber);color:var(--amber)}
+.secs{font-size:13px;color:var(--muted)}
+.chk{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--faint);display:grid;place-items:center;cursor:pointer;background:transparent;padding:0;flex:none}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.idx tr.detail > td{background:var(--bg);padding:0}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+@media (max-width:760px){
+  .idx thead{display:none}
+  .idx,.idx tbody,.idx tr,.idx td{display:block;width:100%}
+  .idx tr.row{display:grid;grid-template-columns:32px 1fr;gap:0 8px;padding:12px;border-bottom:1px solid var(--line)}
+  .idx tr.row td{border:0;padding:0;background:transparent!important}
+  .idx tr.row td.c-chk{grid-row:span 3}
+  .idx tr.row td.c-num{display:none}
+  .idx tr.row td.c-dom{margin-top:6px}
+}
+/* DETAIL (shared) */
+.det{padding:16px 18px 18px}
+.det h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+.det .meta{color:var(--muted);font-size:13px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.det .rule{border-left:3px solid var(--amber);background:var(--hl);padding:9px 12px;border-radius:0 8px 8px 0;font-weight:600;margin:0 0 14px}
+.det h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 6px}
+.det ol{margin:0;padding-left:20px}.det ol li{margin:5px 0}
+.det ul.know{margin:0;padding-left:18px;color:var(--ink)}.det ul.know li{margin:5px 0;font-size:14.5px}.det ul.know li::marker{color:var(--amber)}
+.sq{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;color:#1a1206;background:var(--amber);border-radius:5px;padding:1px 6px;margin:0 6px 3px 0;vertical-align:1px}
+.trig{display:flex;flex-wrap:wrap;gap:6px}
+.trig span{font-size:13px;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--concept) 14%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--concept) 40%,transparent)}
+.apps{width:100%;border-collapse:collapse;font-size:14px}
+.apps th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding:6px 8px;border-bottom:1px solid var(--line);font-weight:600}
+.apps td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.apps td.s{white-space:nowrap;font-weight:650;color:var(--amber)}
+.apps .bait{color:var(--bait)}
+.apps .ans b{color:var(--ok)}
+.apps .why{color:var(--muted);display:block;margin-top:3px;font-size:13px}
+@media (max-width:760px){
+  .apps thead{display:none}.apps,.apps tbody,.apps tr,.apps td{display:block}
+  .apps tr{padding:10px 0;border-bottom:1px solid var(--line)}.apps td{border:0;padding:3px 0}
+  .apps td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+}
+.cfbox{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:6px}
+.cfbox b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lk{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 9px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lk .dot{width:8px;height:8px;border-radius:50%}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--amber);border-color:var(--amber);color:#1a1206}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+/* MAP */
+#mapView{position:fixed;inset:var(--topH,57px) 0 0 0;display:none}
+body.map #mapView{display:block}body.map #listView{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--panel) 70%,var(--bg)) 0%,var(--bg) 70%)}
+#cv.drag{cursor:grabbing}
+.hud{position:absolute;z-index:3}
+.legend{left:14px;bottom:14px;width:236px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.legend summary{padding:10px 12px;font-weight:650;cursor:pointer;list-style:none}
+.legend summary::-webkit-details-marker{display:none}
+.legend .li{display:flex;align-items:center;gap:10px;padding:6px 12px;cursor:pointer;user-select:none}
+.legend .li.off{opacity:.4}
+.legend .li .c{margin-left:auto;color:var(--faint);font-variant-numeric:tabular-nums}
+.legend .hint{padding:8px 12px 10px;color:var(--faint);font-size:12px;border-top:1px solid var(--line)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.sw.hub{border:2px solid var(--amber);background:radial-gradient(var(--amber) 45%,transparent 50%)}
+.sw.ring{border:2px solid var(--theme);background:transparent}
+.find{left:14px;top:14px;display:flex;gap:8px}
+.find input{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 11px;width:230px;font-size:14px}
+.sugg{position:absolute;top:42px;left:0;width:360px;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;display:none}
+.sugg div{padding:7px 11px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center}.sugg div:hover,.sugg div.on{background:var(--panel2)}
+.zoom{right:14px;bottom:14px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.zoom button{border:0;background:transparent;width:40px;height:38px;cursor:pointer;font-size:18px;color:var(--muted)}
+.zoom button+button{border-top:1px solid var(--line)}
+.insp{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:5;overflow:auto;transform:translateX(105%);transition:transform .22s ease}
+.insp.open{transform:none}
+.insp .ih{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);z-index:1}
+.insp .ih .ty{font-size:12px;color:var(--muted)}
+.insp .ih button{margin-left:auto;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted);width:34px;height:34px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;z-index:4;display:none;white-space:nowrap}
+.readhint{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;color:var(--muted);z-index:2}
+@media (max-width:760px){
+  .insp{top:auto;height:72%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(105%)}
+  .insp.open{transform:none}
+  .legend{width:auto;right:70px}.legend:not([open]){right:auto}
+  .find input{width:calc(100vw - 28px)}.sugg{width:calc(100vw - 28px)}
+  .readhint{display:none}
+}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 8px 28px rgba(0,0,0,.35);width:min(560px,calc(100vw - 20px))}
+.player[hidden]{display:none}
+.player .pb{border:0;border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:16px;background:var(--panel2);flex:none}
+.player .pb.main{background:var(--amber);color:#1a1206}
+.player .pt{min-width:0;flex:1;line-height:1.2}
+.player .pt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pt small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.player select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px;font-size:13px}
+.player .x{border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;width:28px;flex:none}
+body.playing #listView{padding-bottom:90px}
+body.playing .readhint{display:none}
+body.playing .legend,body.playing .zoom{bottom:84px}
+body.playing #ihBody{padding-bottom:80px}
+@media (max-width:560px){.player{flex-wrap:wrap;row-gap:6px}.player .pt{flex:1 1 0}.player .x{order:3}.player .sel{order:4;display:flex;gap:6px;width:100%}.player .sel select{flex:1}}
+.diag{margin:4px 0 2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.dscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diag svg{display:block;margin:0 auto;height:auto}
+.diag figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.diag .n rect,.diag .n polygon,.diag .n path{fill:var(--panel2);stroke:var(--faint);stroke-width:1.2}
+.diag .n path.lid{fill:none}
+.diag .n text{fill:var(--ink);font:500 13px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;text-anchor:middle}
+.diag .n-dec polygon{fill:color-mix(in srgb,var(--amber) 14%,var(--panel2));stroke:var(--amber)}
+.diag .n-db path{fill:color-mix(in srgb,var(--concept) 14%,var(--panel2));stroke:var(--concept)}
+.diag .n-ok rect{fill:color-mix(in srgb,var(--ok) 16%,var(--panel2));stroke:var(--ok);stroke-width:1.5}
+.diag .n-bad rect{fill:color-mix(in srgb,var(--bait) 14%,var(--panel2));stroke:var(--bait);stroke-dasharray:5 3}
+.diag .n-note rect{fill:transparent;stroke:var(--faint);stroke-dasharray:4 3}
+.diag .n-note text{fill:var(--muted)}
+.diag path.e,.diag path.e-back,.diag path.e-bad{fill:none;stroke-width:1.4}
+.diag path.e{stroke:var(--muted)}
+.diag path.e-back{stroke:var(--amber);stroke-dasharray:5 4}
+.diag path.e-bad{stroke:var(--bait);stroke-dasharray:4 4}
+.diag .ah{fill:var(--muted)}.diag .ah-bad{fill:var(--bait)}
+.diag .el rect{fill:var(--panel);stroke:var(--line)}
+.diag .el text{fill:var(--muted);font:500 11.5px -apple-system,Segoe UI,Roboto,sans-serif;text-anchor:middle}
+.apps.cmp td{padding:10px 14px 10px 8px}.apps.cmp td.s{color:var(--ink);font-weight:650;white-space:normal;width:18%}
+.apps.cmp th:nth-child(2),.apps.cmp th:nth-child(3){color:var(--amber)}
+@media (max-width:760px){.apps.cmp td{padding:3px 0}.apps.cmp td.s{font-size:15px;padding-top:6px;width:auto}}
+.credit{font-size:12px;opacity:.75;margin-top:6px}.credit a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top" id="top"><div class="top-in">
+  <div class="brand"><div class="logo">C</div><div><b>Claude Architect Foundation</b><small>Knowledge map with diagrams · 39 concepts · by Ashish · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC 4.0</a></small></div></div>
+  <div class="seg" role="tablist"><button id="tabList" class="on">List</button><button id="tabMap">Map</button></div>
+  <div class="prog"><span id="progTxt">0 / 39 revised</span><div class="bar"><i id="progBar"></i></div></div>
+</div></div>
+
+<section id="listView">
+  <p class="intro">Every idea the exam tests, merged across domains and written at its deepest level. Open a concept to see the words that signal it, every section where it appears with the bait and the right answer, and what it's confused with. Tick it when you've revised it.</p>
+  <div class="refs" id="refs"></div>
+  <div class="filters" id="filters"></div>
+  <table class="idx"><thead><tr><th style="width:44px"></th><th style="width:44px">#</th><th>Concept</th><th style="width:170px">Domains</th><th style="width:150px">Sections</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<section id="mapView">
+  <canvas id="cv"></canvas>
+  <div class="hud find"><input id="findIn" type="search" placeholder="Search the map: concepts, traps, words…" autocomplete="off"><div class="sugg" id="sugg"></div></div>
+  <details class="hud legend" id="legend" open><summary>Legend</summary><div id="legendBody"></div><div class="hint">Larger points are more connected. Click any point to light up what it touches.</div></details>
+  <div class="hud zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit">⤢</button></div>
+  <div class="readhint" id="readhint">Domains on the ring · sections beside them · concepts in the centre</div>
+  <div class="tip" id="tip"></div>
+  <aside class="insp" id="insp"><div class="ih"><span class="sw" id="ihSw"></span><span class="ty" id="ihTy"></span><button id="ihX" aria-label="Close">×</button></div><div id="ihBody"></div></aside>
+</section>
+
+<div class="player" id="player" hidden>
+  <button class="pb main" id="pPlay" aria-label="Play">▶</button>
+  <button class="pb" id="pStop" aria-label="Stop">■</button>
+  <div class="pt"><b id="pTitle"></b><small id="pNote"></small></div>
+  <div class="sel"><select id="pVoice" aria-label="Voice"></select>
+  <select id="pRate" aria-label="Speed"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.4">1.4×</option><option value="1.5">1.5×</option></select></div>
+  <button class="x" id="pClose" aria-label="Close player">×</button>
+</div>
+<script>
+// CCAR-F knowledge map data. Exam-guide answers only. Audited against all 30 aicertguides.com lessons.
+const DOMAINS = [
+ {
+  "id": "D1",
+  "title": "Agentic Architecture & Orchestration",
+  "weight": 27,
+  "median": 64
+ },
+ {
+  "id": "D2",
+  "title": "Tool Design & MCP Integration",
+  "weight": 18,
+  "median": 64
+ },
+ {
+  "id": "D3",
+  "title": "Claude Code Configuration & Workflows",
+  "weight": 20,
+  "median": 58
+ },
+ {
+  "id": "D4",
+  "title": "Prompt Engineering & Structured Output",
+  "weight": 20,
+  "median": 75
+ },
+ {
+  "id": "D5",
+  "title": "Context Management & Reliability",
+  "weight": 15,
+  "median": 64
+ }
+];
+const SECTIONS = [
+ {
+  "id": "1.1",
+  "d": "D1",
+  "t": "Agentic Loops"
+ },
+ {
+  "id": "1.2",
+  "d": "D1",
+  "t": "Multi-Agent Orchestration"
+ },
+ {
+  "id": "1.3",
+  "d": "D1",
+  "t": "Subagent Invocation & Context Passing"
+ },
+ {
+  "id": "1.4",
+  "d": "D1",
+  "t": "Workflow Enforcement & Handoff"
+ },
+ {
+  "id": "1.5",
+  "d": "D1",
+  "t": "Agent SDK Hooks"
+ },
+ {
+  "id": "1.6",
+  "d": "D1",
+  "t": "Task Decomposition Strategies"
+ },
+ {
+  "id": "1.7",
+  "d": "D1",
+  "t": "Session State & Resumption"
+ },
+ {
+  "id": "2.1",
+  "d": "D2",
+  "t": "Tool Interface Design"
+ },
+ {
+  "id": "2.2",
+  "d": "D2",
+  "t": "Structured Error Responses"
+ },
+ {
+  "id": "2.3",
+  "d": "D2",
+  "t": "Tool Distribution & Tool Choice"
+ },
+ {
+  "id": "2.4",
+  "d": "D2",
+  "t": "MCP Server Integration"
+ },
+ {
+  "id": "2.5",
+  "d": "D2",
+  "t": "Built-in Tools"
+ },
+ {
+  "id": "3.1",
+  "d": "D3",
+  "t": "CLAUDE.md Hierarchy"
+ },
+ {
+  "id": "3.2",
+  "d": "D3",
+  "t": "Slash Commands & Skills"
+ },
+ {
+  "id": "3.3",
+  "d": "D3",
+  "t": "Path-Specific Rules"
+ },
+ {
+  "id": "3.4",
+  "d": "D3",
+  "t": "Plan Mode vs Direct Execution"
+ },
+ {
+  "id": "3.5",
+  "d": "D3",
+  "t": "Iterative Refinement"
+ },
+ {
+  "id": "3.6",
+  "d": "D3",
+  "t": "CI/CD Integration"
+ },
+ {
+  "id": "4.1",
+  "d": "D4",
+  "t": "System Prompts & Explicit Criteria"
+ },
+ {
+  "id": "4.2",
+  "d": "D4",
+  "t": "Few-Shot Prompting"
+ },
+ {
+  "id": "4.3",
+  "d": "D4",
+  "t": "Structured Output with Tool Use"
+ },
+ {
+  "id": "4.4",
+  "d": "D4",
+  "t": "Validation & Retry Loops"
+ },
+ {
+  "id": "4.5",
+  "d": "D4",
+  "t": "Batch Processing"
+ },
+ {
+  "id": "4.6",
+  "d": "D4",
+  "t": "Multi-Instance & Multi-Pass Review"
+ },
+ {
+  "id": "5.1",
+  "d": "D5",
+  "t": "Context Window Management"
+ },
+ {
+  "id": "5.2",
+  "d": "D5",
+  "t": "Escalation & Ambiguity"
+ },
+ {
+  "id": "5.3",
+  "d": "D5",
+  "t": "Error Propagation"
+ },
+ {
+  "id": "5.4",
+  "d": "D5",
+  "t": "Codebase Exploration & Degradation"
+ },
+ {
+  "id": "5.5",
+  "d": "D5",
+  "t": "Human Review & Calibration"
+ },
+ {
+  "id": "5.6",
+  "d": "D5",
+  "t": "Information Provenance"
+ }
+];
+const THEMES = [
+ {
+  "id": "T1",
+  "name": "Code beats prompts",
+  "line": "If one failure costs money, security or compliance, enforce it in code: gates, hooks, settings. Prompts are probabilistic."
+ },
+ {
+  "id": "T2",
+  "name": "Context must be handed over",
+  "line": "Subagents, new sessions and reviewers start blank. What they need must be passed explicitly, with its metadata."
+ },
+ {
+  "id": "T3",
+  "name": "Attention, not capacity",
+  "line": "Quality drops because attention spreads or drifts, not because the window is full. Bigger windows and models never fix it."
+ },
+ {
+  "id": "T4",
+  "name": "Fix the root cause cheaply",
+  "line": "Find where the failure starts and apply the lowest-effort fix there: descriptions before classifiers, scoped access before full access, community servers before custom, prompt fixes before new infrastructure."
+ },
+ {
+  "id": "T5",
+  "name": "Keep errors visible",
+  "line": "Failures must arrive structured and honest: type, what was tried, partial results. Never disguised as success."
+ },
+ {
+  "id": "T6",
+  "name": "Calibrate before you trust",
+  "line": "Self-reported confidence and aggregate metrics are not accuracy. Measure per segment, calibrate, then automate."
+ },
+ {
+  "id": "T7",
+  "name": "Right place, right scope",
+  "line": "Where a tool, file or setting lives decides who gets it and when. Shared vs personal, scoped vs broad."
+ },
+ {
+  "id": "T8",
+  "name": "Show, don't tell",
+  "line": "Concrete criteria and worked examples beat longer or vaguer instructions."
+ },
+ {
+  "id": "T9",
+  "name": "Match the mode to the work",
+  "line": "Known vs unknown, blocking vs waiting: pick pipeline or dynamic, direct or plan, synchronous or batch accordingly."
+ }
+];
+const BAITS = [
+ {
+  "id": "B1",
+  "name": "Bigger model or bigger context window",
+  "why": "Problems of attention, structure or scope stay the same at any size.",
+  "beats": [
+   "c10",
+   "c32",
+   "c33",
+   "c37"
+  ]
+ },
+ {
+  "id": "B2",
+  "name": "Stronger or more detailed instructions",
+  "why": "Prompts are probabilistic and structural problems stay structural. Wins only for style and format guidance.",
+  "beats": [
+   "c01",
+   "c06",
+   "c07",
+   "c26",
+   "c27",
+   "c32",
+   "c33",
+   "c39"
+  ]
+ },
+ {
+  "id": "B3",
+  "name": "Confidence threshold or self-reported score",
+  "why": "Raw model confidence is poorly calibrated. It can be confidently wrong.",
+  "beats": [
+   "c26",
+   "c31",
+   "c34"
+  ]
+ },
+ {
+  "id": "B4",
+  "name": "Add a router, classifier, custom build or new infrastructure",
+  "why": "Usually over-engineered, and often fixes the wrong layer. The cheaper root-cause fix comes first.",
+  "beats": [
+   "c06",
+   "c12",
+   "c34",
+   "c17"
+  ]
+ },
+ {
+  "id": "B5",
+  "name": "Just retry, or raise the retry limit",
+  "why": "Retries only help transient or fixable errors, and only with the specific error included.",
+  "beats": [
+   "c13",
+   "c14",
+   "c29",
+   "c36"
+  ]
+ },
+ {
+  "id": "B6",
+  "name": "Pick one value: newest, average, most authoritative or best guess",
+  "why": "Arbitrary selection destroys information or invents it. Annotate, ask, or flag instead.",
+  "beats": [
+   "c35",
+   "c38",
+   "c29"
+  ]
+ },
+ {
+  "id": "B7",
+  "name": "Do it all in one pass",
+  "why": "One pass over many items dilutes attention and misses cross-item issues.",
+  "beats": [
+   "c10",
+   "c09"
+  ]
+ },
+ {
+  "id": "B8",
+  "name": "Reuse the same session or context",
+  "why": "The original reasoning or stale tool results stay in context and bias the answer.",
+  "beats": [
+   "c25",
+   "c11"
+  ]
+ },
+ {
+  "id": "B9",
+  "name": "Batch, cache or centralise everything for cost",
+  "why": "Saving money is wrong when someone is waiting or a step needs a live tool call.",
+  "beats": [
+   "c30",
+   "c02",
+   "c15"
+  ]
+ }
+];
+const CONFUSABLES = [
+ {
+  "a": "Grep",
+  "b": "Glob",
+  "tell": "Grep searches file contents (callers, imports, error text). Glob matches file paths (test files, configs). Glob can never find callers."
+ },
+ {
+  "a": "Resume",
+  "b": "Fork session",
+  "tell": "Resume continues one line of work with its full history. Fork branches from a shared baseline to compare approaches. Fork copies stale context, it doesn't clear it."
+ },
+ {
+  "a": "PreToolUse",
+  "b": "PostToolUse",
+  "tell": "Pre runs before the tool and can deny or rewrite the call. Post runs after the side effect, so it can only transform the result."
+ },
+ {
+  "a": "tool_choice auto",
+  "b": "tool_choice any",
+  "tell": "Auto may reply in text. Any must call a tool but picks which, so with several tools it can pick the wrong one. Forced names the one tool you need."
+ },
+ {
+  "a": "Project scope",
+  "b": "User scope",
+  "tell": "Project (.mcp.json, repo .claude/) is shared through git. User (~/.claude) is personal and invisible to teammates."
+ },
+ {
+  "a": "Policy violation",
+  "b": "Policy gap",
+  "tell": "A violation has a documented answer the agent gives itself. A gap is where policy is silent, so a human decides."
+ },
+ {
+  "a": "Access failure",
+  "b": "Valid empty result",
+  "tell": "Access failure never reached the data: retry may help. Valid empty ran and found nothing: that is the answer."
+ },
+ {
+  "a": "Plan mode",
+  "b": "Direct execution",
+  "tell": "Ambiguity decides, not difficulty. Design decisions or many files: plan. Known fix in one place: direct."
+ },
+ {
+  "a": "Skill",
+  "b": "Path-specific rule",
+  "tell": "Skills are on-demand workflows. Rules load automatically when a matching file is touched."
+ },
+ {
+  "a": "Syntax error",
+  "b": "Semantic error",
+  "tell": "Schemas and tool use remove malformed JSON. Wrong values (bad sums, wrong field, invented data) need validation logic."
+ },
+ {
+  "a": "@path import",
+  "b": "Nested CLAUDE.md",
+  "tell": "An @path import is inlined and loads with the file that imports it (no token saving). A nested CLAUDE.md loads only when Claude works in that folder, and drops out after /compact until then."
+ },
+ {
+  "a": "Hook deny",
+  "b": "Hook ask",
+  "tell": "Deny blocks every call. Ask lets it run once the user approves: use it when the policy allows the action with confirmation."
+ },
+ {
+  "a": "fork_session",
+  "b": "Worktree",
+  "tell": "fork_session branches the conversation, but both branches still edit the same files. A worktree gives a session its own folder and branch, so parallel edits can't collide."
+ }
+];
+const NUMBERS = [
+ {
+  "k": "Domain weights",
+  "v": "D1 27% · D2 18% · D3 20% · D4 20% · D5 15%"
+ },
+ {
+  "k": "Mock exam format",
+  "v": "60 questions in 120 minutes, about 2 minutes each"
+ },
+ {
+  "k": "Exam guide sample questions",
+  "v": "Q2 tool descriptions · Q6 path rules · Q7 decomposition · Q9 scoped verify_fact · Q10 -p flag · Q11 batch vs real time"
+ },
+ {
+  "k": "Few-shot examples",
+  "v": "2 to 4 in the exam guide (some practice tests cite 3–5), each with a one-line reason"
+ },
+ {
+  "k": "Batch API",
+  "v": "50% cheaper, up to 24 hours, no latency guarantee"
+ },
+ {
+  "k": "Batch scheduling",
+  "v": "SLA minus 24 h = buffer. 30 h SLA → submit every 4 h"
+ },
+ {
+  "k": "Toolset size",
+  "v": "18 tools degrades selection; 4–5 per agent is the illustration"
+ },
+ {
+  "k": "Error categories",
+  "v": "4: transient, validation, business, permission"
+ },
+ {
+  "k": "Structured error context",
+  "v": "4 parts: failure type, attempted action, partial results, alternatives"
+ },
+ {
+  "k": "Handoff fields",
+  "v": "5: customer ID, summary, root cause, refund amount, recommended action"
+ },
+ {
+  "k": "Claim-source mapping",
+  "v": "5: claim, source URL, document name, excerpt, publication date"
+ },
+ {
+  "k": "Tool description",
+  "v": "5 parts: purpose, inputs, example queries, edge cases, boundaries"
+ },
+ {
+  "k": "Valid escalation triggers",
+  "v": "3: explicit human request, policy gap, proven inability"
+ },
+ {
+  "k": "tool_choice modes",
+  "v": "3: auto, any, forced tool"
+ },
+ {
+  "k": "Settings precedence",
+  "v": "managed → local → project → user (managed wins)"
+ },
+ {
+  "k": "Prompt-only reliability",
+  "v": "≈90–95%; the 1.4 example failed 8% of refunds"
+ },
+ {
+  "k": "Retry boundary",
+  "v": "Fixable: format, structure, misplaced values, maths. Not fixable: absent info, external documents, missing knowledge"
+ }
+];
+const CONCEPTS = [
+ {
+  "id": "c01",
+  "name": "Stop reason drives the agent loop",
+  "home": "1.1",
+  "theme": "T1",
+  "rule": "Branch on stop_reason: continue on tool_use, stop on end_turn. Caps are only a runaway safety net.",
+  "points": [
+   "Claude never runs tools; it requests a call, your code runs it and appends the result. The loop is deterministic code.",
+   "stop_reason is the control signal: tool_use means keep looping, end_turn means stop.",
+   "Append every tool result to history; the API keeps no memory of the turn. This step is where loops most often fail.",
+   "Model-driven selection: Claude picks tools from context, so it handles cases nobody scripted. The exam favours this over hard-coded decision trees, except where compliance needs code (1.4).",
+   "To save tokens, shrink large tool outputs; never drop results or replace history with a summary."
+  ],
+  "triggers": [
+   "stops early",
+   "incomplete answer",
+   "Let me look up…",
+   "iteration limit",
+   "detect completion",
+   "content[0].type == 'text'",
+   "exits too early"
+  ],
+  "appears": [
+   {
+    "s": "1.1",
+    "sc": "Agent says “Let me look up your order” plus a lookup_order call; the code sees text, stops, returns half an answer.",
+    "bait": "Treat a text first block as done; cap the loop at 15 and call that done; force tool_choice any so replies are never text; scan for “I have completed”.",
+    "ans": "Branch on stop_reason.",
+    "why": "Text and a tool call can arrive together; only stop_reason says the turn is finished. Forcing any would also stop the agent ever ending cleanly."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Retailer example: tool_use (order lookup) → tool_use (delivery check) → end_turn with the reply.",
+   "Common wrong answer: an iteration cap offered as the fix for premature exit. Caps address runaway loops, not early stops."
+  ]
+ },
+ {
+  "id": "c02",
+  "name": "Hub-and-spoke orchestration",
+  "home": "1.2",
+  "theme": "T2",
+  "rule": "All communication goes through the coordinator; subagents never talk to each other.",
+  "points": [
+   "A coordinator splits the task; each subagent does one specialised job.",
+   "Central routing gives observability, consistent error handling and controlled information flow.",
+   "Coordinator's four jobs: pick only needed subagents, give distinct scopes, review for gaps and re-delegate, route everything through the hub."
+  ],
+  "triggers": [
+   "coordinator",
+   "subagents talk directly",
+   "for efficiency",
+   "observability"
+  ],
+  "appears": [
+   {
+    "s": "1.2",
+    "sc": "A design lets subagents message each other to save round trips.",
+    "bait": "Direct subagent-to-subagent communication, or running every query through the full pipeline and relying on caching.",
+    "ans": "Keep hub-and-spoke routing; the coordinator selects only the subagents a query needs.",
+    "why": "Bypassing the hub loses observability and control; full-pipeline-plus-cache wastes work."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Dynamic selection: “what's the central bank's current interest rate?” needs only the web search subagent.",
+   "Scope partitioning: no two subagents search the same sources (one takes competitor news, another the customer survey).",
+   "Iterative refinement: the draft says nothing about the mobile app → targeted search for app reviews, rerun synthesis, repeat until coverage is sufficient."
+  ]
+ },
+ {
+  "id": "c03",
+  "name": "Decomposition limits output quality",
+  "home": "1.2",
+  "theme": "T4",
+  "rule": "If every subagent did its job and coverage is still missing, the coordinator's decomposition is the root cause.",
+  "points": [
+   "Output quality can't exceed how the task was split.",
+   "Too narrow a split leaves whole subtopics missing, however good the subagents are.",
+   "Look upstream before blaming search, synthesis or subagent quality.",
+   "Fix: broaden the decomposition so scopes cover the whole question, without duplicating.",
+   "Rule of thumb: output incomplete in scope (not depth) → the decomposition is almost always the root cause."
+  ],
+  "triggers": [
+   "report only covers",
+   "missing subtopics",
+   "each subagent performed well",
+   "incomplete in scope",
+   "missing categories"
+  ],
+  "appears": [
+   {
+    "s": "1.2",
+    "sc": "A renewable energy report covers only solar and wind, though each subagent did its task well.",
+    "bait": "Synthesis failed to audit its inputs; document analysis lacked source access; web search scoped its queries too narrowly; more subagents with the same split.",
+    "ans": "Fix the coordinator's decomposition.",
+    "why": "The coordinator only assigned solar and wind; downstream fixes can't add scope that was never assigned."
+   },
+   {
+    "s": "1.2",
+    "sq": "Exam guide sample Q7",
+    "sc": "“Impact of AI on creative industries” is decomposed into visual arts only, missing music, writing and film.",
+    "bait": "Blame the subagents' research quality.",
+    "ans": "The coordinator's decomposition is the root cause.",
+    "why": "Subagents only research what they're assigned."
+   }
+  ],
+  "cf": []
+ },
+ {
+  "id": "c04",
+  "name": "Subagents start blank: pass complete context",
+  "home": "1.3",
+  "theme": "T2",
+  "rule": "Subagents inherit nothing. Their prompt must carry complete findings, metadata and the fields to return.",
+  "points": [
+   "No coordinator history, no system prompt, no other results, no shared memory. A second call doesn't remember the first.",
+   "Pass complete findings from earlier agents, not a gist.",
+   "Keep content separate from metadata: claim with source URL, document name, page.",
+   "State goals and a quality bar, not step-by-step procedures.",
+   "Only the final message returns, so name the fields the subagent must send back. Between phases, inject a summary rather than the full transcript."
+  ],
+  "triggers": [
+   "subagent doesn't know",
+   "unsourced claims",
+   "cold start",
+   "repeats earlier work",
+   "step-by-step procedure"
+  ],
+  "appears": [
+   {
+    "s": "1.2",
+    "sc": "A design assumes subagents share memory with the coordinator.",
+    "bait": "Assume inherited context or shared memory.",
+    "ans": "Put everything the subagent needs in its prompt.",
+    "why": "Subagents are isolated by design."
+   },
+   {
+    "s": "1.3",
+    "sc": "Synthesis output suddenly has unsourced claims; its prompt and tools are unchanged.",
+    "bait": "Synthesis prompt lacks a citation instruction; web search returns prose; synthesis needs direct search access.",
+    "ans": "Fix the handoff: pass claims with their source metadata.",
+    "why": "Synthesis can't cite sources it never received."
+   },
+   {
+    "s": "5.4",
+    "sc": "Phase 2 subagents redo Phase 1's architecture work.",
+    "bait": "Copy the full transcript into each subagent.",
+    "ans": "Inject a condensed summary of Phase 1 findings into each Phase 2 prompt.",
+    "why": "Transcripts blow the budget; summaries give the needed context."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Isolation is the most misunderstood idea in multi-agent systems. Before blaming a subagent, check whether the coordinator gave it the right input.",
+   "Finding format: claim, source_url, document_name, page_number, confidence, retrieved_by. Ask web search for claim + URL + title; document analysis for claim + document name + page.",
+   "Goals, not procedures: naming no specific sites lets the search agent adapt. Rigid step-by-step procedures break on unexpected input."
+  ]
+ },
+ {
+  "id": "c05",
+  "name": "Task tool and parallel spawning",
+  "home": "1.3",
+  "theme": "T7",
+  "rule": "No Task in the coordinator's allowed tools means no subagents. Independent work: several Task calls in one response.",
+  "points": [
+   "The coordinator spawns subagents with the Task tool.",
+   "allowedTools must include Task, however well subagents are defined.",
+   "A subagent definition: description (when to use it), system prompt, role-scoped tool restrictions.",
+   "For independent tasks, emit multiple Task calls in a single response so they run in parallel."
+  ],
+  "triggers": [
+   "subagents never run",
+   "in a single response",
+   "simultaneously",
+   "latency"
+  ],
+  "appears": [
+   {
+    "s": "1.3",
+    "sc": "Subagents are defined but the coordinator never invokes them; or independent research runs slowly one after another.",
+    "bait": "Rewrite the subagent definitions, or spawn sequentially.",
+    "ans": "Add Task to allowedTools; emit independent Task calls in one response.",
+    "why": "Without Task nothing can be spawned; one response with several calls runs them in parallel."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Sequential spawning allows one subagent per coordinator turn, which adds latency when tasks are independent."
+  ]
+ },
+ {
+  "id": "c06",
+  "name": "Programmatic enforcement and prerequisite gates",
+  "home": "1.4",
+  "theme": "T1",
+  "rule": "Money, security or compliance: enforce in code. “B must never run before A”: a prerequisite gate.",
+  "points": [
+   "Prompt guidance is probabilistic: the lesson's prompt worked 92% of the time; the other 8% were wrong-account refunds.",
+   "Hooks, gates and code checks are deterministic; the model can't skip them.",
+   "Decision rule: one failure costs money, security or compliance → code. Formatting or style → prompt is fine.",
+   "A gate blocks process_refund until get_customer returns a verified ID, and returns an error telling the model to verify first.",
+   "In Claude Code, must-hold rules go in settings.json or hooks, not CLAUDE.md (which is guidance)."
+  ],
+  "triggers": [
+   "must always",
+   "must never",
+   "100%",
+   "refunds on the wrong account",
+   "compliance"
+  ],
+  "appears": [
+   {
+    "s": "1.4",
+    "sc": "A support agent sometimes refunds before verifying the customer.",
+    "bait": "Stronger system prompt; few-shot verify-then-refund examples; a routing classifier sending refunds to a “specialised verification pipeline”.",
+    "ans": "A prerequisite gate on the refund tool.",
+    "why": "Routing picks the agent; the failure is execution order inside it. Only code guarantees the order."
+   },
+   {
+    "s": "3.1",
+    "sc": "A team wants a formatter or tool block applied every time.",
+    "bait": "Write it in CLAUDE.md.",
+    "ans": "Use settings.json or a hook.",
+    "why": "CLAUDE.md is delivered as guidance; compliance isn't guaranteed."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Code: financial (refunds, transfers, payments), security (identity verification, access control), compliance (AML, regulatory). Prompt is fine: formatting, style, output ordering.",
+   "Prompt guidance typically succeeds ~90–95% of the time; the failure rate never reaches zero.",
+   "The gate blocks even a direct call to process_refund, so the model can't skip verification."
+  ]
+ },
+ {
+  "id": "c07",
+  "name": "Hooks: block before, transform after",
+  "home": "1.5",
+  "theme": "T1",
+  "rule": "PreToolUse blocks or rewrites calls; PostToolUse transforms results. Post can't undo a side effect.",
+  "points": [
+   "Hooks are deterministic code between the model and its tools.",
+   "PreToolUse runs first: allow, deny, ask or defer; updatedInput rewrites arguments. A denied tool never runs.",
+   "PostToolUse runs after the tool, before the model sees the result: normalise formats, trim fields.",
+   "Policy examples (all Pre): block refunds over $500 and escalate; block transfers until the AML check passes; route discounts over 20% for approval.",
+   "A denied call returns a reason so the agent can correct itself (e.g. run the AML check first)."
+  ],
+  "triggers": [
+   "normalise formats",
+   "timestamps",
+   "over $500",
+   "AML",
+   "before the tool runs",
+   "only when the developer confirms",
+   "needs approval"
+  ],
+  "appears": [
+   {
+    "s": "1.5",
+    "sc": "Transfers must never happen before an anti-money-laundering check.",
+    "bait": "PostToolUse hook to flag completed transfers; few-shot AML examples; detailed AML instructions in the prompt.",
+    "ans": "PreToolUse hook that blocks the transfer until the check passes.",
+    "why": "Post fires after the money has moved."
+   },
+   {
+    "s": "1.5",
+    "sc": "Three tools return dates as Unix, ISO and day-month-year.",
+    "bait": "Let the model interpret the formats.",
+    "ans": "PostToolUse hook that normalises to one standard.",
+    "why": "Deterministic conversion beats probabilistic interpretation."
+   },
+   {
+    "s": "5.1",
+    "sc": "An order lookup returns 40+ fields every turn.",
+    "bait": "Keep full results just in case.",
+    "ans": "Trim to the needed fields in a PostToolUse hook (or the tool) before they enter history.",
+    "why": "Verbose results eat budget in every later turn."
+   },
+   {
+    "s": "1.5",
+    "sq": "Mock test",
+    "sc": "Edits to production config are allowed, but only when the developer confirms each one. No confirmation appears today and a bad edit slipped through.",
+    "bait": "A PreToolUse hook that returns deny for those paths; a CLAUDE.md line asking Claude to wait for a yes.",
+    "ans": "A PreToolUse hook that returns an ask decision for those paths, so each edit needs approval.",
+    "why": "Deny is stricter than the policy (it blocks approved edits too); CLAUDE.md depends on Claude remembering. Ask enforces confirmation every time."
+   }
+  ],
+  "cf": [
+   2,
+   11
+  ],
+  "know": [
+   "Test: “must be followed 100% of the time” → hook; “preferred, occasional deviation is OK” → prompt. Ask whether one failure justifies a guarantee, not whether prompts are good enough.",
+   "AML by prompt works ~95% of the time; the other 5% is a regulatory violation. Markdown formatting by prompt is fine; a hook is overhead.",
+   "Without normalisation the model can misparse Unix timestamps, swap day and month in DD/MM/YYYY, or read “P” as processed instead of pending. Normalise currency to decimals with a code too.",
+   "Manager approval: a PreToolUse hook pauses a 25% discount and routes it to an approval queue; a $900 refund is redirected to staff.",
+   "Match the decision to the policy: never allowed → deny; allowed only with confirmation → ask; always fine → allow.",
+   "Mechanics: return permissionDecision allow, deny or ask. Exit code 2 also blocks and sends the stderr reason back to Claude; exit 0 with no decision falls back to the normal permission rules."
+  ]
+ },
+ {
+  "id": "c08",
+  "name": "Self-contained handoffs and multi-concern requests",
+  "home": "1.4",
+  "theme": "T2",
+  "rule": "A human handoff must stand alone with five fields; a multi-concern request gets one unified resolution.",
+  "points": [
+   "The human can't see the transcript, so the summary must carry everything.",
+   "Five fields: customer ID, conversation summary, root cause, refund amount, recommended action.",
+   "Multi-concern request: decompose, investigate in parallel with shared context, reply once with a unified resolution.",
+   "Few-shot examples in the system prompt should show the handoff structure."
+  ],
+  "triggers": [
+   "hand off to a human",
+   "agent can't see the conversation",
+   "several issues in one message"
+  ],
+  "appears": [
+   {
+    "s": "1.4",
+    "sc": "A customer raises three issues at once; later a case is handed to a human.",
+    "bait": "Handle concerns one by one across replies; a handoff missing the customer ID or recommended action.",
+    "ans": "Parallel investigation, one combined reply; a five-field handoff.",
+    "why": "The human starts from zero; piecemeal replies frustrate customers."
+   },
+   {
+    "s": "5.2",
+    "sc": "Escalation prompts are being improved.",
+    "bait": "Escalation criteria without handoff structure.",
+    "ans": "Few-shot examples that include the handoff format.",
+    "why": "Examples teach both when to escalate and what to pass on."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Wrong ways to handle several issues: separate conversations for each, or answering only the first.",
+   "Give the refund amount as an exact figure. An incomplete handoff forces the customer to repeat everything."
+  ]
+ },
+ {
+  "id": "c09",
+  "name": "Fixed pipeline vs dynamic decomposition",
+  "home": "1.6",
+  "theme": "T9",
+  "rule": "Known steps: fixed pipeline. Unknown scope: dynamic, adaptive decomposition.",
+  "points": [
+   "Fixed pipeline (prompt chaining): each step feeds the next; sequence never changes. Consistent and easy to debug, but can't adapt.",
+   "Use it for code review, document processing, extraction, compliance checks.",
+   "Dynamic decomposition starts from a goal, investigates and revises the plan. Thorough but less predictable.",
+   "Use it for legacy exploration, security audits, research, unfamiliar debugging.",
+   "Choose by task characteristics, not by what sounds sophisticated."
+  ],
+  "triggers": [
+   "predictable steps",
+   "unknown scope",
+   "explore",
+   "audit",
+   "structured",
+   "same inputs fail every run",
+   "combine steps"
+  ],
+  "appears": [
+   {
+    "s": "1.6",
+    "sc": "A team picks an approach for a structured extraction job and for an open-ended security audit.",
+    "bait": "Dynamic for the structured job, or a fixed pipeline for the audit.",
+    "ans": "Pipeline for structured work; dynamic for open-ended investigation.",
+    "why": "Match the strategy to whether the steps are known in advance."
+   },
+   {
+    "s": "1.6",
+    "sq": "Mock test",
+    "sc": "A pipeline (1) extracts text, (2) classifies document type, (3) extracts fields by type. Step 2 misclassifies the same invoices as purchase orders on every run, and no prompt change is expected to make it perfect. The team proposes merging steps 2 and 3.",
+    "bait": "More few-shot examples for step 2; run step 2 three times and vote; merge the steps (“fewer steps, fewer failures”).",
+    "ans": "Keep the steps separate and validate the classification between steps 2 and 3, before extraction.",
+    "why": "The error repeats on the same inputs, so voting won't change it and prompting can't remove it. Separate steps let you check and catch it; merging hides it."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "A pipeline can't react: if step 2 finds files calling a function the PR deletes, step 3 still just compiles the report.",
+   "Dynamic example: legacy checkout tests reveal the basket depends on an untested discount module, so the agent tests discount first.",
+   "Dynamic drawbacks: time and resources are hard to estimate, and debugging is harder.",
+   "Pipeline: multi-file code review, document extraction. Dynamic: legacy exploration, debugging an unfamiliar system.",
+   "A key pipeline advantage: you can add a validation check between steps. When a step's error is deterministic (same inputs fail every run) and prompting can't fix it, validate its output before the next step uses it."
+  ]
+ },
+ {
+  "id": "c10",
+  "name": "Attention dilution: per-item plus integration passes",
+  "home": "4.6",
+  "theme": "T3",
+  "rule": "Uneven depth across many items: one focused pass per item, then a separate cross-item integration pass.",
+  "points": [
+   "One pass over many items spreads attention: deep early, shallow late, contradictory verdicts on identical code, obvious bugs missed.",
+   "Pass 1: one focused review per file, giving consistent depth.",
+   "Pass 2: a separate integration pass over all findings, checking data flow, API contracts, contradictions.",
+   "Only integration catches cross-file bugs, like checkout sending a total as text while payments expects a number.",
+   "Bigger windows or models don't help; it's attention quality, not capacity. Batching helps within batches but still needs integration."
+  ],
+  "triggers": [
+   "14 files",
+   "detailed on some, superficial on others",
+   "flagged in one file, approved in another",
+   "large PR",
+   "coordinated campaigns",
+   "patterns across items"
+  ],
+  "appears": [
+   {
+    "s": "1.6",
+    "sc": "14 files in one pass: files 1–5 detailed, 6–9 moderate, 10–14 superficial and missing null pointers and SQL injection; a forEach flagged in file 3 is ignored in file 11.",
+    "bait": "Stronger prompt repeated at the end; batches of 5 files; a bigger context window.",
+    "ans": "14 per-file passes plus one cross-file integration pass.",
+    "why": "Per-file passes catch the null pointers; the integration pass catches the inconsistent forEach verdict.",
+    "sq": "Lesson sample question"
+   },
+   {
+    "s": "4.6",
+    "sc": "A 14-file PR gets contradictory findings on identical code.",
+    "bait": "Make developers split PRs; three full passes with two-of-three voting; a bigger model.",
+    "ans": "Per-file local passes plus a separate integration pass.",
+    "why": "Voting keeps the diluted single pass and can drop real issues found once."
+   },
+   {
+    "s": "4.6",
+    "sq": "Mock test",
+    "sc": "A moderation system classifies each reported post and also wants to detect coordinated campaigns (many accounts posting similar content) from those results.",
+    "bait": "Two separate systems with no shared data; batches of 5; everything in one large prompt.",
+    "ans": "Per-post local classification passes, then a separate cross-post pass to detect campaigns.",
+    "why": "Same pattern as per-file + integration review: each item gets full attention, and only a pass across all results can see patterns between items."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Production review architecture: generation → per-file review by independent instances → integration review → confidence routing (low to humans) → calibration loop.",
+   "The integration pass also checks dependency conflicts and contradictions among the per-file findings.",
+   "30-file example: missing sign-in check flagged in file 3, passed in file 24; wrong tax calculation missed in file 27.",
+   "The pattern isn't only for code: any batch where each item needs its own judgement plus cross-item patterns (posts → campaigns, files → data flow) uses per-item passes + one integration pass."
+  ]
+ },
+ {
+  "id": "c11",
+  "name": "Session choices: resume, fork or fresh start",
+  "home": "1.7",
+  "theme": "T2",
+  "rule": "Old tool results still valid: resume. Comparing approaches: fork. Files changed or history cluttered: fresh start with a summary.",
+  "points": [
+   "A session's history holds reasoning and every tool result.",
+   "Resume (--resume name) continues with full history; it never creates a session.",
+   "fork_session makes independent branches from a shared baseline, for comparing approaches; set it alongside resume.",
+   "Fresh start with summary injection: new session, curated summary, no stale tool results.",
+   "Stale context: resuming restores old file contents and the model mixes old and new. Tell the agent exactly which files changed."
+  ],
+  "triggers": [
+   "files changed overnight",
+   "resume",
+   "compare two approaches",
+   "contradictory advice"
+  ],
+  "appears": [
+   {
+    "s": "1.7",
+    "sc": "A hotel codebase of 50 files was analysed; 3 were fixed overnight.",
+    "bait": "Fork so the branch “picks up” the 3 changed files; resume and re-read them to “overwrite” stale results; re-analyse all 50 files.",
+    "ans": "Fresh session with a summary, then targeted re-analysis of the 3 files.",
+    "why": "Re-reading inside a resumed session leaves stale results in history; fork copies them too."
+   }
+  ],
+  "cf": [
+   1,
+   12
+  ],
+  "know": [
+   "Most context still valid, a few files changed: resume and tell the agent which files changed.",
+   "Core files that most reasoning relied on changed, or dependencies updated, or history cluttered: fresh start with a summary.",
+   "Append vs branch: fork_session is a modifier on resume. Resume + fork_session branches; without it the call appends.",
+   "Stale symptoms: recommends changes already made, refers to code that no longer exists, quotes old and new versions inconsistently."
+  ]
+ },
+ {
+  "id": "c12",
+  "name": "Tool descriptions drive selection",
+  "home": "2.1",
+  "theme": "T4",
+  "rule": "Misrouting between a few similar tools: rewrite the descriptions first.",
+  "points": [
+   "The model picks tools by reading names and descriptions.",
+   "A good description has five parts: purpose, inputs and formats, example queries, edge cases, explicit boundaries (“do not use for…”).",
+   "Split catch-all tools into narrow ones; rename look-alikes such as get_info and get_details.",
+   "Check the system prompt for keyword lines that drag queries to one tool.",
+   "A richer MCP tool description stops the agent preferring a built-in like Grep."
+  ],
+  "triggers": [
+   "wrong tool",
+   "check my order 12345",
+   "similar tools",
+   "prefers built-in",
+   "descriptions already clear",
+   "in each function / each loop"
+  ],
+  "appears": [
+   {
+    "s": "2.1",
+    "sc": "“Check my order 12345” goes to the customer tool.",
+    "bait": "5–8 few-shot examples; consolidate into one lookup_entity tool; a keyword routing layer before each turn.",
+    "ans": "Expand both tool descriptions with boundaries.",
+    "why": "Lowest effort, fixes the root cause at the interface.",
+    "sq": "Exam guide sample Q2"
+   },
+   {
+    "s": "2.4",
+    "sc": "The agent keeps using Grep instead of a more capable MCP search tool.",
+    "bait": "System-prompt rules to force MCP, or removing built-ins.",
+    "ans": "Write a fuller MCP description: what, returns, when, and versus the built-in.",
+    "why": "Built-ins win because their descriptions are richer."
+   },
+   {
+    "s": "2.1",
+    "sq": "Mock test",
+    "sc": "System prompt says “check for security vulnerabilities in each function” and “check for performance issues in each loop”. The model calls performance_check for security issues inside loops, and security_check for performance issues in sensitive functions. Both tool descriptions are already clear.",
+    "bait": "Add more detailed tool descriptions; add a priority rule; force tool_choice auto.",
+    "ans": "The structural words (function, loop) have become tool cues: rephrase each instruction by type of issue, not by where it sits in the code.",
+    "why": "When the descriptions are already clear, look at the system prompt: its wording is what's steering the choice."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "The exam favours low-effort first steps: descriptions before routing classifiers, scoped access before full access, community servers before custom.",
+   "Splitting: manage_order → cancel_order, start_return, change_delivery_address; analyze_document → extract_data_points, summarize_content, verify_claim_against_source. Renaming: analyze_content → extract_web_results.",
+   "MCP example: a tool described only as “Searches code” loses to Grep. Say what it does better: “Finds code by what it does and returns whole functions with context. Use it instead of Grep when you don't know the exact text.”",
+   "If the question says the tool descriptions are already clear, the fault is elsewhere, usually system-prompt wording that acts as a keyword cue (e.g. “in each loop”). Rephrase the instruction; don't touch the descriptions."
+  ]
+ },
+ {
+  "id": "c13",
+  "name": "Error categories and is_retryable",
+  "home": "2.2",
+  "theme": "T5",
+  "rule": "Return structured errors with a category. Transient: retry. Validation: fix input. Business: escalate. Permission: other credentials.",
+  "points": [
+   "Return metadata, not “Operation failed”; isError tells the model execution failed.",
+   "Protocol errors (JSON-RPC, unknown tool) are fixed in schema or client; execution errors come back with isError true.",
+   "Transient (timeouts, rate limits) is retryable. Validation, business and permission are not.",
+   "isRetryable answers one question: will resending this exact call work? False means not this call again, not give up.",
+   "Validation is the one category the agent can fix itself, by correcting the input."
+  ],
+  "triggers": [
+   "Operation failed",
+   "isError",
+   "rate limit",
+   "policy limit",
+   "access denied"
+  ],
+  "appears": [
+   {
+    "s": "2.2",
+    "sc": "A tool returns a generic failure string for every problem.",
+    "bait": "Treat business errors as retryable; raise the retry limit.",
+    "ans": "Structured errors with a category and isRetryable.",
+    "why": "The category tells the agent its next path."
+   },
+   {
+    "s": "5.3",
+    "sc": "A coordinator must choose how to recover from different subagent failures.",
+    "bait": "One generic error status.",
+    "ans": "Classify as transient, validation, business or permission.",
+    "why": "Each type has a different recovery."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Transient: order database rate-limited. Validation: order ID must be #NNNNN but got “order-abc”. Business: £750 refund over the £500 automatic limit → escalate with details. Permission: service account can't read financial records → senior agent.",
+   "Know the guide's field names: errorCategory, isRetryable, description. Give business errors a customer-friendly description."
+  ]
+ },
+ {
+  "id": "c14",
+  "name": "Couldn't search ≠ found nothing",
+  "home": "2.2",
+  "theme": "T5",
+  "rule": "Access failure: isError true, maybe retry. Valid empty result: isError false, zero results, never retry.",
+  "points": [
+   "Access failure: timeout, connection or permission problem; the query never ran.",
+   "Valid empty result: the query ran and matched nothing; that is a correct answer.",
+   "Mixing them up causes errors both ways: skipped retries, or endless retries on nothing.",
+   "Fix belongs in the tool's response, not the agent's prompt."
+  ],
+  "triggers": [
+   "returns empty",
+   "retried three times",
+   "account doesn't exist",
+   "no results",
+   "query completed",
+   "timed out"
+  ],
+  "appears": [
+   {
+    "s": "2.2",
+    "sc": "A customer lookup returns empty, is retried three times, then escalated; the account doesn't exist.",
+    "bait": "Raise retries to 5; make escalation less aggressive; tell the prompt not to retry lookups.",
+    "ans": "Make the tool distinguish access failure from a valid empty result.",
+    "why": "Patching the agent leaves the ambiguous response in place."
+   },
+   {
+    "s": "5.3",
+    "sc": "A search subagent's query completes but matches no documents (isError: false, 0 results). The coordinator wants to retry.",
+    "bait": "Retry the query, or treat the empty result as a failure.",
+    "ans": "Accept it as the answer and move on.",
+    "why": "The query ran, so a retry returns the same empty result. Retry only when the query never ran."
+   },
+   {
+    "s": "5.3",
+    "sc": "The search subagent's database times out, so the query never runs.",
+    "bait": "Return an empty result marked as success, or stop the whole workflow.",
+    "ans": "Return isError: true, transient, retryable, with the attempted query; retry or pass it up.",
+    "why": "An access failure hides whether any results exist, so it must look different from a valid empty result."
+   }
+  ],
+  "cf": [
+   6
+  ],
+  "know": [
+   "Valid empty result: isError false, resultCount 0, no error category (shouldRetry false).",
+   "Access failure: isError true, transient, isRetryable true, e.g. “timed out after 5 s, query did not execute” (shouldRetry true).",
+   "Reading the question: “query completed”, “no matching records”, “account doesn't exist” → valid empty, don't retry. “Timed out”, “connection refused”, “rate limited”, “permission denied”, “query did not execute” → access failure. “The tool returns empty either way” or “retried three times, then escalated” → fix the tool so the two cases look different."
+  ]
+ },
+ {
+  "id": "c15",
+  "name": "Small, role-scoped toolsets and least privilege",
+  "home": "2.3",
+  "theme": "T7",
+  "rule": "Give each agent few tools tied to its role; consolidate near-duplicates; constrain powerful tools; add scoped tools for common cases.",
+  "points": [
+   "More tools means less reliable selection: 18 vs 4–5 is the guide's illustration.",
+   "Out-of-role tools get misused: a synthesis agent with search tools starts searching.",
+   "Consolidate near-duplicates into one tool with an operation parameter; a second MCP server doesn't help (one flat list).",
+   "Least privilege: replace generic fetch_url with a constrained load_document.",
+   "Routing simple checks through the coordinator adds ~40% latency; give a scoped verify_fact for the common case."
+  ],
+  "triggers": [
+   "18 tools",
+   "synthesis agent searching",
+   "fetch_url",
+   "40% latency",
+   "85% simple lookups"
+  ],
+  "appears": [
+   {
+    "s": "2.3",
+    "sc": "Simple fact checks all go via the coordinator, adding round trips.",
+    "bait": "Drop verification, cache at the coordinator, or add coordinator parallelism.",
+    "ans": "A scoped verify_fact tool for simple lookups; complex ones still go to the coordinator.",
+    "why": "Handles the 85% common case locally without giving broad tools.",
+    "sq": "Exam guide sample Q9"
+   },
+   {
+    "s": "1.3",
+    "sc": "A subagent definition is being written.",
+    "bait": "Give every subagent every tool.",
+    "ans": "Restrict tools to the subagent's role.",
+    "why": "Role-scoped tools keep selection reliable and behaviour on task."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "The coordinator holds no domain tools: only Task, review_output and request_revision.",
+   "verify_fact takes one claim string and one source ID (SRC-####), has no search, URL or list fields, and its description says what it doesn't do. The schema defines the scope.",
+   "Candidates often pick sharper descriptions for a toolset too big for that fix."
+  ]
+ },
+ {
+  "id": "c16",
+  "name": "tool_choice modes",
+  "home": "4.3",
+  "theme": "T7",
+  "rule": "auto may reply in text; any forces some tool; forced names one tool. Reset after a forced call.",
+  "points": [
+   "auto (default): the model may call a tool or reply in text.",
+   "any: must call a tool, model chooses which. Use for several extraction schemas and an unknown document type.",
+   "Forced {type: tool, name}: guarantees one step, like extracting metadata first.",
+   "tool_choice applies per request; after a forced call switch back to auto or it loops."
+  ],
+  "triggers": [
+   "guaranteed structured output",
+   "unknown document type",
+   "mandatory first step",
+   "keeps calling the same tool",
+   "several tools defined",
+   "only one tool called"
+  ],
+  "appears": [
+   {
+    "s": "2.3",
+    "sc": "A pipeline needs a tool call on every request.",
+    "bait": "Use auto.",
+    "ans": "Use any (or force the tool).",
+    "why": "auto can return plain text."
+   },
+   {
+    "s": "4.3",
+    "sc": "Several extraction schemas; document type unknown.",
+    "bait": "auto, hoping the model calls one.",
+    "ans": "tool_choice any.",
+    "why": "Guarantees a structured call while letting the model pick the schema."
+   },
+   {
+    "s": "4.3",
+    "sq": "Mock test",
+    "sc": "Legal extraction uses tool_choice auto with several analysis tools alongside extract_contract. Sometimes it returns plain-text analysis. The system prompt already says, as firmly as possible, to always call extract_contract.",
+    "bait": "Stronger prompt instructions; switch to prompt-based JSON; switch tool_choice to any.",
+    "ans": "Force the specific extraction tool by name with tool_choice.",
+    "why": "any guarantees a tool call, but with several tools defined it can still pick an analysis tool instead of extract_contract. Only forcing names the one you need."
+   }
+  ],
+  "cf": [
+   3
+  ],
+  "know": [
+   "auto suits the synthesis agent: it calls verify_fact only when a claim needs checking, otherwise writes text.",
+   "any only guarantees some tool. If several tools are defined and you need one specific tool, force it by name.",
+   "To stop Claude calling several tools at once, set disable_parallel_tool_use: true inside the tool_choice object."
+  ]
+ },
+ {
+  "id": "c17",
+  "name": "MCP scopes, secrets and community servers",
+  "home": "2.4",
+  "theme": "T7",
+  "rule": "Project .mcp.json is shared; user ~/.claude.json is personal; ${VAR} keeps secrets out; community servers before custom.",
+  "points": [
+   "Project scope: .mcp.json in the repo, version-controlled, for team servers like GitHub or Jira.",
+   "User scope: ~/.claude.json, personal, for experiments.",
+   "Remote servers need type http plus a URL; a URL without a type is skipped. Local servers use command and args over stdio.",
+   "Secrets via ${GITHUB_TOKEN}; each developer sets their own. A missing variable warns, not fails.",
+   "Tools from all servers load together. Resources expose a catalogue of what data exists, saving exploratory calls."
+  ],
+  "triggers": [
+   "team server",
+   "teammates don't get it",
+   "token in config",
+   "build a custom server"
+  ],
+  "appears": [
+   {
+    "s": "2.4",
+    "sc": "A team needs Jira and GitHub in Claude Code for everyone.",
+    "bait": "Call the Jira REST API from Bash; add it to ~/.claude.json per developer; build a custom server with the exact endpoints; paste the token into .mcp.json because the repo is private.",
+    "ans": "Community server in project .mcp.json with ${VAR} secrets.",
+    "why": "Shared, safe and least effort; history keeps any committed token."
+   }
+  ],
+  "cf": [
+   4
+  ],
+  "know": [
+   "No manual activation: a configured, reachable server's tools just appear alongside the others.",
+   "Build custom only when the scenario says so: team-specific workflows community servers can't handle, custom business logic in the tools, or a proprietary system with no community server.",
+   "A database schema resource saves list_tables plus describe_table for every table.",
+   "${VAR:-default} supplies a fallback, e.g. ${WORKSPACE_ROOT:-.}. Env vars also let you rotate a token without a config change."
+  ]
+ },
+ {
+  "id": "c18",
+  "name": "Built-in tools: Grep, Glob, Edit, Read+Write",
+  "home": "2.5",
+  "theme": "T7",
+  "rule": "Grep is contents, Glob is paths. Edit first; Read+Write only when the anchor isn't unique.",
+  "points": [
+   "Six built-ins: Read, Write, Edit, Bash, Grep, Glob.",
+   "Grep finds callers, imports and error messages; Glob finds files by name pattern.",
+   "Edit needs a unique text anchor; if it matches several places, fall back to Read+Write.",
+   "Incremental discovery: Grep entry points, read only what matters, follow imports.",
+   "Wrappers and barrel files re-export under new names: read the defining file, then Grep each new name."
+  ],
+  "triggers": [
+   "find all callers",
+   "test files",
+   "deprecated function",
+   "Bash disallowed",
+   "anchor not unique"
+  ],
+  "appears": [
+   {
+    "s": "2.5",
+    "sc": "Trace a deprecated function and its tests with Bash disallowed.",
+    "bait": "Read every source and test file; Glob *processLegacyOrder* for callers; a Bash find | grep pipeline (Bash is ruled out).",
+    "ans": "Grep for the deprecated function to find its callers, then Glob for those callers' test files by name.",
+    "why": "Grep searches contents (who calls it); Glob matches file names (which tests exist). To catch wrappers too: Grep → Read the defining file → Grep each re-exported name."
+   }
+  ],
+  "cf": [
+   0
+  ],
+  "know": [
+   "Wrapper trace: Grep the definition → read the defining file for exported names → Grep each exported name → Grep the barrel module name.",
+   "Example: processOrder re-exported as submitOrder; a Grep for processOrder misses 3 of 5 consumers.",
+   "A test reaching the function through its module may never mention its name; Glob finds it by convention (OrderProcessor.ts ↔ OrderProcessor.test.tsx)."
+  ]
+ },
+ {
+  "id": "c19",
+  "name": "CLAUDE.md hierarchy: joined, and only guidance",
+  "home": "3.1",
+  "theme": "T7",
+  "rule": "User, project and directory CLAUDE.md files are concatenated; nothing overrides. New teammate inconsistency means user-level config.",
+  "points": [
+   "User level (~/.claude) is personal; project level is shared via git; directory level applies in that folder.",
+   "All applicable files are joined; read-last doesn't win; contradictions may go either way.",
+   "CLAUDE.md is guidance; must-hold rules go in settings.json (managed → local → project → user) or hooks.",
+   "Imports use @path and are inlined; CLAUDE.local.md is personal and gitignored.",
+   "/memory shows what's loaded. After /compact the root file reloads; nested files return on the next matching read."
+  ],
+  "triggers": [
+   "new teammate",
+   "same repo, different behaviour",
+   "/memory",
+   "which file wins",
+   "@import",
+   "nested CLAUDE.md"
+  ],
+  "appears": [
+   {
+    "s": "3.1",
+    "sc": "A new teammate gets different behaviour on the same repo and branch.",
+    "bait": "Install an MCP server; run /memory to load config; editor isn't configured to load rules; “more specific file wins”.",
+    "ans": "The conventions live in someone's user-level file; move them to project level.",
+    "why": "User-level files aren't shared through git."
+   }
+  ],
+  "cf": [
+   4,
+   10
+  ],
+  "know": [
+   "The project file can be .claude/CLAUDE.md or a root CLAUDE.md.",
+   "Files load broadest to most specific, so the one nearest the launch point is read last, but last doesn't win. Rules files without frontmatter load every session.",
+   "CLAUDE.local.md loads after CLAUDE.md at the same level: load order, not precedence. Team rules never go there.",
+   "Splitting a big CLAUDE.md into @imports helps maintenance but saves no tokens: imports load eagerly with their parent. To keep folder-specific rules out of context, use a nested CLAUDE.md (or a path-specific rule)."
+  ],
+  "compare": {
+   "a": "@path import",
+   "b": "Nested CLAUDE.md",
+   "rows": [
+    [
+     "What it is",
+     "A link (e.g. @docs/api.md) written inside an existing CLAUDE.md.",
+     "A separate CLAUDE.md placed inside a subfolder (e.g. src/payments/CLAUDE.md)."
+    ],
+    [
+     "When it loads",
+     "Eagerly: at the same time as the CLAUDE.md that imports it, inlined into context.",
+     "Lazily: only when Claude works on a file inside that folder."
+    ],
+    [
+     "After /compact",
+     "If imported by the root CLAUDE.md, it reloads straight away with the root file.",
+     "Cleared, and stays unloaded until Claude touches that folder again."
+    ],
+    [
+     "Best for",
+     "Reusing shared docs (README.md, package.json) or keeping a large root CLAUDE.md modular.",
+     "Folder-specific rules (e.g. migration rules in db/) that shouldn't spend tokens elsewhere."
+    ]
+   ]
+  }
+ },
+ {
+  "id": "c20",
+  "name": "Commands, skills and context fork",
+  "home": "3.2",
+  "theme": "T7",
+  "rule": "Commands are flat files; skills are folders with SKILL.md. Project .claude is shared, ~/.claude personal. Verbose skills: context: fork.",
+  "points": [
+   "commands/deploy.md and skills/deploy/SKILL.md both make /deploy; a flat file in skills/ makes nothing.",
+   "Project .claude/ is shared via git; ~/.claude/ is personal and loads everywhere. A personal skill with the same name overrides the team's, for you only.",
+   "context: fork runs the skill in an isolated sub-agent so verbose output stays out of the main conversation.",
+   "Frontmatter: allowed-tools restricts tool access; argument-hint prompts for required parameters.",
+   "Skills = on-demand workflows; CLAUDE.md = always-on standards; rules = file-type conventions."
+  ],
+  "triggers": [
+   "/review",
+   "personal command",
+   "verbose output",
+   "brainstorm",
+   "allowed-tools"
+  ],
+  "appears": [
+   {
+    "s": "3.2",
+    "sc": "A team /review command and a personal /brainstorm skill that produces lots of output.",
+    "bait": "Both in project commands; both in ~/.claude/commands with copy instructions; /review documented in CLAUDE.md and /brainstorm with allowed-tools (doesn't fix the context problem).",
+    "ans": "/review in project .claude/commands; /brainstorm in ~/.claude/skills with context: fork.",
+    "why": "Location sets sharing; fork keeps verbose output isolated."
+   }
+  ],
+  "cf": [
+   8
+  ],
+  "know": [
+   "The skills path adds a supporting-files folder, automatic discovery, and precedence: a skill beats a command with the same name.",
+   "For a personal variant, use a new name (/deep-release-check) rather than overriding the team's /release-check.",
+   "Don't put task workflows (review routines, brainstorm templates) in CLAUDE.md, or always-on reference material in skills."
+  ]
+ },
+ {
+  "id": "c21",
+  "name": "Path-specific rules",
+  "home": "3.3",
+  "theme": "T7",
+  "rule": "One file type spread across many folders: a .claude/rules file with glob paths in its frontmatter.",
+  "points": [
+   "Root CLAUDE.md loads every session; directory CLAUDE.md covers one folder; path rules load only for matching files.",
+   "Rules live in .claude/rules with YAML frontmatter listing paths globs.",
+   "** matches across directory levels, e.g. **/*.test.tsx.",
+   "They save tokens: Terraform rules don't load during React work.",
+   "Rules load when you work on a matching file."
+  ],
+  "triggers": [
+   "test files in every folder",
+   "file-type conventions",
+   "50 directories"
+  ],
+  "appears": [
+   {
+    "s": "3.3",
+    "sc": "Test conventions must apply to test files spread across 50 folders.",
+    "bait": "Copy CLAUDE.md into each folder; put it in root CLAUDE.md; make it a skill.",
+    "ans": "One rules file with paths for **/*.test.tsx and **/*.test.ts.",
+    "why": "Loads automatically, one place to maintain, no wasted tokens.",
+    "sq": "Exam guide sample Q6"
+   }
+  ],
+  "cf": [
+   8
+  ],
+  "know": [
+   "Per-folder copies mean 50+ duplicates, a new copy for every new folder, 50 edits per change, and drift.",
+   "Which file: universal standards → root CLAUDE.md; one package → directory CLAUDE.md; one file type across folders → rules; on-demand task → skill.",
+   "More globs: API (src/api/**/*, **/routes/**/*, **/*.controller.ts); Terraform (terraform/**/*, **/*.tf)."
+  ]
+ },
+ {
+  "id": "c22",
+  "name": "Plan mode vs direct execution",
+  "home": "3.4",
+  "theme": "T9",
+  "rule": "Ambiguity decides, not difficulty. Design decisions or many files: plan, then execute. Known fix: direct.",
+  "points": [
+   "Plan mode reads and proposes without changing files; direct execution changes immediately.",
+   "Plan mode: large changes, multiple approaches, architecture, multi-file migrations, exploration.",
+   "Direct: single-file bug with a clear stack trace, one validation check, a config value.",
+   "Enter plan mode deliberately (permission mode, Shift+Tab, /plan); “in plan mode” in a prompt does nothing.",
+   "Explore subagent keeps verbose discovery out of the main context. Migrations: plan once, then apply file by file."
+  ],
+  "triggers": [
+   "monolith split",
+   "30-file migration",
+   "clear stack trace",
+   "library migration"
+  ],
+  "appears": [
+   {
+    "s": "3.4",
+    "sc": "A monolith split, a 30-file logging migration, and a null-pointer fix with a stack trace.",
+    "bait": "Direct for all three with detailed upfront instructions; plan for all three; plan only the monolith split.",
+    "ans": "Plan mode for the split and migration; direct for the null-pointer fix.",
+    "why": "Requirements already show which tasks have open design decisions."
+   }
+  ],
+  "cf": [
+   7
+  ],
+  "know": [
+   "Difficult but well-defined (clear trace, one function, known cause) → direct. Simple-sounding but buildable three ways across modules → plan.",
+   "Claude writes nothing to disk until the plan is approved.",
+   "Logging migration plan: find importers, map API differences, design the pattern, check edge cases. Then apply it file by file."
+  ]
+ },
+ {
+  "id": "c23",
+  "name": "Refinement technique matching",
+  "home": "3.5",
+  "theme": "T8",
+  "rule": "Inconsistent reading: examples. Edge cases: tests. Unfamiliar domain: interview. Interacting fixes: one batched message.",
+  "points": [
+   "Prose interpreted differently each time: 2–3 concrete input/output examples.",
+   "Complex transformations with many edge cases: test-driven iteration with “expected X, got Y”.",
+   "Unfamiliar domain: the interview pattern, where Claude asks questions first and surfaces things you'd miss.",
+   "Interacting fixes go together in one message; independent ones one at a time.",
+   "Don't interview for a known transformation; there's nothing hidden to surface."
+  ],
+  "triggers": [
+   "interpreted differently",
+   "quickest fix",
+   "unfamiliar domain",
+   "fixes that interact"
+  ],
+  "appears": [
+   {
+    "s": "3.5",
+    "sc": "A known transformation keeps being interpreted differently.",
+    "bait": "More precise prose; a full test suite; the interview pattern.",
+    "ans": "Two or three input/output examples.",
+    "why": "Examples remove interpretation fastest."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Tests should cover happy path, edge cases (null, empty, boundaries) and performance; feedback like “null was replaced by an empty string”.",
+   "Interview example: a caching layer → Claude asks about invalidation, TTL, consistency and failure modes.",
+   "Batch example: an error-handling change affecting logging format, response shape and client SDK types. Sequential example: camelCase and 2-space indent, fixed separately.",
+   "Prose → examples: notice inconsistency, give 2–3 before/after pairs, verify on a new case, add an edge-case example if needed."
+  ]
+ },
+ {
+  "id": "c24",
+  "name": "Headless CI with -p and structured output",
+  "home": "3.6",
+  "theme": "T7",
+  "rule": "Hanging CI job: -p. Machine-readable results: --output-format json, read structured_output.",
+  "points": [
+   "Without -p, Claude Code waits for input that never comes and the job hangs.",
+   "--output-format json gives an envelope; --json-schema puts valid data in structured_output (check it exists).",
+   "Re-reviews: pass previous findings to a fresh whole-PR run; report only new or unaddressed issues.",
+   "CI reads project CLAUDE.md: put testing standards and severity criteria there.",
+   "--append-system-prompt adds to the default; --system-prompt replaces it."
+  ],
+  "triggers": [
+   "pipeline hangs",
+   "machine-readable",
+   "duplicate comments",
+   "re-review after push",
+   "GitHub Action",
+   "@claude"
+  ],
+  "appears": [
+   {
+    "s": "3.6",
+    "sc": "A CI job hangs; later, re-reviews post duplicate comments.",
+    "bait": "CLAUDE_HEADLESS=true, a --batch flag, stdin from /dev/null; reviewing only the latest diff; resuming the first session.",
+    "ans": "-p; pass prior findings into a fresh run and ask for new issues only.",
+    "why": "Those flags don't exist and stdin redirection is a workaround. Reviewing only the new diff hides unaddressed findings; a resumed session carries stale tool results.",
+    "sq": "Exam guide sample Q10"
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Structured findings let you post inline PR comments at the exact file and line, filter by severity, and track issues across runs. Read them from structured_output, not the envelope's top level.",
+   "Fixed issues disappear on their own; recurring ones are usually deliberate (a hard-coded country list), so tell Claude not to re-report findings the developer chose not to act on.",
+   "CI CLAUDE.md: testing standards, available fixtures, review criteria, existing coverage. Include existing tests so it suggests gaps, not duplicates.",
+   "Append when Claude stays a coding assistant with extra rules; replace only when the identity or permission model differs. --max-turns caps turns.",
+   "Seen in practice tests (beyond the guide): in the Claude Code GitHub Action, leaving out the prompt input puts it in interactive mode. It waits for @claude (or a custom trigger phrase) in an issue or PR comment, takes its instructions from that comment, and posts a tracking comment with progress. Setting prompt gives it instructions up front instead."
+  ]
+ },
+ {
+  "id": "c25",
+  "name": "Independent reviewer instance",
+  "home": "4.6",
+  "theme": "T2",
+  "rule": "To catch a generator's mistakes, review with a separate instance that never saw its reasoning.",
+  "points": [
+   "Same-session review keeps the original reasoning and tends to confirm it.",
+   "An independent instance judges only the output and catches subtler issues.",
+   "“Review carefully” instructions or extended thinking in the same session don't help.",
+   "In CI, run the review as a separate -p call."
+  ],
+  "triggers": [
+   "review its own code",
+   "same session",
+   "self-review"
+  ],
+  "appears": [
+   {
+    "s": "4.6",
+    "sc": "Generated code is reviewed in the same conversation.",
+    "bait": "Add “review carefully”; enable extended thinking in that session.",
+    "ans": "Review with a separate model instance.",
+    "why": "Original reasoning in context biases the review."
+   },
+   {
+    "s": "3.6",
+    "sc": "CI generates and reviews code.",
+    "bait": "Self-review in the generating session.",
+    "ans": "An independent -p review call.",
+    "why": "Independence is what makes review effective."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "In CI: one -p call writes the authentication middleware, a second independent call reviews it."
+  ]
+ },
+ {
+  "id": "c26",
+  "name": "Explicit criteria over vague instructions",
+  "home": "4.1",
+  "theme": "T8",
+  "rule": "Replace “be conservative” with what to report, what to skip and code examples per severity. Disable a noisy category while fixing it.",
+  "points": [
+   "Vague instructions give the model nothing to act on.",
+   "Explicit criteria: report bugs and security issues, skip style, flag comments only when they contradict the code.",
+   "False positives in one category destroy trust in all: 40% wrong comment flags hide a 98%-accurate security category.",
+   "Define severity with code examples, e.g. unsanitised input concatenated into SQL = critical.",
+   "Confidence routing only after criteria exist. For escalation, criteria plus few-shot examples come before classifiers."
+  ],
+  "triggers": [
+   "be conservative",
+   "only high-confidence findings",
+   "developers ignore the tool",
+   "false positives"
+  ],
+  "appears": [
+   {
+    "s": "4.1",
+    "sc": "A documentation-mismatch category is 40% wrong and developers start ignoring everything.",
+    "bait": "“Only report high-confidence findings”; a confidence threshold; keep it on; a second pass; bigger model.",
+    "ans": "Temporarily disable that category and refine it with explicit criteria and code examples.",
+    "why": "Stops the trust erosion while fixing the root cause."
+   },
+   {
+    "s": "5.2",
+    "sc": "An agent escalates simple cases and attempts complex ones.",
+    "bait": "Confidence score, classifier, or sentiment trigger.",
+    "ans": "Explicit escalation criteria with few-shot examples in the system prompt.",
+    "why": "Unclear decision boundaries are the root cause."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "“Use your best judgement” is just as vague; “high-confidence” is a threshold the model can't calibrate.",
+   "Minor severity example: inconsistent variable naming within one module.",
+   "Precision = the share of a category's flags that are correct. Trust returns quickly once the wrong flags stop."
+  ]
+ },
+ {
+  "id": "c27",
+  "name": "Few-shot: 2–4 examples with reasoning",
+  "home": "4.2",
+  "theme": "T8",
+  "rule": "Inconsistent output despite detailed instructions: 2–4 targeted examples, each explaining why.",
+  "points": [
+   "Few-shot is the strongest lever for consistency, ahead of more instructions, thresholds or temperature.",
+   "Use for inconsistent formatting, inconsistent judgement on ambiguous cases, and empty fields in unusual layouts.",
+   "2–4 examples: fewer don't set a pattern, more just add tokens.",
+   "Each example explains why this action beats plausible alternatives; target the failing cases.",
+   "It doesn't fix malformed JSON (schemas), fabrication (nullable fields) or bad sums (validation)."
+  ],
+  "triggers": [
+   "inconsistent format",
+   "same pattern, different severity",
+   "empty fields in narrative text",
+   "choose two",
+   "example tags"
+  ],
+  "appears": [
+   {
+    "s": "4.2",
+    "sc": "Extraction works on tables but returns empty fields for narrative paragraphs; documents can't be changed.",
+    "bait": "Bigger window, retry empty fields, convert narrative to tables, many examples.",
+    "ans": "Few-shot examples covering both tables and narrative.",
+    "why": "It's a consistency problem from varied structure."
+   },
+   {
+    "s": "3.5",
+    "sc": "A transformation is read differently each time.",
+    "bait": "More precise prose.",
+    "ans": "2–3 input/output examples.",
+    "why": "Showing beats describing."
+   },
+   {
+    "s": "5.2",
+    "sc": "Escalation decisions are inconsistent.",
+    "bait": "Sentiment or confidence routing.",
+    "ans": "Criteria plus examples of escalate vs resolve.",
+    "why": "Examples set the decision boundary."
+   },
+   {
+    "s": "4.2",
+    "sq": "Mock test",
+    "sc": "Adding few-shot examples to a ticket-triage prompt: which two choices make them most effective?",
+    "bait": "Fifty examples to cover everything; a long chain of thought in thinking tags for every example; only the most common ticket type.",
+    "ans": "Include an ambiguous ticket with the wanted label and a one-line reason; wrap each example in example tags, separate from the instructions and the real ticket.",
+    "why": "A short reason shows how to break a tie; tags stop Claude mixing up examples, instructions and input. Long thinking-tag reasoning teaches Claude to write a thinking section into its reply."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Symptom → fix: inconsistent format → few-shot; malformed JSON → tool_use schema; invented values → nullable fields; wrong tool → better descriptions first, then few-shot; narrative missed → narrative example; bad sums → validation-retry loop.",
+   "Examples: variable shadowing rated critical in one file and minor in another; “forty copies at six pounds each” leaves the price empty.",
+   "Reasoning teaches the principle (specific identifiers route to specific lookup tools), not just the match.",
+   "Typical question: “add more instructions” vs “add few-shot examples” → few-shot.",
+   "Form matters: wrap each example in <example> tags kept apart from the instructions and the real input; give a one-line reason, not a long chain of thought in thinking tags; make examples diverse, not all one type.",
+   "Count: the exam guide says 2–4; some practice tests cite Anthropic's 3–5. Either way it's a handful, never dozens."
+  ]
+ },
+ {
+  "id": "c28",
+  "name": "Schemas fix syntax; nullable fields stop fabrication",
+  "home": "4.3",
+  "theme": "T4",
+  "rule": "tool_use with a JSON schema removes syntax errors. Make fields a source may lack nullable so the model can return null.",
+  "points": [
+   "tool_use fills a schema via the call's arguments; prompt-based JSON has no guarantee.",
+   "Schemas eliminate missing brackets, trailing commas, wrong types.",
+   "They don't stop bad sums, values in the wrong field, or invented values for required fields.",
+   "Required-everything pressures the model to invent; nullable fields let it be honest.",
+   "Add an “unclear” enum value, “other” plus a detail string, and normalisation rules in the prompt."
+  ],
+  "triggers": [
+   "invents a date",
+   "every field required",
+   "malformed JSON",
+   "ambiguous category"
+  ],
+  "appears": [
+   {
+    "s": "4.3",
+    "sc": "Every field is required; missing dates and amounts get invented despite instructions.",
+    "bait": "Validation step after the fact, lower temperature, switch to prompt-based JSON.",
+    "ans": "Make those fields optional/nullable.",
+    "why": "Required fields are the cause of fabrication."
+   }
+  ],
+  "cf": [
+   9
+  ],
+  "know": [
+   "Reliability: tier 1 tool_use with a schema; tier 2 prompt-based JSON, which will periodically be malformed in production.",
+   "auto may skip the extraction tool entirely (e.g. on a faded receipt).",
+   "Example: invoice_number and vendor_name required; payment_terms and purchase_order nullable. Keep always-present fields required.",
+   "Enum example: invoice, receipt, contract, unclear (torn scan), other + category_detail. The schema enforces structure; the prompt enforces consistency (ISO 8601 dates, plain decimals)."
+  ]
+ },
+ {
+  "id": "c29",
+  "name": "Retry only what's fixable, with the specific error",
+  "home": "4.4",
+  "theme": "T5",
+  "rule": "Retry with document + failed extraction + specific error. Absent information: human review or null. Contradictions: extract both and flag.",
+  "points": [
+   "Semantic errors (wrong values, bad sums) need validation outside the schema; Pydantic validators do this.",
+   "An effective retry sends the document, the failed extraction and the specific validation error.",
+   "Most tested idea in 4.4: retries fix format mismatches, structural errors, misplaced values and maths errors. They can't fix information absent from the source, data only in an external document not provided, or knowledge the model lacks.",
+   "Schema self-checks: calculated_total vs stated_total; conflict_detected when the source contradicts itself.",
+   "detected_pattern on findings lets you see which patterns get dismissed and refine those prompts."
+  ],
+  "triggers": [
+   "sum doesn't match total",
+   "£450 vs £500",
+   "field not in the source",
+   "retry"
+  ],
+  "appears": [
+   {
+    "s": "4.4",
+    "sc": "Document A's items sum to £450 vs a £500 total; Document B has no department field.",
+    "bait": "Skip retries for both; retry both with the same prompt (“extraction is non-deterministic”); retry both and ask the model to find B's department.",
+    "ans": "Retry A with the discrepancy error; send B to human review.",
+    "why": "A is fixable on the page; B's data doesn't exist."
+   }
+  ],
+  "cf": [
+   9
+  ],
+  "know": [
+   "Semantic errors also include dates in the wrong order.",
+   "Contradictory source (two payment terms): extract both, set conflict_detected, route to review.",
+   "Pydantic returns one ValidationError naming the field and broken rule, which feeds straight into the retry."
+  ]
+ },
+ {
+  "id": "c30",
+  "name": "Batch vs synchronous",
+  "home": "4.5",
+  "theme": "T9",
+  "rule": "Someone waiting: synchronous. Latency-tolerant: Batch API (50% cheaper, up to 24 h).",
+  "points": [
+   "Batches save 50% but take up to 24 hours with no latency guarantee.",
+   "Blocking work (pre-merge checks) stays synchronous; overnight reports, audits, nightly tests go to batch.",
+   "No mid-request client tool calls inside a batch item; run that step synchronously.",
+   "custom_id links requests to results; resubmit only failures, with targeted changes.",
+   "Schedule backwards: SLA minus 24 h is the buffer; refine prompts on 5–10 samples first."
+  ],
+  "triggers": [
+   "50% saving",
+   "pre-merge",
+   "overnight",
+   "30-hour SLA",
+   "custom_id"
+  ],
+  "appears": [
+   {
+    "s": "4.5",
+    "sc": "A manager wants both pre-merge review and the overnight debt report on batch.",
+    "bait": "Batch both and poll; batch both with a real-time timeout fallback; keep both real time to avoid “result ordering issues”.",
+    "ans": "Batch only the overnight report.",
+    "why": "A fallback still leaves a developer waiting up to 24 hours."
+   },
+   {
+    "s": "3.6",
+    "sc": "Pre-merge CI review costs are high.",
+    "bait": "Move the blocking check to the Batch API.",
+    "ans": "Keep blocking checks synchronous.",
+    "why": "Developers can't wait a day.",
+    "sq": "Exam guide sample Q11"
+   }
+  ],
+  "cf": [],
+  "know": [
+   "A batch not done in 24 h returns “expired”: resubmit it.",
+   "With 6-hourly submissions, a document arriving just after one waits 6 h plus up to 24 h: the whole 30 h.",
+   "Resubmission fixes: chunk oversized documents, simplify prompts for unusual structures, add format-specific few-shot examples.",
+   "Results are matched by custom_id, not order. Batch-eligible: overnight debt reports, weekly audits, nightly tests, batch document extraction.",
+   "Batch fits single-turn tool_use (one structured extraction call per document). Live multi-turn loops (tool_use → your app runs the tool → tool_result) need the synchronous API."
+  ]
+ },
+ {
+  "id": "c31",
+  "name": "Calibrated confidence and stratified sampling",
+  "home": "5.5",
+  "theme": "T6",
+  "rule": "Validate per segment, calibrate scores on labelled data, sample high-confidence items too, review most-uncertain first.",
+  "points": [
+   "Order: measure by document type and field → calibrate on labelled sets → set thresholds → stratified sampling → only then reduce review.",
+   "Aggregate accuracy hides weak segments: 97% overall can mean 45% on international formats.",
+   "Raw confidence isn't accuracy: 0.90 may be 94% right for dates, 82% for amounts.",
+   "Stratified sampling includes high-confidence items, the only way to catch new systematic errors.",
+   "Reviewer queues reorder by uncertainty, not arrival time or even splits."
+  ],
+  "triggers": [
+   "97% overall accuracy",
+   "automate above 95% confidence",
+   "reviewer capacity",
+   "self-reported confidence"
+  ],
+  "appears": [
+   {
+    "s": "5.5",
+    "sc": "97% overall; team wants to automate everything above 95% confidence.",
+    "bait": "Always keep human review regardless; raise the threshold to 99%; the model will grow overconfident and need retraining.",
+    "ans": "Aggregates hide per-type weakness and scores need calibration.",
+    "why": "A 95% score may not mean 95% accuracy for every field."
+   },
+   {
+    "s": "4.6",
+    "sc": "Findings carry self-reported confidence for routing.",
+    "bait": "Route on raw scores.",
+    "ans": "Calibrate thresholds on labelled past PRs first.",
+    "why": "Raw scores are uncalibrated."
+   },
+   {
+    "s": "4.1",
+    "sc": "Confidence routing is proposed to cut false positives.",
+    "bait": "Threshold before criteria.",
+    "ans": "Explicit criteria first, then routing.",
+    "why": "Thresholds don't fix vague criteria."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Example: dates are 99.5% right on standard invoices but ~60% on handwritten receipts, ~72% on scanned PDFs, ~45% on international formats. The aggregate tracks standard invoices because they dominate volume.",
+   "Routing: above the calibrated threshold → automate with sampling; below → human review; ambiguous zone → prioritised review.",
+   "Sampling has two jobs: confirm each segment keeps its accuracy, and catch new error patterns (a new supplier layout giving wrong totals at high confidence).",
+   "Calibration: run labelled documents, compare confidence with real accuracy, build a calibration curve per field."
+  ]
+ },
+ {
+  "id": "c32",
+  "name": "Persistent case facts block",
+  "home": "5.1",
+  "theme": "T3",
+  "rule": "Amounts, dates and IDs lost after summarising: keep them in a structured block outside the summary, in every prompt.",
+  "points": [
+   "Summarisation frees space but destroys specifics: “$247.83 refund for order #8891” becomes “a recent order”.",
+   "A case facts block holds transactional facts outside summarised history, one entry per issue.",
+   "The API is stateless; each request needs history, so isolating facts lets the rest be summarised safely.",
+   "Instructing the summariser to keep numbers isn't reliable."
+  ],
+  "triggers": [
+   "your recent refund request",
+   "summarised history",
+   "lost the amount",
+   "order number"
+  ],
+  "appears": [
+   {
+    "s": "5.1",
+    "sc": "After summarising, the agent says “your recent refund request” instead of $247.83 for #8891; the summariser was already told to keep figures.",
+    "bait": "Tell it to preserve every number; store the transcript externally; bigger window.",
+    "ans": "A persistent case facts block.",
+    "why": "Facts outside the summary can't be summarised away."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Block fields: customer ID, then per issue order ID, date, refund amount, status, item. Each issue gets its own entry so details don't mix.",
+   "It resolves the conflict between needing full history (stateless API) and history growing every turn."
+  ]
+ },
+ {
+  "id": "c33",
+  "name": "Lost in the middle and trimming tool output",
+  "home": "5.1",
+  "theme": "T3",
+  "rule": "Put key findings first under clear headers; trim tool results before they enter history; constant content first for caching.",
+  "points": [
+   "Models use the start and end of long inputs well and miss the middle.",
+   "Fix structurally: key findings summary first, details under per-source headers.",
+   "Trim verbose tool output (40 fields → 5) in the tool or a PostToolUse hook.",
+   "Upstream agents return structured findings (claim, source, URL, relevance, date), not prose.",
+   "Prompt caching: constant content first, volatile last; the exam tests only that it exists and why."
+  ],
+  "triggers": [
+   "findings in the middle missed",
+   "verbose tool output",
+   "pay attention to everything",
+   "context window is not full",
+   "middle items vague"
+  ],
+  "appears": [
+   {
+    "s": "5.1",
+    "sc": "Findings buried mid-report get ignored; tool outputs fill the window.",
+    "bait": "“Pay attention to everything”; keep full results just in case; selectively truncate history; bigger window.",
+    "ans": "Restructure (key findings first) and trim tool output before history.",
+    "why": "Position effects and bloat are structural."
+   },
+   {
+    "s": "5.1",
+    "sq": "Mock test",
+    "sc": "Release notes from 200+ commits: the earliest and most recent commits get detailed summaries, the middle ones become “various bug fixes”. Middle commits are as thorough as the rest, and the context window is not full.",
+    "bait": "Progressive summarisation of older commits; the middle commits are less detailed; output token limit.",
+    "ans": "The lost-in-the-middle effect: the model favours the start and end of long input.",
+    "why": "“Window not full” rules out summarisation or compaction; “middle commits are as thorough” rules out the source. Detail drops only in the middle → position effect."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Trim to what the task needs, e.g. order ID, order date, total, return eligibility, item description.",
+   "Don't selectively truncate history assuming nothing is lost: the API is stateless; use a case facts block and summarisation instead.",
+   "Spot it: start and end detailed, middle vague, source quality equal, and “the context window is not full”. That combination means lost in the middle, not summarisation, compaction or token limits."
+  ]
+ },
+ {
+  "id": "c34",
+  "name": "Escalation triggers",
+  "home": "5.2",
+  "theme": "T6",
+  "rule": "Escalate on an explicit human request (immediately), a policy gap, or proven inability. Never on sentiment or self-confidence.",
+  "points": [
+   "Explicit request for a human: escalate in that reply, no investigation first.",
+   "Policy gap (policy silent) escalates; a policy violation has a documented answer the agent gives.",
+   "Inability means a genuine attempt that failed, not “I might not manage”.",
+   "Frustration plus a simple issue: acknowledge and fix; if they repeat the wish for a human, escalate.",
+   "Fix poor calibration in the prompt (criteria + few-shot) before classifiers or sentiment models."
+  ],
+  "triggers": [
+   "angry customer",
+   "asks for a manager",
+   "price match",
+   "55% first-contact resolution"
+  ],
+  "appears": [
+   {
+    "s": "5.2",
+    "sc": "First-contact resolution is 55% vs an 80% target: simple cases escalated, complex exceptions attempted.",
+    "bait": "Self-reported confidence, trained classifier, negative-sentiment escalation.",
+    "ans": "Explicit escalation criteria with few-shot examples.",
+    "why": "Prompt-level fix of the unclear boundary comes first."
+   }
+  ],
+  "cf": [
+   5
+  ],
+  "know": [
+   "Inability examples: tool errors local retries can't fix, needed system access the agent lacks, a bug that needs engineering.",
+   "Gap example: a price-match request when policy only covers the shop's own prices.",
+   "Trying to resolve after an explicit request turns an instruction into a negotiation.",
+   "Confidence failure: the clear late delivery scores low and is escalated; the price match scores high and is kept.",
+   "Few-shot examples should show when to escalate, when to resolve (including frustrated but resolvable) and the exact handoff format. Prompt changes before architecture."
+  ]
+ },
+ {
+  "id": "c35",
+  "name": "Ambiguous match: ask for identifiers",
+  "home": "5.2",
+  "theme": "T6",
+  "rule": "Several records match: ask for email, phone or order number. Never pick by recency or activity.",
+  "points": [
+   "A wrong pick can expose one customer's data to another or act on the wrong account.",
+   "Recency, activity or any heuristic is never acceptable.",
+   "This is an absolute rule, like honouring an explicit human request."
+  ],
+  "triggers": [
+   "multiple matches",
+   "same name",
+   "most recent account"
+  ],
+  "appears": [
+   {
+    "s": "5.2",
+    "sc": "A name search returns three customer records.",
+    "bait": "Choose the most recent or most active record.",
+    "ans": "Ask the customer for an additional identifier.",
+    "why": "Only the customer can disambiguate safely."
+   }
+  ],
+  "cf": []
+ },
+ {
+  "id": "c36",
+  "name": "Structured error propagation",
+  "home": "5.3",
+  "theme": "T5",
+  "rule": "A failing subagent returns failure type, attempted action, partial results and alternatives. No silent suppression, no full stop.",
+  "points": [
+   "Include the exact tool, query, parameters and date range; keep partial results.",
+   "Suggest alternatives: narrower range, another database, cached results.",
+   "Recover locally from transient failures first; propagate only what can't be resolved.",
+   "Silent suppression (empty success after a timeout) is the most dangerous pattern; workflow termination loses others' work.",
+   "Synthesis adds coverage annotations: which areas are thin and why."
+  ],
+  "triggers": [
+   "subagent times out",
+   "search unavailable",
+   "report silently missing a section"
+  ],
+  "appears": [
+   {
+    "s": "5.3",
+    "sc": "A web search subagent times out during research.",
+    "bait": "Empty result marked success; stop the whole workflow; exponential backoff then a generic “search unavailable” (plausible, but hides the details).",
+    "ans": "Structured error context with type, attempted query, partial results and alternatives.",
+    "why": "Gives the coordinator what it needs to recover."
+   }
+  ],
+  "cf": [
+   6
+  ],
+  "know": [
+   "With structured context the coordinator can retry, try an alternative, proceed with partial results, or escalate.",
+   "Example: status partial_failure, transient, tool search_academic_db with query and date range, one partial result, three alternatives (narrower date range, second database, cached results).",
+   "Local recovery: retries, fallback sources, lower-quality responses; it keeps the coordinator simple.",
+   "Without coverage annotations, a gap looks like an irrelevant topic rather than an unavailable source."
+  ]
+ },
+ {
+  "id": "c37",
+  "name": "Scratchpads, summaries and state manifests",
+  "home": "5.4",
+  "theme": "T3",
+  "rule": "Agent drifts to “typical patterns”: scratchpad files. Subagents for isolation. /compact proactively. Crashes: state manifest.",
+  "points": [
+   "Context degradation: specific findings (OrderRepository) become generic (“typical repository pattern”). Cause: attention, not capacity.",
+   "Scratchpad files record class names, paths, dependency chains; start them at the beginning.",
+   "Subagent delegation's main value is context isolation; parallelism is secondary.",
+   "/compact proactively, naming what to keep.",
+   "State manifest per agent: session ID, phase, explored paths, findings, next steps; reload on resume."
+  ],
+  "triggers": [
+   "typical patterns",
+   "generic answers later in session",
+   "crash",
+   "resume after failure"
+  ],
+  "appears": [
+   {
+    "s": "5.4",
+    "sc": "After several modules, the agent describes “typical repository patterns” instead of what it found.",
+    "bait": "Preload the codebase; restart and ask for efficiency; bigger window; /compact only at the limit.",
+    "ans": "Maintain scratchpad files of key findings.",
+    "why": "Findings outside context can't drift out of attention."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Scratchpad sections: Key Classes (with paths), Dependency Chain, Critical Findings.",
+   "Delegation examples: find the service's tests and coverage; trace the refund flow from endpoint to database; list external API integrations and their error handling.",
+   "/compact takes instructions (“/compact keep the OrderRepository findings”). The summary replaces the conversation, so anything it omits is gone; keep must-have findings in the scratchpad.",
+   "“Cold start”: phase-2 subagents redoing phase-1 work because they weren't given the findings."
+  ]
+ },
+ {
+  "id": "c38",
+  "name": "Provenance and conflict annotation",
+  "home": "5.6",
+  "theme": "T2",
+  "rule": "Carry claim-source mappings through every stage; when sources disagree, report both with source and date.",
+  "points": [
+   "Mapping: claim, source URL, document name, excerpt, publication date.",
+   "Attribution breaks most often at synthesis; subagents emit mappings and synthesis must keep them.",
+   "Separate well-established findings from single-source or contested ones.",
+   "Annotate conflicts rather than resolve them; check dates, as differences may be a trend.",
+   "Match format to content: tables for financials, prose for news, lists for technical findings."
+  ],
+  "triggers": [
+   "12% vs 8%",
+   "most recent figure",
+   "no citations",
+   "sources disagree"
+  ],
+  "appears": [
+   {
+    "s": "5.6",
+    "sc": "Growth is 12% (2023 data) vs 8% (2024 data); the agent keeps only the newer; no human review step.",
+    "bait": "Keep the newest; average to 10%; pick the more authoritative publisher; hold for a human (there's no review step).",
+    "ans": "Report both values with source and date.",
+    "why": "Preserves information; averaging invents a figure."
+   },
+   {
+    "s": "1.3",
+    "sc": "Claims lose sources between subagents.",
+    "bait": "Fix the synthesis prompt alone.",
+    "ans": "Pass content and metadata separately in the handoff.",
+    "why": "Attribution must survive every stage."
+   }
+  ],
+  "cf": [],
+  "know": [
+   "Attribution must survive four stages: research → analysis (keeps mappings) → synthesis (merges) → report (inline citations). Synthesis is the usual failure point.",
+   "The synthesis prompt must explicitly require every claim to be traceable to a source.",
+   "Preserve source characterisations (e.g. “estimate”) and methodology. Three independent sources ≠ one report, even if worded alike.",
+   "Conflict example: audited fiscal-year revenue vs preliminary calendar-year figures. The coordinator can present both, investigate, or escalate.",
+   "Without dates, the synthesis agent may misread a real trend as a data-quality problem."
+  ]
+ },
+ {
+  "id": "c39",
+  "name": "Parallel sessions: git worktrees (beyond the guide)",
+  "home": "3.6",
+  "theme": "T9",
+  "rule": "Parallel edits that could collide need file isolation: give each session or subagent its own worktree. fork_session and subagents isolate the conversation or context, not the files.",
+  "points": [
+   "Not in the exam guide, but practice tests use it for large refactors run in parallel sessions.",
+   "A worktree is a separate folder with its own files and its own branch, sharing the repo's history.",
+   "claude --worktree feature-auth (or -w) creates .claude/worktrees/feature-auth/ on a new branch, worktree-feature-auth, and starts Claude there.",
+   "Subagents: isolation: worktree in the frontmatter gives each copy its own temporary worktree, removed automatically if it made no changes.",
+   "Work comes back through normal git: merge, cherry-pick or a pull request."
+  ],
+  "know": [
+   "Default subagents share the parent's folder: separate context, same files, so parallel edits can still collide.",
+   "A worktree is a fresh checkout: gitignored files such as .env are missing and dependencies need installing. A .worktreeinclude file copies the listed gitignored files in.",
+   "On exit, a clean worktree is removed automatically; one with changes prompts you to keep or remove it.",
+   "Add .claude/worktrees/ to .gitignore so worktree contents don't show up as untracked files.",
+   "Resuming a worktree session with --fork-session starts in the folder you launched from and leaves the worktree untouched."
+  ],
+  "triggers": [
+   "parallel sessions",
+   "overwriting each other's edits",
+   "same repository at once",
+   "large refactor in parallel",
+   "isolated branch",
+   "missing .env in the new session"
+  ],
+  "appears": [
+   {
+    "s": "3.6",
+    "sq": "Likely pattern (beyond the guide)",
+    "sc": "Two Claude Code sessions refactor different modules of one repo at the same time and keep overwriting each other's files.",
+    "bait": "Fork the session so each has its own branch; run both as subagents of one session; list files to avoid in CLAUDE.md.",
+    "ans": "Start each session in its own worktree (claude -w name), then merge the branches.",
+    "why": "Fork and subagents isolate the conversation or context; both still edit the same folder. Only a worktree gives each session separate files."
+   },
+   {
+    "s": "3.6",
+    "sq": "Likely pattern (beyond the guide)",
+    "sc": "Several copies of a custom refactor subagent run in parallel across many files, and their edits conflict.",
+    "bait": "Run them one after another; add a shared lock file; cut the number of subagents.",
+    "ans": "Add isolation: worktree to the subagent's frontmatter.",
+    "why": "Each copy edits its own temporary worktree, so you keep the parallelism without the collisions."
+   },
+   {
+    "s": "3.6",
+    "sq": "Likely pattern (beyond the guide)",
+    "sc": "A session started with --worktree fails its tests because environment variables are missing.",
+    "bait": "Commit the .env file; rerun from the main checkout; paste the variables into CLAUDE.md.",
+    "ans": "List .env in .worktreeinclude (and install dependencies in the worktree).",
+    "why": "A worktree is a fresh checkout of tracked files only; .worktreeinclude copies the gitignored ones in."
+   }
+  ],
+  "cf": [
+   1,
+   12
+  ],
+  "compare": {
+   "a": "fork_session",
+   "b": "Worktree",
+   "rows": [
+    [
+     "What it isolates",
+     "The conversation: two independent histories from one baseline.",
+     "The files: a separate folder on its own branch."
+    ],
+    [
+     "Files edited",
+     "The same working folder, so parallel edits can collide.",
+     "Its own copy, so parallel edits can't collide."
+    ],
+    [
+     "Use it for",
+     "Comparing two approaches from the same starting point.",
+     "Parallel sessions or subagents changing code at the same time."
+    ],
+    [
+     "How work comes back",
+     "You keep the branch whose conclusions you want.",
+     "Normal git: merge, cherry-pick or a pull request."
+    ]
+   ]
+  }
+ }
+];
+// Original flow diagrams per concept.
+// rows: each row is a list of "id:label[:shape]"; shapes: box (default), dec, db, ok, bad, note
+// edges: "a>b|label" (flow), "a~b|label" (loop back, dashed), "axb|label" (bait path, red dashed)
+const DIAG = {
+c01:{rows:[["send:Send request with full history"],["chk:stop_reason?:dec"],["run:Run the requested tools","done:Return the answer:ok"],["app:Append tool results to history"]],
+ edges:["send>chk","chk>run|tool_use","chk>done|end_turn","run>app","app~send|loop again"],cap:"Only stop_reason ends the loop. Text in the reply, phrases like “done”, or an iteration cap are not stop signals."},
+c02:{rows:[["q:User query"],["co:Coordinator"],["s1:Search subagent","s2:Analysis subagent","s3:Synthesis subagent"]],
+ edges:["q>co","co>s1|task","co>s2|task","co>s3|task","s3~co|results","s1xs3|never direct"],cap:"Everything routes through the hub: one place to observe, handle errors and control what each subagent sees."},
+c03:{rows:[["q:Question: why do customers close accounts?"],["co:Coordinator splits the question"],["a:Fees","b:Interest rates","m:Branches · app · service:bad"],["r:Report missing whole topics:bad"],["fx:Fix the decomposition, not the subagents:ok"]],
+ edges:["q>co","co>a","co>b","coxm|never assigned","a>r","b>r","r>fx|root cause upstream"],cap:"Incomplete in scope, not depth? The decomposition is almost always the root cause."},
+c04:{rows:[["co:Coordinator: history, findings, sources"],["p:Subagent prompt: complete findings + source metadata + goal + return fields"],["sub:Subagent starts blank","mem:Inherited history / shared memory:bad"],["ret:Only the final message returns"]],
+ edges:["co>p|everything it needs","comem|assumed","p>sub","sub>ret","ret~co|named fields"],cap:"Subagents see only their prompt. Pass findings with their metadata, and name the fields to send back."},
+c05:{rows:[["co:Coordinator: allowedTools includes Task"],["t1:Task → subagent A","t2:Task → subagent B","t3:Task → subagent C"],["res:Independent work finishes in parallel:ok"]],
+ edges:["co>t1|one response","co>t2","co>t3","t1>res","t2>res","t3>res"],cap:"No Task in allowedTools means no subagents. Several Task calls in one response run in parallel."},
+c06:{rows:[["req:Refund request"],["pr:Prompt rule only (≈90–95%):bad","g:Gate: verified customer ID?:dec"],["ok:process_refund runs:ok","v:get_customer → verify"]],
+ edges:["req>g","reqxpr|probabilistic","g>v|no: error “verify first”","v~g|retry","g>ok|yes"],cap:"Money, security or compliance: enforce the order in code. The gate blocks even a direct call."},
+c07:{rows:[["m:Model requests a tool call"],["pre:PreToolUse hook:dec"],["tool:Tool runs (side effect)","ask:Ask: user approves first","deny:Denied, with a reason the agent can act on"],["post:PostToolUse: normalise and trim the result"],["mod:Model sees a clean result:ok"]],
+ edges:["m>pre","pre>tool|allow / rewrite","pre>ask|ask","ask>tool|approved","pre>deny|deny","tool>post","post>mod"],cap:"Block before, transform after. PostToolUse fires after the side effect, so it can't undo it."},
+c08:{rows:[["in:One message, three concerns"],["dc:Split into items","ctx:Shared context: customer ID, account state:db"],["i1:Refund","i2:Address change","i3:Damaged item"],["syn:One combined reply"],["h:If escalating: ID · summary · root cause · amount · action:note"]],
+ edges:["in>dc","dc>i1","dc>i2","dc>i3","ctx>i1","ctx>i2","ctx>i3","i1>syn","i2>syn","i3>syn","syn>h|handoff"],cap:"Investigate in parallel with shared context, answer once. A handoff must stand on its own."},
+c09:{rows:[["p1:Fixed pipeline: step 1","d1:Dynamic: start from the goal"],["p2:Step 2","d2:Investigate"],["p3:Step 3 (never changes)","d3:Revise the plan"],["pr:Known steps: reviews, extraction:ok","dr:Unknown scope: audits, legacy code:ok"]],
+ edges:["p1>p2","p2>p3","p3>pr","d1>d2","d2>d3","d3~d2|learned","d3>dr"],cap:"Choose by the task: predictable work suits a pipeline, open-ended work needs adaptive decomposition."},
+c10:{rows:[["pr:14-file pull request"],["f1:File 1 pass","f2:File 2 pass","fn:… File 14 pass","one:One pass over all 14:bad"],["int:Integration pass: data flow, contracts, contradictions"],["out:Consistent depth + cross-file bugs caught:ok"]],
+ edges:["pr>f1","pr>f2","pr>fn","prxone|diluted","f1>int","f2>int","fn>int","int>out"],cap:"Attention, not capacity. A bigger model or window still leaves everything in one diluted pass."},
+c11:{rows:[["q:Are the old tool results still valid?:dec"],["r:Resume (name any changed files):ok","f:Fork session:ok","fr:Fresh start + summary:ok"]],
+ edges:["q>r|mostly valid","q>f|comparing","q>fr|core changed"],cap:"Re-reading changed files inside a resumed session leaves stale results in history; forking copies them too."},
+c12:{rows:[["q:“Check my order 12345”"],["m:Model reads tool names + descriptions"],["d:Description: purpose · inputs · examples · edge cases · boundaries","rt:Router or classifier first:bad"],["t:Right tool chosen:ok"]],
+ edges:["q>m","m>d|fix here first","mxrt|over-engineered","d>t"],cap:"Misrouting between a few similar tools: rewrite the descriptions before adding infrastructure."},
+c13:{rows:[["e:Tool fails → isError + errorCategory + isRetryable"],["tr:Transient","va:Validation","bu:Business","pe:Permission"],["r1:Retry after a delay","r2:Fix the input","r3:Escalate or other path","r4:Different credentials"]],
+ edges:["e>tr","e>va","e>bu","e>pe","tr>r1","va>r2","bu>r3","pe>r4"],cap:"isRetryable false means “not this exact call again”, not “give up”."},
+c14:{rows:[["c:Lookup call"],["q:Did the query actually run?:dec"],["af:Access failure: isError true, retryable","ve:Valid empty: isError false, 0 results"],["rt:A retry may help","ans:That is the answer: don't retry:ok"]],
+ edges:["c>q","q>af|no","q>ve|yes","af>rt","ve>ans"],cap:"“Couldn't search” and “found nothing” must look different in the tool's response."},
+c15:{rows:[["co:Coordinator: Task, review, revise only"],["s:Search agent: search tools","a:Analysis agent: document tools","y:Synthesis agent: scoped verify_fact"],["loc:Simple checks handled locally:ok","cx:Complex checks → coordinator"]],
+ edges:["co>s","co>a","co>y","y>loc|most cases","y>cx|the rest"],cap:"Few tools per role, near-duplicates consolidated, powerful tools constrained."},
+c16:{rows:[["n:What must happen?:dec"],["au:auto: tool or text","an:any: some tool, model picks","fo:forced: one named tool"],["u1:Optional tools (synthesis)","u2:Unknown document type, guaranteed structure","u3:Mandatory first step, then back to auto"]],
+ edges:["n>au","n>an","n>fo","au>u1","an>u2","fo>u3"],cap:"auto can return plain text. tool_choice applies per request."},
+c17:{rows:[["cm:Community server first; custom only if needed:ok"],["pj:.mcp.json in the repo (shared):db"],["ev:${GITHUB_TOKEN} set by each developer","us:~/.claude.json (personal):db"],["cc:All servers' tools load together"]],
+ edges:["cm>pj","pj>ev","ev>cc","us>cc"],cap:"Team servers in the project file, secrets in environment variables, experiments in the user file."},
+c18:{rows:[["g1:Grep: the function's definition and callers"],["rd:Read the defining file: exported names"],["g2:Grep each re-exported name"],["gl:Glob: callers' test files by name"],["ed:Edit with a unique anchor (fallback: Read + Write):ok"]],
+ edges:["g1>rd","rd>g2","g2>gl","gl>ed"],cap:"Grep searches contents, Glob matches paths. Glob can never find callers."},
+c19:{rows:[["u:User level (only you)","p:Project level (shared)","d:Directory level"],["cat:All joined into context: nothing wins"],["g:Guidance, not a guarantee"],["s:Must-hold rules → settings.json or a hook:ok"]],
+ edges:["u>cat","p>cat","d>cat","cat>g","g>s|need it enforced?"],cap:"New teammate, same repo, different behaviour: the conventions are in someone's user-level file."},
+c20:{rows:[["f:commands/deploy.md","k:skills/deploy/SKILL.md","x:skills/deploy.md (flat):bad"],["c:/deploy","c2:/deploy (skill wins a clash)","no:No command:bad"],["fk:context: fork keeps verbose output isolated:ok"]],
+ edges:["f>c","k>c2","x>no","c2>fk"],cap:"Repo .claude is shared with the team; ~/.claude is personal."},
+c21:{rows:[["r:.claude/rules/testing.md · paths: **/*.test.tsx"],["e:Claude works on Button.test.tsx","o:Claude works on Button.tsx"],["l:Rule loads:ok","n:Rule stays unloaded"]],
+ edges:["r>e","r>o","e>l","o>n"],cap:"One file, loads automatically for matching files across every folder."},
+c22:{rows:[["q:Design decisions or many files?:dec"],["pl:Plan mode: read and propose, no edits","di:Direct execution"],["ap:Approve, then apply file by file:ok","fx:Known fix applied:ok"]],
+ edges:["q>pl|yes","q>di|no, the fix is known","pl>ap","di>fx"],cap:"Ambiguity decides, not difficulty."},
+c23:{rows:[["q:What's going wrong?:dec"],["a:Read differently each time","b:Many edge cases","c:Unfamiliar domain","d:Fixes interact"],["ea:2–3 input/output examples","eb:Tests: expected X, got Y","ec:Interview: Claude asks first","ed:One batched message"]],
+ edges:["q>a","q>b","q>c","q>d","a>ea","b>eb","c>ec","d>ed"],cap:"Independent fixes go one at a time; interacting fixes go together."},
+c24:{rows:[["ci:CI job"],["p:claude -p --output-format json --json-schema","h:No -p: job hangs waiting for input:bad"],["so:structured_output → PR comments at file + line"],["rr:Next push: fresh run + previous findings → new issues only:ok"]],
+ edges:["ci>p","cixh|forgot -p","p>so","so>rr"],cap:"Review with an independent call; batch only work nobody is waiting on."},
+c25:{rows:[["gen:Instance A writes the code (keeps its reasoning)"],["out:The output only","self:Same session reviews itself:bad"],["rev:Instance B reviews: never saw A's reasoning:ok"]],
+ edges:["gen>out","genxself|confirms itself","out>rev"],cap:"“Review carefully” or extended thinking in the same session doesn't fix the bias."},
+c26:{rows:[["v:“Be conservative” / “high-confidence only”:bad"],["ex:Explicit criteria: report X, skip Y, trigger Z + code examples per severity"],["n:One category still noisy?:dec"],["off:Disable it, refine, re-enable:ok","keep:Keep it running"]],
+ edges:["v>ex|replace with","ex>n","n>off|yes","n>keep|no"],cap:"False positives in one category destroy trust in all of them."},
+c27:{rows:[["s:Inconsistent output despite detailed instructions"],["ex:2–4 targeted examples, each with reasoning","nt:Not for malformed JSON, invented values or bad sums:note"],["r:Consistent format and judgement:ok"]],
+ edges:["s>ex","ex>r"],cap:"Examples teach the principle when they explain why, not just what."},
+c28:{rows:[["doc:Document"],["tu:tool_use with a JSON schema"],["sy:Syntax guaranteed:ok","se:Meaning not guaranteed"],["nu:Nullable fields → honest null:ok","va:Validation for sums and wrong fields:ok"]],
+ edges:["doc>tu","tu>sy","tu>se","se>nu|missing data","se>va|wrong values"],cap:"Required-everything pushes the model to invent values."},
+c29:{rows:[["ex:Extraction"],["val:Validator (e.g. Pydantic):dec"],["ok:Accept:ok","fx:Fixable? format · structure · placement · maths:dec"],["hr:Not in the source → human review or null","rt:Retry: document + failed output + specific error"]],
+ edges:["ex>val","val>ok|passes","val>fx|fails","fx>rt|yes","fx>hr|no","rt~val|re-check"],cap:"A retry without the specific error usually repeats the mistake."},
+c30:{rows:[["q:Is someone waiting on the result?:dec"],["sy:Synchronous API","ba:Batch API: 50% cheaper, up to 24 h"],["e1:Pre-merge checks","e2:Overnight reports, audits, nightly tests"],["fl:Resubmit only failed custom_ids, with fixes:note"]],
+ edges:["q>sy|yes","q>ba|no","sy>e1","ba>e2","e2>fl"],cap:"Schedule backwards: SLA minus 24 hours is your buffer."},
+c31:{rows:[["m:Measure accuracy per document type and field","ag:97% overall → automate everything:bad"],["c:Calibrate confidence on a labelled set"],["t:Set calibrated thresholds"],["hi:Above → automate + stratified sampling","md:Ambiguous → priority review","lo:Below → human review"]],
+ edges:["mxag|aggregate trap","m>c","c>t","t>hi","t>md","t>lo"],cap:"Sample high-confidence items too: only they reveal new systematic errors."},
+c32:{rows:[["h:Long conversation history"],["s:Summary of older turns","cf:Case facts: IDs, amounts, dates per issue:db"],["p:Every prompt = case facts + summary + recent turns:ok"]],
+ edges:["h>s|summarise","h>cf|extract","s>p","cf>p"],cap:"Facts kept outside the summary can't be summarised away."},
+c33:{rows:[["tool:Verbose tool output (40 fields)"],["trim:Trim to the 5 fields needed"],["doc:Key findings first, details under headers"],["m:Model uses the start and end best:ok"]],
+ edges:["tool>trim|before history","trim>doc","doc>m"],cap:"Lost in the middle is structural: restructure, don't ask the model to try harder."},
+c34:{rows:[["msg:Customer message"],["h:Asked for a human?:dec"],["e1:Escalate now:ok","gp:Policy silent (a gap)?:dec"],["e2:Escalate:ok","tr:Tried and can't progress?:dec"],["e3:Escalate:ok","rs:Resolve it, even if they're frustrated:ok"]],
+ edges:["msg>h","h>e1|yes","h>gp|no","gp>e2|yes","gp>tr|no","tr>e3|yes","tr>rs|no"],cap:"Never escalate on sentiment or self-reported confidence."},
+c35:{rows:[["s:Search for “John Smith”"],["n:How many matches?:dec"],["one:Proceed:ok","ask:Ask for email, phone or order no.:ok","pk:Pick the most recent:bad"]],
+ edges:["s>n","n>one|one","n>ask|several","nxpk|never"],cap:"A wrong pick can expose one customer's data to another."},
+c36:{rows:[["sub:Subagent: search times out"],["loc:Recover locally: retry, fallback source"],["st:Structured error: type · attempted query · partial results · alternatives","sil:Empty “success”:bad","kl:Stop the whole pipeline:bad"],["co:Coordinator: retry, alternative, proceed with partial, or escalate:ok"]],
+ edges:["sub>loc","loc>st|still failing","locxsil","locxkl","st>co"],cap:"Synthesis should annotate coverage gaps, not hide them."},
+c37:{rows:[["ex:Long exploration, verbose output"],["sp:Scratchpad: classes, chains, findings:db","sa:Subagents explore in isolation","cp:/compact early, with a keep-list"],["ag:Agent keeps using specific findings:ok"],["mf:State manifest for crash recovery:db"]],
+ edges:["ex>sp","ex>sa","ex>cp","sp>ag|re-read","sa>ag|summaries","cp>ag","ag>mf|save progress"],cap:"“Typical patterns” instead of real class names is the degradation symptom."},
+c38:{rows:[["rs:Research: claim · URL · document · excerpt · date"],["an:Analysis keeps the mappings"],["sy:Synthesis merges mappings (usual failure point)","cf:Sources disagree → show both, with source and date:ok"],["rp:Report with inline citations:ok"]],
+ edges:["rs>an","an>sy","sy>cf|conflict","sy>rp"],cap:"Never pick the newest, never average: annotate the conflict."},
+c39:{rows:[["q:Will the parallel work edit the same files?:dec"],["f:No, just comparing approaches: fork_session","w:Yes: a worktree each. Sessions: claude -w · Subagents: isolation: worktree:ok"],["m:Bring work back: merge, cherry-pick or PR:ok"]],
+ edges:["q>f|no","q>w|yes","w>m"],cap:"Context isolation (fork, subagents) is not file isolation. Only a worktree stops parallel edits colliding."}
+};
+
+// ---- renderer: layered layout to inline SVG ----
+const diagMeasure=(()=>{let c;return (t,font)=>{c=c||document.createElement('canvas').getContext('2d');c.font=font;return c.measureText(t).width;};})();
+function diagramSVG(id){
+  const D=DIAG[id];if(!D)return '';
+  const FONT='500 13px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif',LH=17,MAXW=176,GX=22,GY=52,PAD=18;
+  const N={};const rows=D.rows.map((r,ri)=>r.map(s=>{const [id,label,shape]=splitSpec(s);
+    const n={id,label,shape:shape||'box',row:ri};
+    // wrap
+    const words=label.split(' ');const lines=[];let cur='';const maxw=n.shape==='dec'?150:MAXW;
+    words.forEach(w=>{const t=cur?cur+' '+w:w;if(diagMeasure(t,FONT)>maxw&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);
+    n.lines=lines;const tw=Math.max(...lines.map(l=>diagMeasure(l,FONT)));
+    if(n.shape==='dec'){n.w=tw+96;n.h=lines.length*LH+48;}else if(n.shape==='db'){n.w=Math.max(tw+28,110);n.h=lines.length*LH+34;}else{n.w=Math.max(tw+26,96);n.h=lines.length*LH+20;}
+    N[id]=n;return n;}));
+  const gapAfter={};D.edges.forEach(e=>{const m=e.match(/^(\w+)[>x](\w+)\|(.+)$/);if(!m)return;const A=N[m[1]],B=N[m[2]];if(!A||!B||A.row!==B.row)return;const r=rows[A.row];const ia=r.indexOf(A),ib=r.indexOf(B);if(Math.abs(ia-ib)!==1)return;
+    const left=ia<ib?A:B;gapAfter[left.id]=Math.max(GX,diagMeasure(m[3],'500 11.5px -apple-system,Segoe UI,Roboto,sans-serif')+30);});
+  const gap=n=>gapAfter[n.id]||GX;
+  const rowW=rows.map(r=>r.reduce((a,n,i)=>a+n.w+(i<r.length-1?gap(n):0),0));
+  const hasBack=D.edges.some(e=>e.includes('~'));
+  const W=Math.max(...rowW)+PAD*2+(hasBack?96:0);
+  let y=PAD;rows.forEach((r,ri)=>{const rh=Math.max(...r.map(n=>n.h));let x=PAD+(W-(hasBack?96:0)-PAD*2-rowW[ri])/2;
+    r.forEach(n=>{n.x=x;n.y=y+(rh-n.h)/2;n.cx=x+n.w/2;n.cy=n.y+n.h/2;x+=n.w+gap(n);});y+=rh+GY;});
+  const H=y-GY+PAD+(D.edges.some(e=>{const m=e.match(/^(\w+)[>~x](\w+)/);return m&&N[m[1]]&&N[m[2]]&&N[m[1]].row===N[m[2]].row&&Math.abs(rows[N[m[1]].row].indexOf(N[m[1]])-rows[N[m[1]].row].indexOf(N[m[2]]))>1&&N[m[1]].row===rows.length-1;})?30:0);
+  let edges='',labels='';
+  D.edges.forEach(spec=>{const m=spec.match(/^(\w+)([>~x])(\w+)(?:\|(.*))?$/);if(!m)return;const [,a,op,b,lab]=m;const A=N[a],B=N[b];if(!A||!B)return;
+    let d,lx,ly;const cls=op==='x'?'e-bad':op==='~'?'e-back':'e';
+    if(op==='~'){const rx=W-PAD-30;const ax=A.x+A.w,ay=A.cy,bx=B.x+B.w,by=B.cy;
+      d=`M${ax},${ay} C${rx+20},${ay} ${rx+20},${by} ${bx+4},${by}`;lx=rx+6;ly=(ay+by)/2;}
+    else if(A.row===B.row){const r=rows[A.row];const ia=r.indexOf(A),ib=r.indexOf(B);
+      if(Math.abs(ia-ib)===1){const left=A.cx<B.cx;const ax=left?A.x+A.w:A.x,bx=left?B.x:B.x+B.w;d=`M${ax},${A.cy} L${bx+(left?-4:4)},${B.cy}`;lx=(ax+bx)/2;ly=A.cy-11;}
+      else{const by0=Math.max(A.y+A.h,B.y+B.h)+24;d=`M${A.cx},${A.y+A.h} C${A.cx},${by0} ${B.cx},${by0} ${B.cx},${B.y+B.h+4}`;lx=(A.cx+B.cx)/2;ly=by0-4;}}
+    else{const ax=A.cx,ay=A.y+A.h,bx=B.cx,by=B.y-4;const my=(ay+by)/2;d=`M${ax},${ay} C${ax},${my} ${bx},${my} ${bx},${by}`;
+      const fan=D.edges.filter(e=>e.startsWith(a+'>')||e.startsWith(a+'x')).length;
+      if(fan>=3){lx=bx;ly=by-14;}else{lx=(ax+bx)/2;ly=my;}}
+    edges+=`<path class="${cls}" d="${d}" marker-end="url(#ah-${op==='x'?'bad':'n'})"/>`;
+    if(lab){const lw=diagMeasure(lab,'500 11.5px -apple-system,Segoe UI,Roboto,sans-serif')+10;labels+=`<g class="el"><rect x="${lx-lw/2}" y="${ly-9}" width="${lw}" height="18" rx="5"/><text x="${lx}" y="${ly+4}">${esc(lab)}</text></g>`;}});
+  let nodes='';Object.values(N).forEach(n=>{const cls='n n-'+n.shape;let shape;
+    if(n.shape==='dec')shape=`<polygon points="${n.cx},${n.y} ${n.x+n.w},${n.cy} ${n.cx},${n.y+n.h} ${n.x},${n.cy}"/>`;
+    else if(n.shape==='db'){const e=7;shape=`<path d="M${n.x},${n.y+e} A${n.w/2},${e} 0 0 1 ${n.x+n.w},${n.y+e} V${n.y+n.h-e} A${n.w/2},${e} 0 0 1 ${n.x},${n.y+n.h-e} Z"/><path class="lid" d="M${n.x},${n.y+e} A${n.w/2},${e} 0 0 0 ${n.x+n.w},${n.y+e}"/>`;}
+    else shape=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.shape==='ok'||n.shape==='bad'?10:6}"/>`;
+    const ty=n.cy-(n.lines.length-1)*LH/2+(n.shape==='db'?4:0)+4;
+    nodes+=`<g class="${cls}">${shape}${n.lines.map((l,i)=>`<text x="${n.cx}" y="${ty+i*LH}">${esc(l)}</text>`).join('')}</g>`;});
+  return `<figure class="diag"><div class="dscroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;${W>560?`min-width:${Math.round(W*0.72)}px`:''}" role="img" aria-label="Flow diagram">
+  <defs><marker id="ah-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+  <marker id="ah-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-bad"/></marker></defs>
+  ${edges}${nodes}${labels}</svg></div>${D.cap?`<figcaption>${esc(D.cap)}</figcaption>`:''}</figure>`;
+}
+function splitSpec(s){const i=s.indexOf(':');const id=s.slice(0,i);let rest=s.slice(i+1);let shape='box';const m=rest.match(/:(dec|db|ok|bad|note)$/);if(m){shape=m[1];rest=rest.slice(0,-m[0].length);}return [id,rest,shape];}
+
+</script>
+<script>
+// ================= SHARED =================
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEC=Object.fromEntries(SECTIONS.map(s=>[s.id,s]));
+const CON=Object.fromEntries(CONCEPTS.map(c=>[c.id,c]));
+const THM=Object.fromEntries(THEMES.map(t=>[t.id,t]));
+const DOM=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
+CONCEPTS.forEach((c,i)=>{c.n=i+1;c.homeDom=SEC[c.home].d;
+  c.secs=[...new Set(c.appears.map(a=>a.s))];
+  c.doms=[...new Set(c.secs.map(s=>SEC[s].d))].sort();
+  c.baits=BAITS.filter(b=>b.beats.includes(c.id));});
+// ---- shared search: every word must appear somewhere in the item's text ----
+function conceptTexts(c){return [c.name,c.rule,...c.points,...(c.know||[]),...(c.compare?c.compare.rows.flat():[]),...c.triggers,...c.appears.flatMap(a=>[a.sq||'',a.sc,a.bait,a.ans,a.why]),c.secs.join(' ')];}
+const words=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
+function hitAll(texts,ws){const hay=texts.join(' ').toLowerCase();return ws.every(w=>hay.includes(w));}
+function snippet(texts,ws){let best=null,score=-1;texts.forEach(t=>{const l=t.toLowerCase();const s=ws.reduce((acc,w)=>acc+(l.includes(w)?w.length:0),0);if(s>score){score=s;best=t;}});
+  if(!best)return '';const l=best.toLowerCase();const i=Math.max(0,l.indexOf(ws.find(w=>l.includes(w))||'')-30);return (i>0?'…':'')+best.slice(i,i+110)+(best.length>i+110?'…':'');}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+let revised=new Set();try{revised=new Set(JSON.parse(load('kmap-rev')||'[]'))}catch(e){}
+function setRev(id,on){on?revised.add(id):revised.delete(id);store('kmap-rev',JSON.stringify([...revised]));updateProg();
+  document.querySelectorAll(`[data-rev="${id}"]`).forEach(b=>paintRev(b,on));
+  const r=document.querySelector(`tr.row[data-id="${id}"]`);if(r)r.classList.toggle('done',on);}
+function paintRev(b,on){ if(b.classList.contains('chk')){b.classList.toggle('on',on);b.textContent=on?'✓':'';}
+  else {b.classList.toggle('done',on);b.textContent=on?'✓ Revised':'Mark as revised';} }
+function updateProg(){const n=CONCEPTS.filter(c=>revised.has(c.id)).length;$('progTxt').textContent=`${n} / ${CONCEPTS.length} revised`;$('progBar').style.width=(100*n/CONCEPTS.length)+'%';}
+const COLOR=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+
+// ---- concept detail (used by list and map) ----
+function conceptDetail(c,ctx){
+  const th=THM[c.theme];
+  let h=`<div class="det"><h3>${esc(c.name)}</h3>
+  <div class="meta"><span class="dchip home">Home ${esc(c.home)} · ${esc(SEC[c.home].t)}</span>${c.doms.map(d=>`<span class="dchip">${d}</span>`).join('')}</div>
+  <p class="rule">${esc(c.rule)}</p>
+  ${typeof DIAG!=='undefined'&&DIAG[c.id]?`<h4>How it flows</h4>${diagramSVG(c.id)}`:''}
+  <h4>The concept</h4><ol>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+  ${c.know&&c.know.length?`<h4>Also know</h4><ul class="know">${c.know.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+  <h4>Spot it in the question</h4><div class="trig">${c.triggers.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  <h4>Where it shows up · the bait · the right answer</h4>
+  <table class="apps"><thead><tr><th>Section</th><th>Scenario</th><th>Bait</th><th>Right answer & why</th></tr></thead><tbody>
+  ${c.appears.map(a=>`<tr><td class="s" data-l="Section">${esc(a.s)}</td><td data-l="Scenario">${a.sq?`<span class="sq">${esc(a.sq)}</span>`:''}${esc(a.sc)}</td><td class="bait" data-l="Bait">${esc(a.bait)}</td><td class="ans" data-l="Right answer & why"><b>${esc(a.ans)}</b><span class="why">${esc(a.why)}</span></td></tr>`).join('')}
+  </tbody></table>`;
+  if(c.cf.length||c.compare){h+=`<h4>Don't confuse</h4>`;
+    if(c.compare){const t=c.compare;h+=`<table class="apps cmp"><thead><tr><th></th><th>${esc(t.a)}</th><th>${esc(t.b)}</th></tr></thead><tbody>${t.rows.map(r=>`<tr><td class="s" data-l="">${esc(r[0])}</td><td data-l="${esc(t.a)}">${esc(r[1])}</td><td data-l="${esc(t.b)}">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;}
+    h+=c.cf.filter(i=>!(c.compare&&CONFUSABLES[i].a===c.compare.a)).map(i=>{const p=CONFUSABLES[i];return `<div class="cfbox"><b>${esc(p.a)} vs ${esc(p.b)}.</b> ${esc(p.tell)}</div>`}).join('');}
+  h+=`<h4>Theme</h4><div class="links"><span class="lk" data-go="${th.id}"><span class="dot" style="border:2px solid var(--theme)"></span>${esc(th.name)}</span></div><p class="m" style="color:var(--muted);font-size:14px;margin:6px 0 0">${esc(th.line)}</p>`;
+  if(c.baits.length){h+=`<h4>Wrong-answer families used against it</h4><div class="links">${c.baits.map(b=>`<span class="lk" data-go="${b.id}"><span class="dot" style="background:var(--bait)"></span>${esc(b.name)}</span>`).join('')}</div>`;}
+  const on=revised.has(c.id);
+  h+=`<div class="acts"><button class="btn ${on?'done':''}" data-rev="${c.id}">${on?'✓ Revised':'Mark as revised'}</button>
+   ${ctx==='list'?`<button class="btn" data-map="${c.id}">Show in map</button>`:`<button class="btn" data-list="${c.id}">Open in list</button>`}
+   <button class="btn pri" data-say="${c.id}" hidden>▶ Listen</button></div></div>`;
+  return h;
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rev]');if(r){e.stopPropagation();const id=r.dataset.rev;setRev(id,!revised.has(id));return;}
+  const m=e.target.closest('[data-map]');if(m){showMap(m.dataset.map);return;}
+  const l=e.target.closest('[data-list]');if(l){showList(l.dataset.list);return;}
+  const g=e.target.closest('[data-go]');if(g){ if(document.body.classList.contains('map')) focusNode(g.dataset.go,true); else showMap(g.dataset.go); return;}
+  const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return;}
+});
+
+// ================= LIST =================
+let fDom='all',fTheme='all',fText='',hideDone=false,openId=null;
+function buildRefs(){
+  $('refs').innerHTML=`
+  <details class="ref"><summary><span class="dot" style="background:var(--bait)"></span>Wrong-answer families<span class="cnt">${BAITS.length}</span></summary><div class="body">
+   <p style="margin:0 0 6px;color:var(--muted)">Rule these out first. They come back in every domain.</p><ul>${BAITS.map(b=>`<li><span class="k">${esc(b.name)}.</span> <span class="m">${esc(b.why)}</span></li>`).join('')}</ul></div></details>
+  <details class="ref"><summary><span class="dot" style="background:var(--concept)"></span>Easily confused pairs<span class="cnt">${CONFUSABLES.length}</span></summary><div class="body"><ul>${CONFUSABLES.map(p=>`<li><span class="k">${esc(p.a)} vs ${esc(p.b)}.</span> <span class="m">${esc(p.tell)}</span></li>`).join('')}</ul></div></details>
+  <details class="ref"><summary><span class="dot" style="background:var(--amber)"></span>Numbers to remember<span class="cnt">${NUMBERS.length}</span></summary><div class="body"><ul>${NUMBERS.map(n=>`<li><span class="k">${esc(n.k)}:</span> <span class="m">${esc(n.v)}</span></li>`).join('')}</ul></div></details>`;
+}
+function buildFilters(){
+  const f=$('filters');
+  f.innerHTML=`<button class="chip on" data-d="all">All</button>${DOMAINS.map(d=>`<button class="chip" data-d="${d.id}" title="${esc(d.title)}">${d.id} · ${d.weight}%</button>`).join('')}
+   <select id="thSel" aria-label="Theme"><option value="all">All themes</option>${THEMES.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
+   <input type="search" id="q" placeholder="Search concepts, traps, words…">
+   <label><input type="checkbox" id="hideDone"> Hide revised</label>`;
+  f.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{fDom=b.dataset.d;f.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));renderRows();});
+  $('thSel').onchange=e=>{fTheme=e.target.value;renderRows();};
+  $('q').oninput=e=>{fText=e.target.value.trim().toLowerCase();renderRows();};
+  $('hideDone').onchange=e=>{hideDone=e.target.checked;renderRows();};
+}
+function matches(c){
+  if(fDom!=='all'&&!c.doms.includes(fDom))return false;
+  if(fTheme!=='all'&&c.theme!==fTheme)return false;
+  if(hideDone&&revised.has(c.id)&&c.id!==openId)return false;
+  if(fText&&!hitAll(conceptTexts(c),words(fText)))return false;
+  return true;
+}
+function renderRows(){
+  const tb=$('rows');let h='';const list=CONCEPTS.filter(matches);
+  list.forEach(c=>{const on=revised.has(c.id);
+    h+=`<tr class="row ${on?'done':''} ${openId===c.id?'open':''}" data-id="${c.id}">
+     <td class="c-chk"><button class="chk ${on?'on':''}" data-rev="${c.id}" aria-label="Mark revised">${on?'✓':''}</button></td>
+     <td class="c-num"><span class="num">${String(c.n).padStart(2,'0')}</span></td>
+     <td class="c-nm"><div class="nm">${esc(c.name)}</div><div class="rl">${esc(c.rule)}</div></td>
+     <td class="c-dom">${c.doms.map(d=>`<span class="dchip ${d===c.homeDom?'home':''}">${d}</span>`).join('')}</td>
+     <td class="c-sec secs">${c.secs.map(s=>s===c.home?`<b>${s}</b>`:s).join(' · ')}</td></tr>`;
+    if(openId===c.id) h+=`<tr class="detail"><td colspan="5">${conceptDetail(c,'list')}</td></tr>`;
+  });
+  if(openId&&typeof primePlayer==='function')primePlayer(openId);
+  tb.innerHTML=h||`<tr><td colspan="5" class="empty">No concepts match these filters.</td></tr>`;
+  tb.querySelectorAll('tr.row').forEach(r=>r.onclick=(ev)=>{if(ev.target.closest('[data-rev]'))return;openId=openId===r.dataset.id?null:r.dataset.id;renderRows();
+    if(openId){const el=document.querySelector(`tr.row[data-id="${openId}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});}});
+  armSay();
+}
+function showList(id){
+  document.body.classList.remove('map');$('tabList').classList.add('on');$('tabMap').classList.remove('on');
+  try{history.replaceState(null,'','#list')}catch(e){}
+  if(id){openId=id;fDom='all';fTheme='all';fText='';const q=$('q');if(q)q.value='';$('thSel').value='all';
+    document.querySelectorAll('#filters [data-d]').forEach(x=>x.classList.toggle('on',x.dataset.d==='all'));renderRows();
+    setTimeout(()=>{const el=document.querySelector(`tr.row[data-id="${id}"]`);el&&el.scrollIntoView({block:'start',behavior:'smooth'});},50);}
+}
+
+// ================= MAP =================
+const KINDS=[
+ {k:'domain',label:'Domains',color:'amber'},{k:'section',label:'Sections',color:'section'},
+ {k:'concept',label:'Concepts',color:'concept'},{k:'bait',label:'Wrong-answer families',color:'bait'},{k:'theme',label:'Themes',color:'theme'}];
+const hidden=new Set();
+const NODES=[],LINKS=[],NID={};
+function addNode(n){NODES.push(n);NID[n.id]=n;return n;}
+const R=380;
+DOMAINS.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/DOMAINS.length;addNode({id:d.id,kind:'domain',label:d.id+' '+d.title,short:d.id,ref:d,x:R*Math.cos(a),y:R*Math.sin(a)*0.78,ang:a,fixed:true});});
+DOMAINS.forEach(d=>{const secs=SECTIONS.filter(s=>s.d===d.id),hub=NID[d.id];
+  secs.forEach((s,k)=>{const a=hub.ang+(k-(secs.length-1)/2)*0.105;const r=R+62+(k%2)*26;
+    addNode({id:'s'+s.id,kind:'section',label:s.id+' '+s.t,short:s.id,ref:s,x:r*Math.cos(a),y:r*Math.sin(a)*0.78,fixed:true});
+    LINKS.push({a:'s'+s.id,b:d.id,t:'in'});});});
+CONCEPTS.forEach(c=>{addNode({id:c.id,kind:'concept',label:c.name,short:c.name,ref:c});
+  c.secs.forEach(s=>LINKS.push({a:c.id,b:'s'+s,t:s===c.home?'home':'app'}));
+  LINKS.push({a:c.id,b:c.theme,t:'theme'});});
+THEMES.forEach(t=>addNode({id:t.id,kind:'theme',label:t.name,short:t.name,ref:t}));
+BAITS.forEach(b=>{addNode({id:b.id,kind:'bait',label:b.name,short:b.name,ref:b});b.beats.forEach(c=>LINKS.push({a:b.id,b:c,t:'bait'}));});
+function nodeTexts(n){const r=n.ref;switch(n.kind){
+  case'concept':return conceptTexts(r);
+  case'bait':return [r.name,r.why];
+  case'theme':return [r.name,r.line];
+  case'section':return [n.label,...CONCEPTS.flatMap(c=>c.appears.filter(a=>a.s===r.id).map(a=>a.sc))];
+  default:return [n.label,r.title||''];}}
+const NB={};NODES.forEach(n=>NB[n.id]=new Set());LINKS.forEach(l=>{NB[l.a].add(l.b);NB[l.b].add(l.a);});
+NODES.forEach(n=>n.deg=NB[n.id].size);
+
+// deterministic layout: targets from neighbours, then gentle repulsion
+(function layout(){
+  let seed=7;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  const mean=(ids,f)=>{let x=0,y=0,n=0;ids.forEach(id=>{const m=NID[id];if(m&&m.x!==undefined){x+=m.x;y+=m.y;n++;}});return n?{x:x/n*f,y:y/n*f}:{x:0,y:0};};
+  CONCEPTS.forEach(c=>{const n=NID[c.id];const m=mean(c.secs.map(s=>'s'+s),0.5);n.tx=m.x;n.ty=m.y;n.x=m.x+(rnd()-.5)*40;n.y=m.y+(rnd()-.5)*40;});
+  THEMES.forEach(t=>{const n=NID[t.id];const m=mean(CONCEPTS.filter(c=>c.theme===t.id).map(c=>c.id),0.5);n.tx=m.x;n.ty=m.y;n.x=m.x+(rnd()-.5)*30;n.y=m.y+(rnd()-.5)*30;});
+  BAITS.forEach(b=>{const n=NID[b.id];const m=mean(b.beats,0.85);n.tx=m.x;n.ty=m.y;n.x=m.x+(rnd()-.5)*30;n.y=m.y+(rnd()-.5)*30;});
+  const mov=NODES.filter(n=>!n.fixed);
+  for(let it=0;it<420;it++){
+    for(let i=0;i<mov.length;i++){const a=mov[i];
+      for(let j=i+1;j<mov.length;j++){const b=mov[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.1;const min=54;
+        if(d<min){const f=(min-d)/d*0.5;dx*=f;dy*=f;a.x-=dx;a.y-=dy;b.x+=dx;b.y+=dy;}}
+      a.x+=(a.tx-a.x)*0.02;a.y+=(a.ty-a.y)*0.02;
+      const rr=Math.hypot(a.x,a.y/0.78),max=R*0.8;if(rr>max){a.x*=max/rr;a.y*=max/rr;}}
+  }
+})();
+
+const cv=$('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,view={x:0,y:0,k:1},focus=null,hover=null,mapReady=false,searchSet=null;
+function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=window.devicePixelRatio||1;cv.width=W*DPR;cv.height=H*DPR;draw();}
+function fit(anim){const pad=40;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;NODES.forEach(n=>{if(hidden.has(n.kind))return;x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y);});
+  const k=Math.min((W-pad*2)/(x1-x0+60),(H-pad*2-(W<760?60:0))/(y1-y0+90));animateTo({k,x:-(x0+x1)/2*k,y:-(y0+y1)/2*k},anim);}
+let animRaf=null;
+function animateTo(t,anim){cancelAnimationFrame(animRaf);if(!anim){view=t;draw();return;}const s={...view},t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/380),e=1-Math.pow(1-p,3);view={x:s.x+(t.x-s.x)*e,y:s.y+(t.y-s.y)*e,k:s.k+(t.k-s.k)*e};draw();if(p<1)animRaf=requestAnimationFrame(step);};animRaf=requestAnimationFrame(step);}
+const toScreen=(x,y)=>[W/2+view.x+x*view.k,H/2+view.y+y*view.k];
+const toWorld=(sx,sy)=>[(sx-W/2-view.x)/view.k,(sy-H/2-view.y)/view.k];
+function radius(n){switch(n.kind){case'domain':return 13;case'section':return 3.6;case'concept':return 5+Math.min(n.deg,8)*0.7;case'theme':return 8;case'bait':return 6.5;}}
+function vis(n){return !hidden.has(n.kind);}
+function draw(){
+  if(!W)return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+  const col={domain:COLOR('amber'),section:COLOR('section'),concept:COLOR('concept'),bait:COLOR('bait'),theme:COLOR('theme')};
+  const ink=COLOR('ink'),muted=COLOR('muted'),line=COLOR('faint');
+  const fset=focus?new Set([focus,...NB[focus]]):(searchSet&&searchSet.size?searchSet:null);
+  // ring
+  const [cx,cy]=toScreen(0,0);ctx.strokeStyle=line;ctx.globalAlpha=.25;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,R*view.k,R*0.78*view.k,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+  // links
+  LINKS.forEach(l=>{const a=NID[l.a],b=NID[l.b];if(!vis(a)||!vis(b))return;
+    const on=fset&&(focus?(l.a===focus||l.b===focus):(fset.has(l.a)&&fset.has(l.b)));const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(b.x,b.y);
+    ctx.globalAlpha=fset?(on?.9:.04):(l.t==='in'?.18:l.t==='home'?.28:.12);
+    ctx.strokeStyle=on?col.domain:line;ctx.lineWidth=on?(l.t==='home'?2:1.3):(l.t==='home'?1.1:.7);
+    if(l.t==='bait'&&!on)ctx.setLineDash([3,3]);else ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();});
+  ctx.setLineDash([]);
+  // nodes
+  const order=['section','theme','bait','concept','domain'];
+  order.forEach(kind=>NODES.forEach(n=>{if(n.kind!==kind||!vis(n))return;const [x,y]=toScreen(n.x,n.y);const r=radius(n)*Math.max(.6,Math.min(1.5,view.k));
+    ctx.globalAlpha=fset&&!fset.has(n.id)?.12:1;const c=col[n.kind];
+    if(n.kind==='domain'){ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.strokeStyle=c;ctx.globalAlpha*=.55;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=fset&&!fset.has(n.id)?.12:1;
+      const g=ctx.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);g.addColorStop(0,'#ffd892');g.addColorStop(1,c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+    else if(n.kind==='theme'){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();}
+    else{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill();
+      if(n.kind==='concept'&&revised.has(n.id)){ctx.strokeStyle=COLOR('ok');ctx.lineWidth=2;ctx.stroke();}}
+    if(n.id===focus||n.id===hover){ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.globalAlpha=1;ctx.stroke();}
+  }));
+  // labels
+  ctx.textBaseline='middle';
+  NODES.forEach(n=>{if(!vis(n))return;let show=false,size=11;
+    if(n.kind==='domain'){show=true;size=13;}
+    else if(fset){show=fset.has(n.id);}
+    else if(n.kind==='theme'&&view.k>=1.15)show=true;
+    else if((n.kind==='concept'||n.kind==='bait')&&view.k>=1.35)show=true;
+    else if(n.kind==='section'&&view.k>=1.9)show=true;
+    if(!show)return;const [x,y]=toScreen(n.x,n.y);const r=radius(n)*Math.max(.6,Math.min(1.5,view.k));
+    ctx.font=`${n.kind==='domain'||n.id===focus?600:500} ${size}px -apple-system,Segoe UI,Roboto,sans-serif`;
+    ctx.globalAlpha=1;
+    if(n.kind==='domain'){const txt=W<700?n.short:n.label;ctx.textAlign='center';const ty=y+r+14;const w=ctx.measureText(txt).width;
+      ctx.fillStyle=COLOR('bg');ctx.globalAlpha=.72;ctx.fillRect(x-w/2-3,ty-8,w+6,16);ctx.globalAlpha=1;ctx.fillStyle=col.domain;ctx.fillText(txt,x,ty);return;}
+    const txt=n.kind==='section'?n.label:n.short;
+    const right=n.x>=0;const tx=right?x+r+6:x-r-6;ctx.textAlign=right?'left':'right';
+    const w=ctx.measureText(txt).width;ctx.fillStyle=COLOR('bg');ctx.globalAlpha=.72;ctx.fillRect(right?tx-2:tx-w-2,y-8,w+4,16);ctx.globalAlpha=1;
+    ctx.fillStyle=n.id===focus?ink:muted;ctx.fillText(txt,tx,y);});
+  ctx.globalAlpha=1;
+}
+function hit(sx,sy){let best=null,bd=1e9;NODES.forEach(n=>{if(!vis(n))return;const [x,y]=toScreen(n.x,n.y);const r=radius(n)*Math.max(.6,Math.min(1.5,view.k))+8;const d=Math.hypot(x-sx,y-sy);if(d<r&&d<bd){bd=d;best=n;}});return best;}
+// pointer: pan, pinch, click
+const ptrs=new Map();let downAt=null,moved=false,pinch0=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});moved=false;downAt={x:e.offsetX,y:e.offsetY,vx:view.x,vy:view.y};
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),k:view.k,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,vx:view.x,vy:view.y};}cv.classList.add('drag');});
+cv.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId)){const n=hit(e.offsetX,e.offsetY);if((n&&n.id)!==(hover)){hover=n?n.id:null;draw();}
+    const tip=$('tip');if(n){tip.style.display='block';tip.textContent=n.label;tip.style.left=(e.offsetX+14)+'px';tip.style.top=(e.offsetY+10)+'px';cv.style.cursor='pointer';}else{tip.style.display='none';cv.style.cursor='';}return;}
+  ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const k=Math.max(.35,Math.min(5,pinch0.k*d/pinch0.d));
+    const wx=(pinch0.mx-W/2-pinch0.vx)/pinch0.k,wy=(pinch0.my-H/2-pinch0.vy)/pinch0.k;view={k,x:pinch0.mx-W/2-wx*k,y:pinch0.my-H/2-wy*k};moved=true;draw();return;}
+  if(downAt){const dx=e.offsetX-downAt.x,dy=e.offsetY-downAt.y;if(Math.hypot(dx,dy)>4)moved=true;if(moved){view.x=downAt.vx+dx;view.y=downAt.vy+dy;draw();}}});
+function endPtr(e){const wasClick=!moved&&ptrs.size===1;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=null;if(!ptrs.size){cv.classList.remove('drag');
+  if(wasClick&&e.type==='pointerup'){const n=hit(e.offsetX,e.offsetY);if(n)focusNode(n.id,false);else{focus=null;closeInsp();draw();}}downAt=null;}}
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('pointerleave',()=>{if(!ptrs.size){hover=null;$('tip').style.display='none';draw();}});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*0.0015);zoomAt(e.offsetX,e.offsetY,f);},{passive:false});
+function zoomAt(sx,sy,f){const k=Math.max(.35,Math.min(5,view.k*f));const [wx,wy]=toWorld(sx,sy);view={k,x:sx-W/2-wx*k,y:sy-H/2-wy*k};draw();}
+$('zin').onclick=()=>zoomAt(W/2,H/2,1.3);$('zout').onclick=()=>zoomAt(W/2,H/2,1/1.3);$('zfit').onclick=()=>{focus=null;closeInsp();fit(true);};
+
+function focusNode(id,center){const n=NID[id];if(!n)return;if(hidden.has(n.kind)){hidden.delete(n.kind);buildLegend();}
+  focus=id;openInsp(n);
+  if(center){const k=Math.max(view.k,1.25);const mobile=W<760;animateTo({k,x:-n.x*k-(mobile?0:Math.min(220,W*.18)),y:-n.y*k-(mobile?H*.36:0)},true);}else draw();}
+// inspector
+const KLABEL={domain:'Domain',section:'Section',concept:'Concept',bait:'Wrong-answer family',theme:'Theme'};
+function openInsp(n){const sw=$('ihSw');sw.className='sw'+(n.kind==='domain'?' hub':n.kind==='theme'?' ring':'');sw.style.background=n.kind==='domain'||n.kind==='theme'?'':`var(--${KINDS.find(k=>k.k===n.kind).color})`;
+  if(n.kind==='concept')primePlayer(n.id);
+  $('ihTy').textContent=KLABEL[n.kind];$('ihBody').innerHTML=nodeBody(n);$('insp').classList.add('open');$('insp').scrollTop=0;armSay();}
+function closeInsp(){$('insp').classList.remove('open');}
+$('ihX').onclick=()=>{focus=null;closeInsp();draw();};
+const lk=(id,txt,color,ring)=>`<span class="lk" data-go="${id}"><span class="dot" style="${ring?`border:2px solid var(--${color})`:`background:var(--${color})`}"></span>${esc(txt)}</span>`;
+function nodeBody(n){
+  if(n.kind==='concept')return conceptDetail(n.ref,'map');
+  const d=n.ref;let h='<div class="det">';
+  if(n.kind==='domain'){const secs=SECTIONS.filter(s=>s.d===d.id),cons=CONCEPTS.filter(c=>c.homeDom===d.id),also=CONCEPTS.filter(c=>c.homeDom!==d.id&&c.doms.includes(d.id));
+    h+=`<h3>${d.id} · ${esc(d.title)}</h3><div class="meta"><span class="dchip home">${d.weight}% of exam</span><span class="dchip">mock median ${d.median}%</span></div>
+    <h4>Sections</h4><div class="links">${secs.map(s=>lk('s'+s.id,s.id+' '+s.t,'section')).join('')}</div>
+    <h4>Concepts at home here (${cons.length})</h4><div class="links">${cons.map(c=>lk(c.id,c.name,'concept')).join('')}</div>
+    ${also.length?`<h4>Also tested here, revised elsewhere</h4><div class="links">${also.map(c=>lk(c.id,c.name+' · '+c.home,'concept')).join('')}</div>`:''}`;}
+  if(n.kind==='section'){const cons=CONCEPTS.filter(c=>c.secs.includes(d.id));
+    h+=`<h3>${d.id} · ${esc(d.t)}</h3><div class="meta">${lk(d.d,d.d+' '+DOM[d.d].title,'amber')}</div><h4>Concepts tested in this section</h4>`;
+    h+=cons.map(c=>{const a=c.appears.find(x=>x.s===d.id);return `<div class="cfbox" style="margin-bottom:8px">${lk(c.id,c.name,'concept')}${c.home===d.id?' <span class="dchip home">home</span>':` <span class="dchip">full version in ${c.home}</span>`}
+      <div style="margin-top:6px;font-size:14px">${a.sq?`<span class="sq">${esc(a.sq)}</span>`:''}${esc(a.sc)}</div><div style="font-size:14px;margin-top:4px"><span style="color:var(--bait)">Bait:</span> ${esc(a.bait)}</div><div style="font-size:14px;margin-top:2px"><span style="color:var(--ok);font-weight:600">Answer:</span> ${esc(a.ans)}</div></div>`;}).join('');}
+  if(n.kind==='theme'){const cons=CONCEPTS.filter(c=>c.theme===d.id);
+    h+=`<h3>${esc(d.name)}</h3><p class="rule">${esc(d.line)}</p><h4>Concepts (${cons.length})</h4>`+cons.map(c=>`<div class="cfbox" style="margin-bottom:8px">${lk(c.id,c.name,'concept')}<div style="font-size:14px;margin-top:6px;color:var(--muted)">${esc(c.rule)}</div></div>`).join('');}
+  if(n.kind==='bait'){const cons=d.beats.map(id=>CON[id]);
+    h+=`<h3>${esc(d.name)}</h3><p class="rule">${esc(d.why)}</p><h4>Used against (${cons.length})</h4>`+cons.map(c=>`<div class="cfbox" style="margin-bottom:8px">${lk(c.id,c.name,'concept')}<div style="font-size:14px;margin-top:6px"><span style="color:var(--ok);font-weight:600">Instead:</span> ${esc(c.rule)}</div></div>`).join('');}
+  return h+'</div>';
+}
+// legend
+function buildLegend(){const cnt={domain:DOMAINS.length,section:SECTIONS.length,concept:CONCEPTS.length,bait:BAITS.length,theme:THEMES.length};
+  $('legendBody').innerHTML=KINDS.map(k=>`<div class="li ${hidden.has(k.k)?'off':''}" data-k="${k.k}"><span class="sw ${k.k==='domain'?'hub':k.k==='theme'?'ring':''}" style="${k.k==='domain'||k.k==='theme'?'':`background:var(--${k.color})`}"></span>${k.label}<span class="c">${cnt[k.k]}</span></div>`).join('');
+  $('legendBody').querySelectorAll('.li').forEach(el=>el.onclick=()=>{const k=el.dataset.k;hidden.has(k)?hidden.delete(k):hidden.add(k);if(focus&&hidden.has(NID[focus].kind)){focus=null;closeInsp();}buildLegend();draw();});}
+// find
+(function(){const inp=$('findIn'),box=$('sugg');let items=[],sel=0;
+  const sw=n=>`<span class="sw ${n.kind==='domain'?'hub':n.kind==='theme'?'ring':''}" style="${n.kind==='domain'||n.kind==='theme'?'':`background:var(--${KINDS.find(k=>k.k===n.kind).color})`}"></span>`;
+  const render=()=>{box.innerHTML=items.length?items.map((it,i)=>`<div class="${i===sel?'on':''}" data-i="${i}">${sw(it.n)}<span style="min-width:0"><span style="display:block">${esc(it.n.label)}</span>${it.snip?`<small style="display:block;color:var(--muted);font-size:12px;line-height:1.3;white-space:normal">${esc(it.snip)}</small>`:''}</span></div>`).join('')+(more>0?`<div style="color:var(--faint);font-size:12px;cursor:default">+${more} more lit up on the map</div>`:''):(inp.value.trim()?`<div style="color:var(--muted);cursor:default">No matches</div>`:'');
+    box.style.display=(items.length||inp.value.trim())?'block':'none';
+    box.querySelectorAll('[data-i]').forEach(el=>el.onmousedown=ev=>{ev.preventDefault();pick(+el.dataset.i);});};
+  let more=0;
+  const pick=i=>{const it=items[i];if(!it)return;inp.value='';items=[];searchSet=null;render();inp.blur();focusNode(it.n.id,true);};
+  inp.oninput=()=>{const q=inp.value.trim();sel=0;
+    if(!q){items=[];searchSet=null;more=0;render();draw();return;}
+    const ws=words(q);const all=[];
+    NODES.forEach(n=>{if(hidden.has(n.kind))return;const lab=n.label.toLowerCase();const t=nodeTexts(n);
+      if(ws.every(w=>lab.includes(w)))all.push({n,rank:0,snip:''});
+      else if(hitAll(t,ws))all.push({n,rank:n.kind==='concept'?1:2,snip:snippet(t.slice(1),ws)});});
+    all.sort((x,y)=>x.rank-y.rank);items=all.slice(0,10);more=Math.max(0,all.length-10);
+    searchSet=new Set(all.map(x=>x.n.id));if(focus){focus=null;closeInsp();}render();draw();};
+  inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,items.length-1);render();e.preventDefault();}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);render();e.preventDefault();}else if(e.key==='Enter')pick(sel);else if(e.key==='Escape'){inp.value='';items=[];searchSet=null;render();draw();}};
+  inp.onblur=()=>setTimeout(()=>{box.style.display='none';},150);
+  inp.onfocus=()=>{if(inp.value.trim())render();};})();
+
+function showMap(id){
+  document.body.classList.add('map');$('tabMap').classList.add('on');$('tabList').classList.remove('on');
+  try{history.replaceState(null,'','#map')}catch(e){}
+  document.documentElement.style.setProperty('--topH',$('top').offsetHeight+'px');
+  requestAnimationFrame(()=>{resize();if(!mapReady){fit(false);mapReady=true;}if(id)focusNode(id,true);});
+}
+window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--topH',$('top').offsetHeight+'px');if(document.body.classList.contains('map'))resize();});
+window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>draw());
+
+// ================= LISTEN (Claude voice, where available) =================
+let tts=null,pState='idle',pId=null,pLines=[],pLine=0,pRun=0,pDismissed=false;
+const pl=$('player'),pPlay=$('pPlay'),pVoice=$('pVoice'),pRate=$('pRate');
+const VOICES=["buttery","airy","glassy","rounded"];
+pVoice.innerHTML=VOICES.map(v=>`<option value="${v}">${v[0].toUpperCase()+v.slice(1)}</option>`).join('');
+{const v=load('kmap-voice');if(VOICES.includes(v))pVoice.value=v;const r=load('kmap-rate');if(r)pRate.value=r;}
+const rateNow=()=>Math.min(1.5,Math.max(0.7,parseFloat(pRate.value)||1));
+const ttsReady=(async()=>{try{if(window.claude&&typeof window.claude.use==='function')tts=await window.claude.use('tts');}catch(e){tts=null;}
+  if(tts){try{tts.setRate&&tts.setRate(rateNow());}catch(e){}
+    tts.onState(({state,reason})=>{
+      if(state==='idle'){
+        if(reason==='replaced')return;
+        pState='idle';
+        if(reason==='completed'){pLine=0;setPlayer('Finished · tap ▶ to replay');}
+        else if(reason==='not_granted'||reason==='unavailable'){setPlayer('Reading aloud is off for this page');}
+        else if(reason==='rate_limited'){setPlayer('Voice limit reached, try again soon');}
+        else setPlayer(pLine>0?'Stopped · tap ▶ to continue':'');
+      } else {pState=state==='paused'?'paused':'speaking';setPlayer(state==='paused'?'Paused':'');}
+    });
+    tts.onLine(({id})=>{if(id&&id.startsWith('L'))pLine=+id.slice(1);});
+    if(openId)primePlayer(openId);else setPlayer('Open a concept, then press ▶ to listen');
+  }
+  armSay();})();
+function armSay(){document.querySelectorAll('[data-say]').forEach(b=>b.hidden=!tts);}
+function linesOf(c){
+  const L=[`${c.name}. ${c.rule}`,'The concept. '+c.points.join(' ')];
+  if(c.know&&c.know.length)L.push('Also know. '+c.know.join(' '));
+  c.appears.forEach(a=>L.push(`In section ${a.s}${a.sq?', '+a.sq:''}: ${a.sc} The bait: ${a.bait} The right answer: ${a.ans} Because ${a.why}`));
+  if(c.cf.length)L.push(c.cf.map(i=>{const p=CONFUSABLES[i];return `Don't confuse ${p.a} with ${p.b}. ${p.tell}`}).join(' '));
+  if(c.compare)L.push(`${c.compare.a} versus ${c.compare.b}. `+c.compare.rows.map(r=>`${r[0]}: ${c.compare.a}, ${r[1]} ${c.compare.b}, ${r[2]}`).join(' '));
+  return L;}
+function setPlayer(note){
+  pl.hidden=false;document.body.classList.add('playing');
+  $('pTitle').textContent=pId?CON[pId].name:'Listen with the Claude voice';
+  $('pNote').textContent=note||(pState==='speaking'?'Listening · '+voiceName():'');
+  pPlay.textContent=pState==='speaking'?'❚❚':'▶';pPlay.setAttribute('aria-label',pState==='speaking'?'Pause':'Play');
+  document.querySelectorAll('[data-say]').forEach(b=>{const on=b.dataset.say===pId&&pState!=='idle';b.textContent=on?(pState==='paused'?'❚❚ Paused':'🔊 Playing'):'▶ Listen';});
+}
+const voiceName=()=>pVoice.options[pVoice.selectedIndex].text;
+async function speakFrom(i){
+  if(!tts||!pId)return;const my=++pRun;pLine=i;
+  const lines=pLines.slice(i).map((t,k)=>({text:t,id:'L'+(i+k)}));
+  pState='speaking';setPlayer('Starting…');
+  try{await tts.speak(lines,{language:'en',voice:pVoice.value,rate:rateNow()});}
+  catch(e){if(my!==pRun)return;const c=e&&e.code;pState='idle';
+    if(c==='no_gesture')setPlayer('Tap ▶ to start');else if(c==='rate_limited')setPlayer('Voice limit reached, try again soon');
+    else if(c==='not_granted')setPlayer('Reading aloud is off for this page');else if(c!=='stopped')setPlayer('Audio hiccup · tap ▶ to retry');}
+}
+function primePlayer(id){if(!tts||pState!=='idle'||pDismissed)return;if(pId!==id){pId=id;pLines=linesOf(CON[id]);pLine=0;}setPlayer('Ready · press ▶ to listen');}
+async function say(id){await ttsReady;if(!tts)return;pDismissed=false;
+  if(id===pId&&pState!=='idle'){return togglePlay();}
+  pId=id;pLines=linesOf(CON[id]);speakFrom(0);}
+async function togglePlay(){if(!tts)return;if(!pId){setPlayer('Open a concept first, then press ▶');return;}if(!pLines.length)pLines=linesOf(CON[pId]);
+  if(pState==='speaking'){try{await tts.pause();}catch(e){}}
+  else if(pState==='paused'){try{await tts.resume();}catch(e){}}
+  else speakFrom(pLine<pLines.length?pLine:0);}
+pPlay.onclick=togglePlay;
+$('pStop').onclick=async()=>{pRun++;try{await tts.stop();}catch(e){}pState='idle';pLine=0;setPlayer('Stopped');};
+$('pClose').onclick=async()=>{pDismissed=true;pRun++;if(tts&&pState!=='idle'){try{await tts.stop();}catch(e){}}pState='idle';pLine=0;pl.hidden=true;document.body.classList.remove('playing');setPlayer('');pl.hidden=true;document.body.classList.remove('playing');};
+pVoice.onchange=()=>{store('kmap-voice',pVoice.value);if(pState!=='idle')speakFrom(pLine);else setPlayer('Voice: '+voiceName());};
+pRate.onchange=()=>{store('kmap-rate',pRate.value);try{tts&&tts.setRate&&tts.setRate(rateNow());}catch(e){}};
+
+// ================= INIT =================
+buildRefs();buildFilters();renderRows();buildLegend();updateProg();if(window.innerWidth<760)$('legend').open=false;
+$('tabList').onclick=()=>showList();$('tabMap').onclick=()=>showMap();
+if(location.hash==='#map')showMap();
+
+</script>
+</body>
+</html>
