@@ -4,12 +4,13 @@ Two self-contained study pages for the Claude Certified Architect – Foundation
 
 | File | What it is |
 |---|---|
+| `index.html` | Landing page linking the two tools. |
 | `knowledge-map.html` | 39 concepts merged across all 5 domains and 30 lessons. **List view:** a clickable table with revised ticks and full-text search. **Map view:** a graph of domains, sections, concepts, themes and wrong-answer families. Each concept has a flow diagram, question cues, where it appears (scenario, tempting answer, right answer, why), easily confused pairs and numbers to memorise. |
 | `audio-revision.html` | A read-aloud revision script for all 5 domains: the concept, the catch, the exam trap and the one thing to remember per section, with autoplay and keep-screen-awake. Uses the browser's built-in voice. |
 
 ## How to use
 
-Download a file and open it in Chrome, Edge or Safari. Progress and settings are saved in that browser only.
+Use the live site (GitHub Pages) or download a file and open it in Chrome, Edge or Safari. Progress and settings are saved in that browser only.
 
 ## Credit and license
 
